@@ -585,10 +585,15 @@
     background-size: 18px 18px;
   }
   /* Stippen in de (altijd donkere) kaarten van de techniek-showcase. */
+  /* Stippen: donker op licht, licht op donker (en in .deep-vlakken). */
   .bg-dot-pattern {
-    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 0);
+    background-image: radial-gradient(rgb(15 20 40 / 0.09) 1px, transparent 0);
     background-size: 10px 10px;
     background-position: center;
+  }
+  .dark .bg-dot-pattern,
+  .deep .bg-dot-pattern {
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 0);
   }
   .mask-radial {
     -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
@@ -939,5 +944,66 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .border-aurora {
     animation: none;
+  }
+}
+
+/* ── Veegrijen ──────────────────────────────────────────────────────────────
+   Op telefoon staan kaarten naast elkaar in een rij die je met je vinger
+   doorveegt, in plaats van een lange stapel onder elkaar: kortere pagina's,
+   en de volgende kaart piept erachter vandaan. Vanaf tablet (.swipe-row) of
+   laptop (.swipe-row-lg) wordt het weer het raster van de eigen klassen.
+   Bewust buiten de lagen, zodat dit de `grid`-klassen overstemt.
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  --swipe-pad: 1.25rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --swipe-pad: 1.5rem;
+  }
+}
+@media (max-width: 1023.98px) {
+  .swipe-row-lg {
+    display: flex;
+    align-items: stretch;
+    gap: var(--swipe-gap, 12px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--swipe-pad) * -1);
+    padding: 4px var(--swipe-pad) 10px;
+    scroll-padding-inline: var(--swipe-pad);
+  }
+  .swipe-row-lg::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row-lg > * {
+    flex: 0 0 var(--swipe-w-md, 46%);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 767.98px) {
+  .swipe-row {
+    display: flex;
+    align-items: stretch;
+    gap: var(--swipe-gap, 12px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--swipe-pad) * -1);
+    padding: 4px var(--swipe-pad) 10px;
+    scroll-padding-inline: var(--swipe-pad);
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > *,
+  .swipe-row-lg > * {
+    flex: 0 0 var(--swipe-w, 84%);
+    min-width: 0;
+    scroll-snap-align: start;
   }
 }

@@ -4,10 +4,11 @@
  * Eén kop voor elke subpagina (zoals de PageHero van BeterLease): compact,
  * met kruimelpad, bovenschrift, een eigen <h1> per pagina, lede en
  * optionele knoppen. Sfeer met raster, zacht licht, rook (donker) en de
- * zwarte Rubik's cube rechts.
+ * zwarte Rubik's cube rechts: bewegend, en in de filmische variant groot en
+ * afgesneden door de onderrand van het vlak.
  *
- * Met `image` wordt het een filmische kop: een diep vlak met afgeronde
- * hoeken (nachtblauw in licht, bijna zwart in donker) met de foto erachter,
+ * Met `image` wordt het een filmische kop: een diep, rechthoekig vlak over de
+ * volle breedte (nachtblauw in licht, bijna zwart in donker) met de foto erachter,
  * verlopen voor de leesbaarheid, gloed en rook. De tekst gebruikt dezelfde
  * tokens, dus binnen `.deep` wordt hij vanzelf licht.
  * Elk element schuift kort na elkaar binnen.
@@ -16,7 +17,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { RubikCube } from "./RubikCube";
+import { CubeStage } from "./CubeStage";
 import Smoke from "./Smoke";
 import { Container } from "./Layout";
 import { cn } from "@/lib/utils";
@@ -109,18 +110,22 @@ export default function PageHero({
           )}
         </div>
 
-        {cube && (
-          <div className="enter hidden lg:block" style={{ ...step(3), ["--in-y" as string]: "30px" }}>
-            <RubikCube size={120} className="animate-float" />
-          </div>
-        )}
+        {cube &&
+          (image ? (
+            // Ruimte vrijhouden; de kubus zelf staat in het vlak (zie hieronder).
+            <div aria-hidden className="hidden lg:block lg:w-[300px] xl:w-[380px]" />
+          ) : (
+            <div className="enter hidden lg:block" style={{ ...step(3), ["--in-y" as string]: "30px" }}>
+              <CubeStage className="h-[300px] w-[300px]" zoom={0.7} />
+            </div>
+          ))}
       </Container>
   );
 
   if (image) {
     return (
-      <section className={cn("px-2 pt-[calc(var(--nav-h)+0.5rem)] sm:px-3", className)}>
-        <div className="deep noise relative isolate overflow-hidden rounded-[2rem] bg-page md:rounded-[2.5rem]">
+      <section className={cn("pt-[var(--nav-h)]", className)}>
+        <div className="deep noise relative isolate overflow-hidden bg-page">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             <Image
               src={image.src}
@@ -137,6 +142,9 @@ export default function PageHero({
             <Smoke intensity={0.3} eager />
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           </div>
+          {cube && (
+            <CubeStage className="enter absolute -bottom-[230px] right-0 hidden h-[580px] w-[580px] lg:block xl:right-[4%]" zoom={1.05} />
+          )}
           {content}
         </div>
       </section>

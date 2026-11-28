@@ -115,7 +115,7 @@ function schoneBijlagen(input: unknown): Bijlage[] {
 
 const WEIGERING =
   "Daar kan ik je helaas niet mee helpen. Een collega denkt graag met je mee.\n\n[[MEDEWERKER]]";
-const FOUT = "Er ging iets mis bij het ophalen van een antwoord. Probeer het later opnieuw of bel ons gerust.";
+const FOUT = "Ik kan je vraag nu even niet beantwoorden, maar een collega helpt je graag verder. Laat hieronder je gegevens achter, of app of bel ons.\n\n[[KNOP:offerte]]\n[[MEDEWERKER]]";
 
 export async function POST(req: Request) {
   const ip = clientIp(req.headers);
@@ -156,7 +156,7 @@ export async function POST(req: Request) {
   const openaiKey = process.env.OPENAI_API_KEY;
   if (!anthropicKey && !openaiKey) {
     console.error("[chat] ANTHROPIC_API_KEY en OPENAI_API_KEY ontbreken");
-    return new Response("De chat is op dit moment niet beschikbaar. Bel of WhatsApp ons gerust.", { status: 503 });
+    return new Response("Onze AI-assistent is even niet bereikbaar, maar een collega helpt je graag. Laat hieronder je gegevens achter, of app of bel ons.", { status: 503 });
   }
 
   const encoder = new TextEncoder();

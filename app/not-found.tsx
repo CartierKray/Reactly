@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ButtonLink } from "@/components/site/Button";
-import { RubikCube } from "@/components/site/RubikCube";
+import { CubeStage } from "@/components/site/CubeStage";
 
 export const metadata: Metadata = {
   title: "Pagina niet gevonden",
@@ -17,7 +17,7 @@ export default function NotFound() {
       </div>
       <div className="mx-auto w-full max-w-[1280px] px-5 pb-20 pt-[104px] text-center sm:px-6 lg:px-8">
         <div className="enter flex justify-center">
-          <RubikCube size={84} className="animate-float" />
+          <CubeStage className="h-[240px] w-[240px]" zoom={0.55} />
         </div>
         <p className="enter mt-6 font-display text-[6rem] font-semibold leading-none tracking-[-0.05em] text-ink sm:text-[8rem]" style={{ ["--d" as string]: "80ms" }}>
           4<span className="text-gradient">0</span>4

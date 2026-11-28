@@ -3,11 +3,13 @@
  *
  * Filmische afsluiter vóór het contactblok: een diep vlak (nachtblauw in
  * licht, bijna zwart in donker) met zacht licht, drijvende rook, raster,
- * filmkorrel en de zwarte Rubik's cube. Het accent zit alleen in de knop.
+ * filmkorrel en de zwarte Rubik's cube: vanaf laptop groot en bewegend, half
+ * over de rand van het vlak. Het accent zit alleen in de knop.
  */
 
 import { ButtonLink } from "./Button";
-import { RubikCube } from "./RubikCube";
+import { WoordmerkWatermerk } from "./Brand";
+import { CubeStage } from "./CubeStage";
 import Smoke from "./Smoke";
 import { Container } from "./Layout";
 import Reveal from "./Reveal";
@@ -16,8 +18,7 @@ import { SITE } from "@/lib/site";
 export default function CtaBand({
   title = (
     <>
-      Klaar om je merk naar
-      <br className="hidden sm:block" /> een <span className="text-gradient">hoger niveau</span> te tillen?
+      Klaar om je merk naar een <span className="text-gradient">hoger niveau</span> te tillen?
     </>
   ),
   text = "Plan een vrijblijvende kennismaking. Binnen 24 uur heb je een voorstel op maat, met planning en investering.",
@@ -35,10 +36,12 @@ export default function CtaBand({
             <Smoke intensity={0.4} />
             <div className="bg-grid mask-radial absolute inset-0 opacity-30" />
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+            <WoordmerkWatermerk className="absolute -bottom-[0.18em] -left-[0.04em] text-[clamp(7rem,18vw,15rem)] opacity-70" />
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-            <div className="text-center lg:text-left">
+          <CubeStage className="absolute -bottom-[250px] -right-[110px] hidden h-[640px] w-[640px] lg:block xl:-right-[60px]" zoom={1.3} />
+          <div className="relative">
+            <div className="text-center lg:max-w-[56%] lg:text-left">
               <p className="eyebrow justify-center lg:justify-start">
                 <span aria-hidden className="h-px w-7 bg-gradient-to-r from-transparent to-white/40" />
                 <span className="text-white/60">Laten we bouwen</span>
@@ -55,9 +58,6 @@ export default function CtaBand({
                   Bel {SITE.phone.display}
                 </ButtonLink>
               </div>
-            </div>
-            <div className="hidden justify-center lg:flex">
-              <RubikCube size={130} className="animate-float" />
             </div>
           </div>
         </Reveal>

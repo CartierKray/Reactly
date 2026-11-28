@@ -40,7 +40,7 @@ export default function LazyShowcase() {
       {show ? (
         <CodeShowcase />
       ) : (
-        <div className="mx-auto h-[1100px] max-w-[1280px] px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto h-[1400px] max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="h-full rounded-3xl bg-surface-sunken" />
         </div>
       )}

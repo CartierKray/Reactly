@@ -66,12 +66,12 @@ export function TiltImageCard({ image }: { image: string }) {
           <div aria-hidden className="absolute inset-0 -z-10 grid place-items-center">
             <div className="h-48 w-48 scale-150 rounded-full bg-white/25 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
           </div>
-          <Image src={image} alt="Portret dat in 3D meekantelt" width={600} height={600} sizes="300px" className="relative h-full w-full rounded-2xl object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]" />
+          <Image src={image} alt="Portret dat in 3D meekantelt" width={600} height={600} sizes="300px" className="relative h-full w-full rounded-2xl object-cover shadow-[0_40px_80px_-36px_rgba(15,20,40,0.55)] dark:shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]" />
           <div ref={glare} aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" />
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15" style={{ transform: "translateZ(30px)" }} />
         </div>
       </div>
-      <span ref={readout} className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-1 font-mono text-[10.5px] tabular-nums text-white/70">
+      <span ref={readout} className="rounded-md border border-line bg-white px-2 py-1 font-mono text-[10.5px] tabular-nums text-ink-muted dark:border-white/10 dark:bg-white/[0.06] dark:text-white/70">
         rotateX(0°) rotateY(0°)
       </span>
     </div>

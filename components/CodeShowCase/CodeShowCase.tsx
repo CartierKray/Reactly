@@ -3,9 +3,10 @@
 /**
  * components/CodeShowCase/CodeShowCase.tsx  (FeatureShowcaseGrid)
  *
- * Het techniekraster op de homepage: zes interactieve kaarten (filters, dark
- * mode, CSS-grid, 3D, animaties, verlopen), met dezelfde opzet en beelden als
- * voorheen, nu premium afgewerkt:
+ * Het techniekraster op de homepage: negen interactieve kaarten (filters,
+ * responsive, dark mode, micro-interacties, CSS-grid, Core Web Vitals, 3D,
+ * animaties, verlopen). In licht thema zacht grijze kaarten met witte
+ * podia, in donker de diepe vlakken van voorheen:
  *
  *  - een lichtrand en zachte lichtvlek die de muis volgen (CSS-variabelen,
  *    dus geen React-render per beweging);
@@ -16,13 +17,18 @@
  *  - rasterlijnen en klassen zichtbaar bij hover in het CSS-grid;
  *  - 3D met glans en live waarden, animaties met een gloeiend spoor, verlopen
  *    die vullen zodra ze in beeld komen;
- *  - alles staat stil buiten beeld: geen timers of animaties voor niets.
+ *  - alles staat stil buiten beeld: geen timers of animaties voor niets;
+ *  - vanaf tablet een lopende band (stil onder je muis), op telefoon een rij
+ *    om door te vegen in plaats van zes kaarten onder elkaar.
  */
 
 import * as React from "react";
 import Image from "next/image";
+import { Bell, CalendarCheck, Check, Copy, CreditCard, Heart, Loader2, Pause, Play, Star } from "lucide-react";
 
 import { TiltImageCard } from "../TiltShineCard/TiltImageCard";
+import { Wordmark } from "../site/Brand";
+import { SwipeDots } from "../site/SwipeDots";
 import { cn } from "@/lib/utils";
 
 /* ── Hulpmiddelen ──────────────────────────────────────────────────────── */
@@ -72,26 +78,30 @@ function ShowcaseCard({
       ref={ref}
       onPointerMove={onMove}
       className={cn(
-        "group/card relative isolate rounded-[1.75rem] p-px transition-transform duration-500 ease-premium hover:-translate-y-1",
-        "bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_255_255/0.28),rgb(255_255_255/0.07)_42%,rgb(255_255_255/0.06))]",
-        "shadow-[0_30px_70px_-34px_rgba(0,0,0,0.75)]",
+        "group/card relative isolate shrink-0 rounded-[1.75rem] p-px transition-transform duration-500 ease-premium hover:-translate-y-1",
+        // Lopende band (vanaf tablet): vaste breedte; de ruimte zit in een marge,
+        // zodat -50% precies één ronde is en de lus naadloos doorloopt.
+        "md:mr-5 md:w-[440px] lg:w-[500px] xl:w-[540px]",
+        // Lichtrand die de muis volgt: in licht een zachte grijze rand, in donker wit.
+        "bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(15_20_40/0.22),rgb(15_20_40/0.08)_42%,rgb(15_20_40/0.07))]",
+        "dark:bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_255_255/0.28),rgb(255_255_255/0.07)_42%,rgb(255_255_255/0.06))]",
+        "shadow-[0_24px_60px_-42px_rgba(15,20,40,0.5)] dark:shadow-[0_30px_70px_-34px_rgba(0,0,0,0.75)]",
         className,
       )}
     >
-      <div className="deep relative h-full overflow-hidden rounded-[calc(1.75rem-1px)] bg-page p-4 text-white">
+      <div className="relative h-full overflow-hidden rounded-[calc(1.75rem-1px)] bg-[#f3f4f6] p-4 text-ink dark:bg-page dark:text-white">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
-          style={{ background: "radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.07), transparent 62%)" }}
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(460px_circle_at_var(--mx,50%)_var(--my,0%),rgba(255,255,255,0.8),transparent_62%)] opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 dark:bg-[radial-gradient(460px_circle_at_var(--mx,50%)_var(--my,0%),rgba(255,255,255,0.07),transparent_62%)]"
         />
-        <header className="relative z-10 mb-7 flex items-start gap-4 px-1 pt-5 md:pt-6">
-          <div className="shrink-0 pt-0.5 opacity-90 transition-transform duration-500 ease-premium group-hover/card:-translate-y-0.5 group-hover/card:scale-[1.04]">{icon}</div>
+        <header className="relative z-10 mb-7 flex items-start gap-4 px-1 pt-5 max-md:flex-col max-md:gap-3 md:pt-6">
+          <div className="shrink-0 pt-0.5 opacity-90 transition-transform duration-500 ease-premium group-hover/card:-translate-y-0.5 group-hover/card:scale-[1.04] max-md:[&_svg]:h-[42px]">{icon}</div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-[1.15rem] font-medium tracking-[-0.01em]">{title}</h3>
-              <code className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-white/70">{code}</code>
+              <code className="rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-muted dark:border-white/10 dark:bg-white/[0.06] dark:text-white/70">{code}</code>
             </div>
-            <p className="mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-white/60">{text}</p>
+            <p className="mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-ink-muted dark:text-white/60">{text}</p>
           </div>
         </header>
         <div className="relative">{children}</div>
@@ -103,8 +113,8 @@ function ShowcaseCard({
 /** Het "podium" van een demo: donker, met stippen en een zachte vignet. */
 function Stage({ className, children, style }: { className?: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl border border-white/10 bg-[#06070a]/70 bg-dot-pattern", className)} style={style}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_55%,rgba(0,0,0,0.55))]" />
+    <div className={cn("relative overflow-hidden rounded-2xl border border-line bg-white bg-dot-pattern dark:border-white/10 dark:bg-[#06070a]/70", className)} style={style}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_62%,rgba(15,20,40,0.06))] dark:bg-[radial-gradient(120%_90%_at_50%_0%,transparent_55%,rgba(0,0,0,0.55))]" />
       {children}
     </div>
   );
@@ -120,12 +130,17 @@ const FILTERS = [
   { name: "saturate-200", className: "backdrop-saturate-200" },
   { name: "sepia", className: "backdrop-sepia" },
 ];
-const PANE = 328; // 288px breed + 2 × 20px marge
+/** Foto en filtervenster even groot, in vaste pixels (los van de lettergrootte). */
+const FOTO = 240;
 
 function FiltersDemo() {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [active, setActive] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
+  const stageRef = React.useRef<HTMLDivElement>(null);
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const [x, setX] = React.useState<number | null>(null);
+  const [animeer, setAnimeer] = React.useState(false);
 
   React.useEffect(() => {
     if (!inView || paused) return;
@@ -133,19 +148,69 @@ function FiltersDemo() {
     return () => window.clearInterval(id);
   }, [inView, paused]);
 
+  // Het actieve venster precies op de foto: gemeten in plaats van een vaste
+  // stapgrootte. Die ging uit van 16px-rem, terwijl de site op 92% staat, en
+  // liep daardoor per filter een stukje verder uit.
+  React.useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const track = trackRef.current;
+    if (!stage || !track) return;
+    const meet = () => {
+      const pane = track.children[active] as HTMLElement | undefined;
+      if (pane) setX(stage.clientWidth / 2 - (pane.offsetLeft + pane.offsetWidth / 2));
+    };
+    meet();
+    const ro = new ResizeObserver(meet);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [active]);
+
+  // Pas na de eerste meting animeren: geen zwiep bij het verschijnen.
+  React.useEffect(() => {
+    if (x === null || animeer) return;
+    const id = requestAnimationFrame(() => setAnimeer(true));
+    return () => cancelAnimationFrame(id);
+  }, [x, animeer]);
+
   return (
     <div ref={ref} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
       <Stage className="h-[400px]">
-        <div className="absolute inset-0 grid place-items-center">
-          <Image src="/images/chinese.png" alt="Portret onder een filter" width={256} height={256} sizes="256px" className="rounded-xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]" />
-        </div>
-        <div className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden">
-          <div className="flex transition-transform duration-[900ms] ease-premium" style={{ transform: `translateX(calc(50% - ${(active + 0.5) * PANE}px))` }}>
+        <div ref={stageRef} className="absolute inset-0">
+          <div className="absolute inset-0 grid place-items-center">
+            <Image
+              src="/images/chinese.png"
+              alt="Portret onder een filter"
+              width={FOTO}
+              height={FOTO}
+              sizes={`${FOTO}px`}
+              className="rounded-xl shadow-[0_30px_60px_-28px_rgba(15,20,40,0.5)] dark:shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]"
+              style={{ width: FOTO, height: FOTO }}
+            />
+          </div>
+          <div
+            ref={trackRef}
+            className={cn("absolute left-0 top-1/2 z-10 flex items-center", animeer && "transition-transform duration-[900ms] ease-premium", x === null && "opacity-0")}
+            style={{ transform: `translate3d(${x ?? 0}px, -50%, 0)` }}
+          >
             {FILTERS.map((f, i) => (
-              <div key={f.name} className="m-5 -mt-1 flex w-72 flex-col items-center">
-                <span className={cn("mb-2 rounded-full px-2 py-0.5 font-mono text-[10.5px] transition-colors duration-500", i === active ? "bg-white text-[#0a0b10]" : "text-white/45")}>{f.name}</span>
-                <div className={cn("h-72 w-72 rounded-xl border bg-white/[0.08] shadow-inner transition-[border-color,box-shadow] duration-500", i === active ? "border-white/35 shadow-[0_0_0_1px_rgba(255,255,255,0.15),0_20px_60px_-20px_rgba(255,255,255,0.25)]" : "border-white/10")}>
-                  <div className={`h-full w-full rounded-xl ${f.className} bg-white/[0.06]`} />
+              <div key={f.name} className="relative mx-5 shrink-0" style={{ width: FOTO, height: FOTO }}>
+                <span
+                  className={cn(
+                    "absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[10.5px] transition-colors duration-500",
+                    i === active ? "bg-ink text-page dark:bg-white dark:text-[#0a0b10]" : "text-ink-subtle dark:text-white/45",
+                  )}
+                >
+                  {f.name}
+                </span>
+                <div
+                  className={cn(
+                    "h-full w-full rounded-xl border bg-white/30 shadow-inner transition-[border-color,box-shadow] duration-500 dark:bg-white/[0.08]",
+                    i === active
+                      ? "border-ink/30 shadow-[0_0_0_1px_rgba(15,20,40,0.06),0_20px_60px_-24px_rgba(15,20,40,0.35)] dark:border-white/35 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.15),0_20px_60px_-20px_rgba(255,255,255,0.25)]"
+                      : "border-ink/10 dark:border-white/10",
+                  )}
+                >
+                  <div className={`h-full w-full rounded-xl ${f.className} bg-white/20 dark:bg-white/[0.06]`} />
                 </div>
               </div>
             ))}
@@ -162,7 +227,9 @@ function FiltersDemo() {
             onClick={() => setActive(i)}
             className={cn(
               "rounded-full border px-2.5 py-1 font-mono text-[10.5px] transition-all duration-300",
-              i === active ? "border-white/50 bg-white text-[#0a0b10]" : "border-white/10 bg-white/[0.04] text-white/60 hover:border-white/25 hover:text-white",
+              i === active
+                ? "border-ink bg-ink text-page dark:border-white/50 dark:bg-white dark:text-[#0a0b10]"
+                : "border-line bg-white text-ink-muted hover:border-ink/25 hover:text-ink dark:border-white/10 dark:bg-white/[0.04] dark:text-white/60 dark:hover:border-white/25 dark:hover:text-white",
             )}
           >
             {f.name}
@@ -291,10 +358,10 @@ function GridDemo() {
 /* ── 5. Transities & animaties ─────────────────────────────────────────── */
 
 const EASINGS = [
-  { label: "linear", path: "M0 32 L32 0", from: "#e5e7eb", to: "#ffffff" },
-  { label: "ease-out", path: "M0 32 C8 0, 24 0, 32 0", from: "#7dd3fc", to: "#38bdf8" },
-  { label: "ease-in-out", path: "M0 32 C8 0, 24 32, 32 0", from: "#c4b5fd", to: "#a78bfa" },
-  { label: "ease-in", path: "M0 32 C8 32, 24 0, 32 0", from: "#f9a8d4", to: "#f472b6" },
+  { label: "linear", path: "M0 32 L32 0", from: "#9ca3af", to: "#4b5563", inkt: true },
+  { label: "ease-out", path: "M0 32 C8 0, 24 0, 32 0", from: "#7dd3fc", to: "#38bdf8", inkt: false },
+  { label: "ease-in-out", path: "M0 32 C8 0, 24 32, 32 0", from: "#c4b5fd", to: "#a78bfa", inkt: false },
+  { label: "ease-in", path: "M0 32 C8 32, 24 0, 32 0", from: "#f9a8d4", to: "#f472b6", inkt: false },
 ];
 
 function EasingDemo() {
@@ -303,30 +370,30 @@ function EasingDemo() {
   return (
     <div ref={ref}>
       <Stage className="flex h-[400px] flex-col justify-between p-6">
-        {EASINGS.map(({ label, path, from, to }) => (
+        {EASINGS.map(({ label, path, from, to, inkt }) => (
           <div key={label} className="relative z-30 flex items-center gap-4">
             <div className="flex w-40 shrink-0 items-center gap-3">
-              <div className="grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+              <div className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface-sunken text-ink dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
                 <svg viewBox="-2 -2 36 36" width="26" height="26" fill="none" aria-hidden>
-                  <path d={path} stroke={to} strokeWidth="2.2" strokeLinecap="round" />
+                  <path d={path} stroke={inkt ? "currentColor" : to} strokeWidth="2.2" strokeLinecap="round" />
                 </svg>
               </div>
-              <span className="font-mono text-[11px] text-white/80">{label}</span>
+              <span className="font-mono text-[11px] text-ink-muted dark:text-white/80">{label}</span>
             </div>
             <div className="relative h-8 w-full">
-              <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-white/10" />
-              <div className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-white/25" />
-              <div className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-white/25" />
+              <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-ink/10 dark:border-white/10" />
+              <div className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-ink/20 dark:bg-white/25" />
+              <div className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-ink/20 dark:bg-white/25" />
               {/* Spoor */}
               <div
                 className="absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-md opacity-30 blur-[6px]"
                 style={{ background: `linear-gradient(135deg, ${from}, ${to})`, animation: `rd-move 2.6s ${label} -0.12s infinite alternate`, animationPlayState: play }}
               />
               <div
-                className="absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-md"
+                className={cn("absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-md", inkt && "!bg-[#0a0b10] dark:!bg-white")}
                 style={{
                   background: `linear-gradient(135deg, ${from}, ${to})`,
-                  boxShadow: `0 0 24px -2px ${to}, inset 0 1px 0 rgba(255,255,255,0.6)`,
+                  boxShadow: inkt ? "0 10px 24px -10px rgba(15,20,40,0.5), inset 0 1px 0 rgba(255,255,255,0.4)" : `0 0 24px -2px ${to}, inset 0 1px 0 rgba(255,255,255,0.6)`,
                   animation: `rd-move 2.6s ${label} infinite alternate`,
                   animationPlayState: play,
                 }}
@@ -364,10 +431,10 @@ function GradientDemo() {
           {BARS.map((b, i) => (
             <div key={b.label}>
               <div className="flex items-center justify-between">
-                <span className="text-white/85">{b.label}</span>
-                <span className="font-mono text-[11px] text-white/60 tabular-nums">{b.value.toFixed(1)}</span>
+                <span className="text-ink dark:text-white/85">{b.label}</span>
+                <span className="font-mono text-[11px] text-ink-muted tabular-nums dark:text-white/60">{b.value.toFixed(1)}</span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink/[0.06] dark:bg-white/[0.06]">
                 <div
                   className={cn("relative h-full overflow-hidden rounded-full bg-gradient-to-r transition-[width] duration-[1400ms] ease-premium", b.cls)}
                   style={{ width: gevuld ? `${Math.min(100, b.value * 13.5)}%` : "0%", transitionDelay: `${i * 110}ms` }}
@@ -384,16 +451,594 @@ function GradientDemo() {
   );
 }
 
+/* ── 7. Responsive (container queries) ──────────────────────────────────── */
+
+/** Lijntekening in de stijl van de andere kaarten. */
+function LijnIcoon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg className="h-[54px] w-auto text-ink dark:text-white" aria-hidden="true" width="112" height="72" viewBox="0 0 112 72" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+function ResponsiveDemo() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  return (
+    <div ref={ref}>
+      <Stage className="flex h-[400px] items-center justify-center p-5">
+        <div className="relative z-30 flex h-full w-full items-center justify-center">
+          <div
+            className="@container overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_50px_-30px_rgba(15,20,40,0.45)] dark:border-white/10 dark:bg-[#0d0e13] dark:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)]"
+            style={{ animation: "rd-resize 6s cubic-bezier(0.65,0,0.35,1) infinite alternate", animationPlayState: inView ? "running" : "paused" }}
+          >
+            <div className="flex items-center gap-1 border-b border-line px-3 py-2 dark:border-white/10">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="h-1.5 w-1.5 rounded-full bg-ink/15 dark:bg-white/20" />
+              ))}
+              <span className="ml-auto font-mono text-[9px] text-ink-subtle dark:text-white/40">
+                <span className="@min-[360px]:hidden">telefoon</span>
+                <span className="hidden @min-[360px]:inline">desktop</span>
+              </span>
+            </div>
+            <div className="p-3">
+              <span className="block h-2 w-2/3 rounded-full bg-ink/70 dark:bg-white/80" />
+              <span className="mt-1.5 block h-2 w-1/3 rounded-full bg-ink/15 dark:bg-white/20" />
+              <div className="mt-3 grid grid-cols-2 gap-2 @min-[360px]:grid-cols-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="rounded-lg bg-ink/[0.05] p-1.5 dark:bg-white/[0.05]">
+                    <div className="aspect-[4/3] rounded-md bg-gradient-to-br from-ink/15 to-ink/[0.04] dark:from-white/20 dark:to-white/[0.04]" />
+                    <span className="mt-1.5 block h-1.5 w-3/4 rounded-full bg-ink/15 dark:bg-white/20" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Stage>
+      <style>{`@keyframes rd-resize { 0%, 18% { width: 100%; } 82%, 100% { width: 48%; } }`}</style>
+    </div>
+  );
+}
+
+/* ── 8. Micro-interacties ──────────────────────────────────────────────── */
+
+function MicroDemo() {
+  const [aan, setAan] = React.useState(true);
+  const [bewaard, setBewaard] = React.useState(false);
+  const [gekopieerd, setGekopieerd] = React.useState(false);
+  const regel =
+    "flex w-full items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-left transition-[transform,border-color] duration-300 ease-premium hover:border-ink/20 active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20";
+  return (
+    <Stage className="flex h-[400px] items-center justify-center p-6">
+      <div className="relative z-30 w-full max-w-[290px] space-y-2.5">
+        <div className={regel}>
+          <span className="text-[13px] font-medium">Meldingen</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={aan}
+            aria-label="Meldingen aan of uit"
+            onClick={() => setAan((v) => !v)}
+            className={cn("relative h-6 w-11 rounded-full transition-colors duration-300", aan ? "bg-ink dark:bg-white" : "bg-ink/15 dark:bg-white/15")}
+          >
+            <span className={cn("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ease-premium dark:bg-[#0a0b10]", aan && "translate-x-5")} />
+          </button>
+        </div>
+        <button type="button" aria-pressed={bewaard} onClick={() => setBewaard((v) => !v)} className={regel}>
+          <span className="text-[13px] font-medium">{bewaard ? "Bewaard" : "Bewaren"}</span>
+          <Heart className={cn("h-5 w-5 transition-all duration-300 ease-premium", bewaard ? "scale-110 fill-current text-ink dark:text-white" : "text-ink-muted dark:text-white/50")} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            navigator.clipboard?.writeText(`${window.location.origin}/offerte`).catch(() => {});
+            setGekopieerd(true);
+            window.setTimeout(() => setGekopieerd(false), 1600);
+          }}
+          className={regel}
+        >
+          <span className="font-mono text-[12px] text-ink-muted dark:text-white/60">reactly.nl/offerte</span>
+          <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold">
+            {gekopieerd ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+            {gekopieerd ? "Gekopieerd" : "Kopieer"}
+          </span>
+        </button>
+        <p className="pt-1 text-center text-[11px] text-ink-subtle dark:text-white/40">Probeer ze maar: elke klik voelt af.</p>
+      </div>
+    </Stage>
+  );
+}
+
+/* ── 9. Core Web Vitals ─────────────────────────────────────────────────── */
+
+const VITALS = [
+  { label: "LCP", doel: "≤ 1,2 s", uitleg: "laadtijd", pct: 92 },
+  { label: "INP", doel: "≤ 100 ms", uitleg: "reactie", pct: 96 },
+  { label: "CLS", doel: "≤ 0,05", uitleg: "rust", pct: 100 },
+];
+
+function VitalsDemo() {
+  const [ref, inView] = useInView<HTMLDivElement>("-60px");
+  const [vol, setVol] = React.useState(false);
+  React.useEffect(() => {
+    if (inView) setVol(true);
+  }, [inView]);
+  const omtrek = 2 * Math.PI * 27;
+  return (
+    <div ref={ref}>
+      <Stage className="flex h-[400px] flex-col items-center justify-center gap-7 p-6">
+        <div className="relative z-30 grid w-full max-w-[360px] grid-cols-3 gap-2">
+          {VITALS.map((v, i) => (
+            <div key={v.label} className="flex flex-col items-center text-center">
+              <div className="relative h-[76px] w-[76px]">
+                <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90" aria-hidden>
+                  <circle cx="32" cy="32" r="27" fill="none" strokeWidth="5" className="stroke-ink/[0.07] dark:stroke-white/10" />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="27"
+                    fill="none"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    className="stroke-success transition-[stroke-dashoffset] duration-[1400ms] ease-premium"
+                    strokeDasharray={omtrek}
+                    strokeDashoffset={vol ? omtrek * (1 - v.pct / 100) : omtrek}
+                    style={{ transitionDelay: `${i * 140}ms` }}
+                  />
+                </svg>
+                <span className="absolute inset-0 grid place-items-center text-[12px] font-semibold">{v.label}</span>
+              </div>
+              <span className="mt-2.5 text-[12.5px] font-semibold tabular-nums">{v.doel}</span>
+              <span className="text-[10.5px] text-ink-subtle dark:text-white/50">{v.uitleg}</span>
+            </div>
+          ))}
+        </div>
+        <span className="relative z-30 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-semibold dark:border-white/10 dark:bg-white/[0.05]">
+          <span className="h-1.5 w-1.5 rounded-full bg-success" />
+          Gemeten bij elke oplevering
+        </span>
+      </Stage>
+    </div>
+  );
+}
+
+/* ── 10. Navigatie ─────────────────────────────────────────────────────── */
+
+const NAV = ["Product", "Prijzen", "Cases", "Contact"];
+
+function NavDemo() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [actief, setActief] = React.useState(0);
+  const [hover, setHover] = React.useState<number | null>(null);
+  const links = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const [pil, setPil] = React.useState({ x: 0, w: 0 });
+  const toon = hover ?? actief;
+
+  React.useEffect(() => {
+    if (!inView || hover !== null) return;
+    const id = window.setInterval(() => setActief((i) => (i + 1) % NAV.length), 1700);
+    return () => window.clearInterval(id);
+  }, [inView, hover]);
+
+  React.useLayoutEffect(() => {
+    const el = links.current[toon];
+    if (el) setPil({ x: el.offsetLeft, w: el.offsetWidth });
+  }, [toon]);
+
+  return (
+    <div ref={ref}>
+      <Stage className="flex h-[400px] items-center justify-center p-5">
+        <div className="relative z-30 w-full max-w-[400px] overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_50px_-30px_rgba(15,20,40,0.45)] dark:border-white/10 dark:bg-[#0d0e13]">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 dark:border-white/10">
+            <Wordmark className="text-[1rem]" />
+            <div className="relative flex items-center" onMouseLeave={() => setHover(null)}>
+              <span
+                aria-hidden
+                className="absolute top-0 h-full rounded-full bg-ink/[0.07] transition-[transform,width] duration-500 ease-premium dark:bg-white/10"
+                style={{ width: pil.w, transform: `translateX(${pil.x}px)` }}
+              />
+              {NAV.map((n, i) => (
+                <button
+                  key={n}
+                  ref={(el) => {
+                    links.current[i] = el;
+                  }}
+                  type="button"
+                  onMouseEnter={() => setHover(i)}
+                  onFocus={() => setHover(i)}
+                  onClick={() => setActief(i)}
+                  className={cn("relative rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-300", toon === i ? "text-ink dark:text-white" : "text-ink-muted dark:text-white/50")}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="px-5 py-6">
+            <span className="block h-2.5 w-3/4 rounded-full bg-ink/75 dark:bg-white/80" />
+            <span className="mt-2 block h-2.5 w-1/2 rounded-full bg-ink/15 dark:bg-white/20" />
+            <span className="mt-4 inline-block h-6 w-24 rounded-full bg-brand" />
+          </div>
+        </div>
+      </Stage>
+    </div>
+  );
+}
+
+/* ── 11. Prijzen-schakelaar ────────────────────────────────────────────── */
+
+const PLANS = [
+  { naam: "Start", maand: 29, jaar: 24 },
+  { naam: "Pro", maand: 79, jaar: 65, top: true },
+];
+
+function PrijsDemo() {
+  const [jaarlijks, setJaarlijks] = React.useState(true);
+  return (
+    <Stage className="flex h-[400px] flex-col items-center justify-center gap-5 p-6">
+      <div className="relative z-30 inline-flex rounded-full border border-line bg-surface p-1 text-[11.5px] font-medium dark:border-white/10 dark:bg-white/[0.05]">
+        {[
+          { v: false, l: "Maandelijks" },
+          { v: true, l: "Jaarlijks" },
+        ].map((o) => (
+          <button
+            key={o.l}
+            type="button"
+            aria-pressed={jaarlijks === o.v}
+            onClick={() => setJaarlijks(o.v)}
+            className={cn("rounded-full px-3.5 py-1.5 transition-colors duration-300", jaarlijks === o.v ? "bg-ink text-page dark:bg-white dark:text-[#0a0b10]" : "text-ink-muted dark:text-white/60")}
+          >
+            {o.l}
+          </button>
+        ))}
+      </div>
+      <div className="relative z-30 grid w-full max-w-[360px] grid-cols-2 gap-3">
+        {PLANS.map((p) => (
+          <div
+            key={p.naam}
+            className={cn(
+              "rounded-2xl border p-4 transition-shadow duration-500",
+              p.top ? "border-ink/20 bg-surface shadow-[0_20px_40px_-26px_rgba(15,20,40,0.5)] dark:border-white/20 dark:bg-white/[0.07]" : "border-line bg-surface dark:border-white/10 dark:bg-white/[0.03]",
+            )}
+          >
+            <p className="flex items-center justify-between text-[12px] font-semibold">
+              {p.naam}
+              {p.top && <Star className="h-3.5 w-3.5 fill-current text-ink dark:text-white" aria-hidden />}
+            </p>
+            <p className="mt-3 flex items-baseline gap-1">
+              <span key={`${p.naam}-${jaarlijks}`} className="enter text-[1.6rem] font-semibold leading-none tracking-[-0.03em] tabular-nums" style={{ ["--in-y" as string]: "8px", ["--dur" as string]: "0.45s" }}>
+                €{jaarlijks ? p.jaar : p.maand}
+              </span>
+              <span className="text-[11px] text-ink-subtle dark:text-white/45">/maand</span>
+            </p>
+            <span className="mt-3 block h-1.5 w-3/4 rounded-full bg-ink/10 dark:bg-white/15" />
+            <span className="mt-1.5 block h-1.5 w-1/2 rounded-full bg-ink/10 dark:bg-white/15" />
+          </div>
+        ))}
+      </div>
+      <span className={cn("relative z-30 rounded-full bg-success-soft px-3 py-1 text-[11px] font-semibold text-success transition-opacity duration-300", jaarlijks ? "opacity-100" : "opacity-0")}>
+        2 maanden gratis bij jaarlijks
+      </span>
+    </Stage>
+  );
+}
+
+/* ── 12. Logo's ─────────────────────────────────────────────────────────── */
+
+const MERKEN = [
+  { n: "Nova", c: "font-bold italic" },
+  { n: "LUMEN", c: "font-semibold tracking-[0.2em]" },
+  { n: "orbit", c: "font-medium lowercase" },
+  { n: "Vertex", c: "font-semibold" },
+  { n: "PULSE", c: "font-black tracking-tight" },
+  { n: "Nimbus", c: "font-light italic" },
+  { n: "aero", c: "font-bold lowercase tracking-wide" },
+  { n: "Kite", c: "font-semibold italic" },
+];
+
+function LogoDemo() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const rij = (omgekeerd: boolean) => (
+    <div className="mask-fade-x overflow-hidden">
+      <div
+        className="flex w-max animate-marquee-x gap-10 py-3 group-hover/logos:[animation-play-state:paused]"
+        style={{ ["--marquee-duration" as string]: omgekeerd ? "26s" : "22s", animationDirection: omgekeerd ? "reverse" : undefined, animationPlayState: inView ? undefined : "paused" }}
+      >
+        {[...MERKEN, ...MERKEN].map((m, i) => (
+          <span key={i} aria-hidden={i >= MERKEN.length || undefined} className={cn("text-[1.25rem] text-ink/45 transition-colors duration-300 hover:text-ink dark:text-white/40 dark:hover:text-white", m.c)}>
+            {m.n}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <div ref={ref}>
+      <Stage className="group/logos flex h-[400px] flex-col justify-center gap-4 p-4">
+        <p className="relative z-30 text-center text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ink-subtle dark:text-white/40">Vertrouwd door groeiende merken</p>
+        <div className="relative z-10">{rij(false)}</div>
+        <div className="relative z-10">{rij(true)}</div>
+      </Stage>
+    </div>
+  );
+}
+
+/* ── 13. Formulieren ───────────────────────────────────────────────────── */
+
+function FormDemo() {
+  const [email, setEmail] = React.useState("");
+  const [status, setStatus] = React.useState<"leeg" | "bezig" | "klaar">("leeg");
+  const geldig = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  const fout = email.length > 3 && !geldig;
+  return (
+    <Stage className="flex h-[400px] items-center justify-center p-6">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!geldig || status !== "leeg") return;
+          setStatus("bezig");
+          window.setTimeout(() => setStatus("klaar"), 1200);
+          window.setTimeout(() => {
+            setStatus("leeg");
+            setEmail("");
+          }, 3600);
+        }}
+        className="relative z-30 w-full max-w-[300px] rounded-2xl border border-line bg-surface p-5 shadow-[0_24px_50px_-32px_rgba(15,20,40,0.5)] dark:border-white/10 dark:bg-white/[0.04]"
+      >
+        <p className="text-[13px] font-semibold">Blijf op de hoogte</p>
+        <label className="relative mt-4 block">
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder=" "
+            className={cn(
+              "peer h-12 w-full rounded-xl border bg-transparent px-3.5 pt-4 text-[13px] outline-none transition-[border-color,box-shadow] duration-300 focus:shadow-[0_0_0_4px_rgb(var(--glow-rgb)/0.12)]",
+              fout ? "border-destructive" : geldig ? "border-success" : "border-line focus:border-ink/50 dark:border-white/15 dark:focus:border-white/40",
+            )}
+          />
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-ink-subtle transition-all duration-300 peer-focus:top-3.5 peer-focus:text-[10px] peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[10px] dark:text-white/45">
+            E-mailadres
+          </span>
+          {geldig && <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-success" aria-hidden />}
+        </label>
+        <p className={cn("mt-1.5 h-4 text-[11px] text-destructive transition-opacity", fout ? "opacity-100" : "opacity-0")}>Dat lijkt nog geen e-mailadres.</p>
+        <button
+          type="submit"
+          disabled={!geldig && status === "leeg"}
+          className={cn(
+            "mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[12.5px] font-semibold transition-all duration-300 disabled:opacity-40",
+            status === "klaar" ? "bg-success text-white" : "bg-ink text-page dark:bg-white dark:text-[#0a0b10]",
+          )}
+        >
+          {status === "bezig" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : status === "klaar" ? <Check className="h-4 w-4" aria-hidden /> : null}
+          {status === "klaar" ? "Aangemeld" : "Aanmelden"}
+        </button>
+      </form>
+    </Stage>
+  );
+}
+
+/* ── 14. Achtergronden ─────────────────────────────────────────────────── */
+
+const STIJLEN = ["Aurora", "Raster", "Mesh"] as const;
+
+function AchtergrondDemo() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [stijl, setStijl] = React.useState(0);
+  const [vast, setVast] = React.useState(false);
+  const vlak = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (!inView || vast) return;
+    const id = window.setInterval(() => setStijl((i) => (i + 1) % STIJLEN.length), 3200);
+    return () => window.clearInterval(id);
+  }, [inView, vast]);
+  return (
+    <div ref={ref} onPointerEnter={() => setVast(true)} onPointerLeave={() => setVast(false)}>
+      <Stage className="h-[400px]">
+        <div
+          ref={vlak}
+          className="absolute inset-0 overflow-hidden bg-[#0b0c12]"
+          onPointerMove={(e) => {
+            const r = vlak.current?.getBoundingClientRect();
+            if (r) vlak.current!.style.setProperty("--sx", `${e.clientX - r.left}px`), vlak.current!.style.setProperty("--sy", `${e.clientY - r.top}px`);
+          }}
+        >
+          {/* Aurora */}
+          <div className={cn("absolute inset-0 transition-opacity duration-1000", stijl === 0 ? "opacity-100" : "opacity-0")}>
+            <div className="absolute -left-1/4 top-0 h-[120%] w-[70%] animate-[rd-drijf_9s_ease-in-out_infinite_alternate] rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.55),transparent)] blur-2xl" />
+            <div className="absolute -right-1/4 bottom-0 h-[110%] w-[70%] animate-[rd-drijf_11s_ease-in-out_infinite_alternate-reverse] rounded-full bg-[radial-gradient(closest-side,rgba(236,72,153,0.4),transparent)] blur-2xl" />
+            <div className="absolute left-1/4 top-1/3 h-[60%] w-[50%] animate-[rd-drijf_13s_ease-in-out_infinite_alternate] rounded-full bg-[radial-gradient(closest-side,rgba(6,182,212,0.35),transparent)] blur-2xl" />
+          </div>
+          {/* Raster met spotlight */}
+          <div className={cn("absolute inset-0 transition-opacity duration-1000", stijl === 1 ? "opacity-100" : "opacity-0")}>
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(70%_70%_at_50%_50%,#000,transparent)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(240px_circle_at_var(--sx,50%)_var(--sy,40%),rgba(255,255,255,0.14),transparent_60%)]" />
+          </div>
+          {/* Mesh */}
+          <div className={cn("absolute inset-0 transition-opacity duration-1000", stijl === 2 ? "opacity-100" : "opacity-0")}>
+            <div className="absolute inset-0 bg-[radial-gradient(at_20%_20%,rgba(194,178,147,0.55),transparent_45%),radial-gradient(at_80%_30%,rgba(59,130,246,0.45),transparent_45%),radial-gradient(at_50%_90%,rgba(217,70,239,0.35),transparent_50%)]" />
+          </div>
+          <div className="absolute inset-0 grid place-items-center">
+            <p className="text-center text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] text-white">
+              Een achtergrond
+              <br />
+              <span className="text-white/60">die blijft hangen</span>
+            </p>
+          </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-4 z-30 flex justify-center gap-1.5">
+          {STIJLEN.map((n, i) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setStijl(i)}
+              className={cn("rounded-full border px-3 py-1 font-mono text-[10.5px] transition-colors duration-300", stijl === i ? "border-white/60 bg-white text-[#0a0b10]" : "border-white/15 bg-white/[0.06] text-white/70 hover:text-white")}
+            >
+              {n.toLowerCase()}
+            </button>
+          ))}
+        </div>
+      </Stage>
+      <style>{`@keyframes rd-drijf { from { transform: translate3d(-6%, -4%, 0) scale(1); } to { transform: translate3d(8%, 6%, 0) scale(1.15); } }`}</style>
+    </div>
+  );
+}
+
+/* ── 15. Meldingen ─────────────────────────────────────────────────────── */
+
+const MELDINGEN = [
+  { icon: Bell, titel: "Nieuwe aanvraag", tekst: "Sanne uit Haarlem · website + SEO" },
+  { icon: CreditCard, titel: "Betaling ontvangen", tekst: "€ 1.249,00 · pakket Groei" },
+  { icon: CalendarCheck, titel: "Afspraak bevestigd", tekst: "Kennismaking · donderdag 10:30" },
+  { icon: Star, titel: "Nieuwe review", tekst: "★★★★★ “Supersnel en strak werk”" },
+];
+
+function MeldingDemo() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  const [teller, setTeller] = React.useState(3);
+  const [vast, setVast] = React.useState(false);
+  React.useEffect(() => {
+    if (!inView || vast) return;
+    const id = window.setInterval(() => setTeller((t) => t + 1), 2100);
+    return () => window.clearInterval(id);
+  }, [inView, vast]);
+  const zichtbaar = [teller, teller - 1, teller - 2].map((t) => ({ t, m: MELDINGEN[t % MELDINGEN.length] }));
+  return (
+    <div ref={ref} onPointerEnter={() => setVast(true)} onPointerLeave={() => setVast(false)}>
+      <Stage className="flex h-[400px] items-start justify-center p-6 pt-10">
+        <ul className="relative z-30 w-full max-w-[320px] space-y-2.5">
+          {zichtbaar.map(({ t, m }, i) => (
+            <li
+              key={t}
+              className={cn(
+                "flex items-center gap-3 rounded-2xl border border-line bg-surface/90 p-3 shadow-[0_18px_40px_-28px_rgba(15,20,40,0.55)] backdrop-blur transition-[opacity,transform] duration-500 dark:border-white/10 dark:bg-white/[0.06]",
+                i === 0 && "enter",
+              )}
+              style={{ opacity: 1 - i * 0.28, transform: `scale(${1 - i * 0.03})`, ["--in-y" as string]: "-14px", ["--dur" as string]: "0.5s" }}
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink text-page dark:bg-white dark:text-[#0a0b10]">
+                <m.icon className="h-4 w-4" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[12.5px] font-semibold">{m.titel}</span>
+                <span className="block truncate text-[11.5px] text-ink-muted dark:text-white/55">{m.tekst}</span>
+              </span>
+              <span className="ml-auto self-start text-[10px] text-ink-subtle dark:text-white/40">nu</span>
+            </li>
+          ))}
+        </ul>
+      </Stage>
+    </div>
+  );
+}
+
+/** De tweede band: bouwstenen uit de componentenbibliotheek. */
+function KaartenTwee() {
+  return (
+    <>
+      <ShowcaseCard
+        icon={
+          <LijnIcoon>
+            <rect x="10" y="22" width="92" height="26" rx="13" />
+            <rect x="40" y="28" width="24" height="14" rx="7" fill="currentColor" fillOpacity="0.15" />
+            <path d="M22 35h8M72 35h8M86 35h8" />
+          </LijnIcoon>
+        }
+        title="Navigatie"
+        code="group-hover:"
+        text="Een menu dat meebeweegt: de markering glijdt soepel naar waar je wijst. Klein detail, groot verschil in gevoel."
+      >
+        <NavDemo />
+      </ShowcaseCard>
+      <ShowcaseCard
+        icon={
+          <LijnIcoon>
+            <rect x="30" y="8" width="52" height="14" rx="7" />
+            <circle cx="72" cy="15" r="4" fill="currentColor" fillOpacity="0.3" />
+            <rect x="16" y="30" width="36" height="32" rx="4" />
+            <rect x="60" y="30" width="36" height="32" rx="4" />
+            <path d="M24 40h14M68 40h14" strokeOpacity="0.5" />
+          </LijnIcoon>
+        }
+        title="Prijzen"
+        code="peer-checked:"
+        text="Prijstabellen met een schakelaar voor maandelijks of jaarlijks. De bedragen wisselen vloeiend mee."
+      >
+        <PrijsDemo />
+      </ShowcaseCard>
+      <ShowcaseCard
+        icon={
+          <LijnIcoon>
+            <circle cx="24" cy="34" r="9" />
+            <path d="M46 43l9-18 9 18z" />
+            <rect x="78" y="25" width="18" height="18" rx="4" />
+            <path d="M12 58h88" strokeOpacity="0.35" />
+          </LijnIcoon>
+        }
+        title="Logo's"
+        code="animate-marquee"
+        text="Logobanden die rustig doorlopen, met fade aan de randen. Wijs erop en ze staan stil."
+      >
+        <LogoDemo />
+      </ShowcaseCard>
+      <ShowcaseCard
+        icon={
+          <LijnIcoon>
+            <rect x="14" y="14" width="84" height="18" rx="5" />
+            <rect x="14" y="40" width="54" height="18" rx="9" fill="currentColor" fillOpacity="0.12" />
+            <path d="M78 48l5 5 9-10" />
+          </LijnIcoon>
+        }
+        title="Formulieren"
+        code="peer-focus:"
+        text="Velden met zwevende labels, directe controle en een knop die laat zien dat het gelukt is. Probeer maar."
+      >
+        <FormDemo />
+      </ShowcaseCard>
+      <ShowcaseCard
+        icon={
+          <LijnIcoon>
+            <circle cx="42" cy="34" r="18" />
+            <circle cx="66" cy="38" r="20" strokeOpacity="0.5" />
+            <path d="M12 62h88" strokeOpacity="0.3" />
+          </LijnIcoon>
+        }
+        title="Achtergronden"
+        code="bg-radial"
+        text="Aurora, raster met spotlight of een zachte mesh: achtergronden die je hero laten opvallen zonder te schreeuwen."
+      >
+        <AchtergrondDemo />
+      </ShowcaseCard>
+      <ShowcaseCard
+        icon={
+          <LijnIcoon>
+            <rect x="22" y="10" width="68" height="14" rx="5" />
+            <rect x="18" y="29" width="76" height="14" rx="5" strokeOpacity="0.7" />
+            <rect x="14" y="48" width="84" height="14" rx="5" strokeOpacity="0.4" />
+          </LijnIcoon>
+        }
+        title="Meldingen"
+        code="animate-in"
+        text="Meldingen die rustig binnenschuiven en weer plaatsmaken. Perfect voor dashboards en webapps."
+      >
+        <MeldingDemo />
+      </ShowcaseCard>
+    </>
+  );
+}
+
 /* ── Het raster ─────────────────────────────────────────────────────────── */
 
-export default function FeatureShowcaseGrid() {
+/** De zes kaarten (één ronde van de band). */
+function Kaarten() {
   return (
-    <div className="px-5 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-[1264px] grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+    <>
         <ShowcaseCard
           icon={(
             <svg
-                        className="h-[54px] w-auto text-white [--site-background:hsl(var(--page))]" aria-hidden="true"
+                        className="h-[54px] w-auto text-ink [--site-background:#f3f4f6] dark:text-white dark:[--site-background:hsl(var(--page))]" aria-hidden="true"
                         width="112"
                         height="72"
                         viewBox="0 0 112 72"
@@ -456,9 +1101,26 @@ export default function FeatureShowcaseGrid() {
         </ShowcaseCard>
 
         <ShowcaseCard
+          icon={
+            <LijnIcoon>
+              <rect x="12" y="12" width="62" height="38" rx="3" />
+              <path d="M6 55h74l-4 5H10z" />
+              <rect x="82" y="20" width="22" height="38" rx="4" />
+              <path d="M90 25h6" />
+              <path d="M20 22h26M20 28h16" strokeOpacity="0.4" />
+            </LijnIcoon>
+          }
+          title="Responsive"
+          code="@container"
+          text="Eén ontwerp dat zich aanpast aan elk scherm, van telefoon tot breedbeeld. Elk blok kijkt naar zijn eigen ruimte, niet alleen naar het venster."
+        >
+          <ResponsiveDemo />
+        </ShowcaseCard>
+
+        <ShowcaseCard
           icon={(
             <svg
-                        className="h-[54px] w-auto text-white [--site-background:hsl(var(--page))]" aria-hidden="true"
+                        className="h-[54px] w-auto text-ink [--site-background:#f3f4f6] dark:text-white dark:[--site-background:hsl(var(--page))]" aria-hidden="true"
                         width="112"
                         height="72"
                         viewBox="0 0 112 72"
@@ -520,7 +1182,7 @@ export default function FeatureShowcaseGrid() {
           code="dark:"
           text={
             <>
-              Geen fan van felle schermen? Met <code className="font-semibold text-white/80">dark:</code> voor elke kleur krijgt je website een strakke donkere modus, net als deze site. Sleep of beweeg over het scherm.
+              Geen fan van felle schermen? Met <code className="font-semibold text-ink dark:text-white/80">dark:</code> voor elke kleur krijgt je website een strakke donkere modus, net als deze site. Sleep of beweeg over het scherm.
             </>
           }
         >
@@ -528,9 +1190,24 @@ export default function FeatureShowcaseGrid() {
         </ShowcaseCard>
 
         <ShowcaseCard
+          icon={
+            <LijnIcoon>
+              <rect x="14" y="22" width="46" height="26" rx="13" />
+              <circle cx="47" cy="35" r="9" fill="currentColor" fillOpacity="0.15" />
+              <path d="M72 26v26l6-6 5 10 4-2-5-10h8z" />
+            </LijnIcoon>
+          }
+          title="Micro-interacties"
+          code="active:scale-95"
+          text="De kleine dingen maken het verschil: schakelaars, knoppen en bevestigingen die direct reageren. Zo voelt je site als een app."
+        >
+          <MicroDemo />
+        </ShowcaseCard>
+
+        <ShowcaseCard
           icon={(
             <svg
-                        className="h-[54px] w-auto text-white [--site-background:hsl(var(--page))]" aria-hidden="true"
+                        className="h-[54px] w-auto text-ink [--site-background:#f3f4f6] dark:text-white dark:[--site-background:hsl(var(--page))]" aria-hidden="true"
                         width="112"
                         height="72"
                         viewBox="0 0 112 72"
@@ -555,9 +1232,25 @@ export default function FeatureShowcaseGrid() {
         </ShowcaseCard>
 
         <ShowcaseCard
+          icon={
+            <LijnIcoon>
+              <path d="M26 54a30 30 0 1 1 60 0" />
+              <path d="M32 54a24 24 0 0 1 48 0" strokeOpacity="0.35" />
+              <path d="M56 54l14-18" />
+              <circle cx="56" cy="54" r="3" fill="currentColor" />
+            </LijnIcoon>
+          }
+          title="Core Web Vitals"
+          code="next/image"
+          text="Snel is niet genoeg, het moet meetbaar snel zijn. Bij elke oplevering toetsen we de cijfers waar Google op let."
+        >
+          <VitalsDemo />
+        </ShowcaseCard>
+
+        <ShowcaseCard
           icon={(
             <svg
-                        className="h-[54px] w-auto text-white [--site-background:hsl(var(--page))]" aria-hidden="true"
+                        className="h-[54px] w-auto text-ink [--site-background:#f3f4f6] dark:text-white dark:[--site-background:hsl(var(--page))]" aria-hidden="true"
                         width="112"
                         height="72"
                         viewBox="0 0 112 72"
@@ -612,7 +1305,7 @@ export default function FeatureShowcaseGrid() {
         <ShowcaseCard
           icon={(
             <svg
-                      className="h-[54px] w-auto text-white [--site-background:hsl(var(--page))]" aria-hidden="true"
+                      className="h-[54px] w-auto text-ink [--site-background:#f3f4f6] dark:text-white dark:[--site-background:hsl(var(--page))]" aria-hidden="true"
                       width="112"
                       height="72"
                       viewBox="0 0 112 72"
@@ -685,7 +1378,7 @@ export default function FeatureShowcaseGrid() {
         <ShowcaseCard
           icon={(
             <svg
-                      className="h-[54px] w-auto text-white [--site-background:hsl(var(--page))]" aria-hidden="true"
+                      className="h-[54px] w-auto text-ink [--site-background:#f3f4f6] dark:text-white dark:[--site-background:hsl(var(--page))]" aria-hidden="true"
                       width="112"
                       height="72"
                       viewBox="0 0 112 72"
@@ -761,10 +1454,69 @@ export default function FeatureShowcaseGrid() {
           title="Verlopen"
           code="bg-linear-to-r"
           text="Geen ingewikkelde syntax meer: zijdezachte kleurverlopen met een paar utility-klassen."
-          className="hidden md:block"
         >
           <GradientDemo />
         </ShowcaseCard>
+    </>
+  );
+}
+
+/** React 18 kent `inert` nog niet als prop; als attribuut werkt hij wel. */
+const INERT = { inert: "" } as unknown as React.HTMLAttributes<HTMLDivElement>;
+
+/**
+ * Telefoon: een rij om zelf door te vegen (met stippen). Tablet en groter: een
+ * lopende band over de volle breedte die stilstaat zodra je erop wijst of er
+ * met het toetsenbord in zit, met een pauzeknop. De tweede ronde maakt de lus
+ * naadloos en is onzichtbaar voor voorleessoftware en de Tab-toets.
+ */
+/** Eén lopende band (vanaf tablet), of een veegrij op telefoon. */
+function Band({ children, omgekeerd = false, duur, gepauzeerd }: { children: React.ReactNode; omgekeerd?: boolean; duur: string; gepauzeerd: boolean }) {
+  return (
+    <div className="md:mask-fade-x md:overflow-hidden">
+      <div
+        className={cn(
+          "swipe-row md:flex md:w-max md:animate-marquee-x md:py-3 md:hover:[animation-play-state:paused] md:focus-within:[animation-play-state:paused] motion-reduce:md:animate-none",
+          gepauzeerd && "md:[animation-play-state:paused]",
+        )}
+        style={{ ["--marquee-duration" as string]: duur, ["--swipe-w" as string]: "88%", animationDirection: omgekeerd ? "reverse" : undefined }}
+      >
+        {children}
+        <div className="hidden md:contents motion-reduce:md:hidden" aria-hidden {...INERT}>
+          {children}
+        </div>
+      </div>
+      <SwipeDots />
+    </div>
+  );
+}
+
+/**
+ * Telefoon: twee rijen om zelf door te vegen (met stippen). Tablet en groter:
+ * twee lopende banden over de volle breedte, de tweede de andere kant op. Ze
+ * staan stil zodra je erop wijst of er met het toetsenbord in zit, en met de
+ * pauzeknop. De tweede ronde per band maakt de lus naadloos en is onzichtbaar
+ * voor voorleessoftware en de Tab-toets.
+ */
+export default function FeatureShowcaseGrid() {
+  const [gepauzeerd, setGepauzeerd] = React.useState(false);
+  return (
+    <div className="space-y-6 px-5 sm:px-6 md:space-y-2 md:px-0">
+      <Band duur="150s" gepauzeerd={gepauzeerd}>
+        <Kaarten />
+      </Band>
+      <Band duur="120s" omgekeerd gepauzeerd={gepauzeerd}>
+        <KaartenTwee />
+      </Band>
+      <div className="mt-6 hidden justify-center md:flex motion-reduce:md:hidden">
+        <button
+          type="button"
+          onClick={() => setGepauzeerd((p) => !p)}
+          aria-label={gepauzeerd ? "Laat de kaarten weer lopen" : "Zet de lopende kaarten stil"}
+          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface/70 text-ink-muted backdrop-blur transition-colors duration-300 hover:border-line-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+        >
+          {gepauzeerd ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+        </button>
       </div>
     </div>
   );

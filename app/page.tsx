@@ -5,24 +5,25 @@
  * dezelfde witruimte en dezelfde kop, zonder scheidingslijnen ertussen.
  *
  *   hero (video in licht, bewegende kubus in donker) → beoordelingen en
- *   klantlogo's → diensten (bento) → waarom Reactly + kerncijfers →
- *   prijzen (vanaf € 499) → werkwijze → techniek-showcase → ervaringen → veelgestelde vragen →
- *   afsluiter → contact
+ *   klantlogo's → diensten (bento) →
+ *   prijzen (vanaf € 499) → werkwijze → techniek-showcase → ervaringen →
+ *   achter de schermen (3D-ring) → veelgestelde vragen → afsluiter.
+ *   Het contactformulier staat op /contact; de footer heeft alle gegevens,
+ *   dus hier geen derde contactblok achter de afsluiter
  */
 
 import type { Metadata } from "next";
 
-import ContactSection from "@/components/site/ContactSection";
 import CtaBand from "@/components/site/CtaBand";
 import FaqSection from "@/components/site/FaqSection";
 import Reviews from "@/components/site/Reviews";
+import AchterDeSchermen from "@/components/site/home/AchterDeSchermen";
 import Hero from "@/components/site/home/Hero";
 import PricingTeaser from "@/components/site/home/PricingTeaser";
 import Process from "@/components/site/home/Process";
 import Services from "@/components/site/home/Services";
 import TechShowcase from "@/components/site/home/TechShowcase";
 import TrustBand from "@/components/site/home/TrustBand";
-import WhyReactly from "@/components/site/home/WhyReactly";
 import { ALL_FAQS } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -37,14 +38,13 @@ export default function Home() {
       <Hero />
       <TrustBand />
       <Services />
-      <WhyReactly />
       <PricingTeaser />
       <Process />
       <TechShowcase />
       <Reviews />
+      <AchterDeSchermen />
       <FaqSection items={HOME_FAQ} />
       <CtaBand />
-      <ContactSection />
     </>
   );
 }

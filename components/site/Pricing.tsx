@@ -23,6 +23,7 @@ import { ArrowRight, Check, Clock, Gauge, Loader2, Search, ShieldCheck, Sparkles
 
 import { RubikCube } from "./RubikCube";
 import { useOfferte } from "./offerte/OfferteProvider";
+import { SwipeDots } from "./SwipeDots";
 import { track } from "@/lib/analytics";
 import { ADDONS, CARE_PLAN, WEBSITE_TIERS, euro, type Tier, type TierId } from "@/lib/content";
 import { submitLead, toFieldErrorMap } from "@/lib/leads/client";
@@ -34,11 +35,14 @@ import { cn } from "@/lib/utils";
 export function PricingTiers() {
   React.useEffect(() => track("view_pricing", { content_name: "Websitepakketten" }), []);
   return (
-    <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {WEBSITE_TIERS.map((t) => (
-        <TierCard key={t.id} tier={t} />
-      ))}
-    </div>
+    <>
+      <div className="swipe-row grid items-stretch gap-4 pt-4 md:grid-cols-2 md:pt-0 xl:grid-cols-4" style={{ ["--swipe-w" as string]: "86%" }}>
+        {WEBSITE_TIERS.map((t) => (
+          <TierCard key={t.id} tier={t} />
+        ))}
+      </div>
+      <SwipeDots />
+    </>
   );
 }
 

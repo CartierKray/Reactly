@@ -9,12 +9,31 @@ import { cn } from "@/lib/utils";
  * breed met een lege rechterhelft: identiek beeld, volgt het thema en kost
  * geen extra verzoek.
  */
+/** Het lettertype van het logo, ook voor grote watermerken van het woordmerk. */
+export const WOORDMERK_FONT = { fontFamily: "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" } as const;
+
 export function Wordmark({ className }: { className?: string }) {
   return (
+    <span translate="no" className={cn("select-none text-[1.6rem] font-bold italic leading-none tracking-[-0.01em]", className)} style={WOORDMERK_FONT}>
+      Reactly
+    </span>
+  );
+}
+
+/**
+ * Het logo als groot watermerk: dezelfde vette cursieve letters, zacht
+ * weglopend naar transparant. Puur decoratie (aria-hidden).
+ */
+export function WoordmerkWatermerk({ className }: { className?: string }) {
+  return (
     <span
+      aria-hidden
       translate="no"
-      className={cn("select-none text-[1.6rem] font-bold italic leading-none tracking-[-0.01em]", className)}
-      style={{ fontFamily: "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+      className={cn(
+        "pointer-events-none block select-none bg-[linear-gradient(180deg,rgba(255,255,255,0.12)_10%,rgba(255,255,255,0)_85%)] bg-clip-text font-bold italic leading-[0.8] tracking-[-0.04em] text-transparent",
+        className,
+      )}
+      style={WOORDMERK_FONT}
     >
       Reactly
     </span>

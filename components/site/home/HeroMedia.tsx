@@ -37,6 +37,7 @@ function SplineScene({ scene, onLoad }: { scene: string; onLoad: () => void }) {
   React.useEffect(() => {
     let app: { dispose: () => void; stop: () => void; play: () => void; setZoom: (z: number) => void } | undefined;
     let io: IntersectionObserver | undefined;
+    let onResize: (() => void) | undefined;
     let cancelled = false;
     (async () => {
       const { Application } = await import("@splinetool/runtime");
@@ -45,12 +46,35 @@ function SplineScene({ scene, onLoad }: { scene: string; onLoad: () => void }) {
       app = instance;
       await instance.load(scene);
       if (cancelled) return;
-      // Telefoon en tablet: het vlak is lager dan op desktop, dus iets verder
-      // inzoomen zodat de kubus even groot oogt.
-      const el = wrapRef.current;
-      if (el && window.matchMedia("(max-width: 1023px)").matches) {
-        instance.setZoom(Math.min(1.25, Math.max(1, 560 / (el.clientHeight || 400))));
-      }
+      // Grootte per scherm. De scène houdt de kubus even groot in pixels, hoe
+      // klein het vlak ook is; op een telefoon viel hij daardoor ver buiten beeld.
+      //  - laptop en desktop: zoals ontworpen (zoom 1, ongemoeid);
+      //  - tablet: iets kleiner dan voorheen (0,85; toen ±1,2), heel in beeld;
+      //  - telefoon: passend, naar de kortste zijde (±0,45).
+      // Opnieuw bij draaien of venster vergroten, anders blijft bijvoorbeeld de
+      // telefoonstand hangen als je een tablet naar liggend draait.
+      let zoom = 1;
+      const pasZoomAan = () => {
+        const el = wrapRef.current;
+        if (!el) return;
+        const doel =
+          window.innerWidth >= 1024
+            ? 1
+            : window.innerWidth >= 768
+              ? 0.85
+              : Math.min(0.72, Math.max(0.4, (Math.min(el.clientWidth, el.clientHeight) || 380) / 830));
+        if (Math.abs(doel - zoom) > 0.01) {
+          instance.setZoom(doel);
+          zoom = doel;
+        }
+      };
+      pasZoomAan();
+      let timer = 0;
+      onResize = () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(pasZoomAan, 150);
+      };
+      window.addEventListener("resize", onResize);
       onLoad();
       if (wrapRef.current && "IntersectionObserver" in window) {
         io = new IntersectionObserver(([e]) => (e.isIntersecting ? instance.play() : instance.stop()), { threshold: 0 });
@@ -60,6 +84,7 @@ function SplineScene({ scene, onLoad }: { scene: string; onLoad: () => void }) {
     return () => {
       cancelled = true;
       io?.disconnect();
+      if (onResize) window.removeEventListener("resize", onResize);
       app?.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -13,6 +13,7 @@ import { ArrowRight, Sparkles, Wand2 } from "lucide-react";
 
 import { Container, Section, SectionHeading } from "../Layout";
 import Reveal from "../Reveal";
+import { SwipeDots } from "../SwipeDots";
 import { PRICE_FROM, WEBSITE_TIERS, euro } from "@/lib/content";
 import { offerteHref } from "@/lib/offerte";
 import { order } from "@/lib/motion";
@@ -35,7 +36,7 @@ export default function PricingTeaser() {
           />
         </Reveal>
 
-        <Reveal group className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal group className="swipe-row mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-4" style={{ ["--swipe-w" as string]: "72%" }}>
           {WEBSITE_TIERS.map((t, i) => (
             <Link
               key={t.id}
@@ -64,6 +65,7 @@ export default function PricingTeaser() {
             </Link>
           ))}
         </Reveal>
+        <SwipeDots />
 
         <Reveal className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href="/prijzen#samenstellen" className="btn btn-outline group">

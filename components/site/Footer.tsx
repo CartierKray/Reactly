@@ -11,7 +11,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 
-import { Wordmark } from "./Brand";
+import { Wordmark, WoordmerkWatermerk } from "./Brand";
 import { CookieSettingsButton } from "./Consent";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import Reveal from "./Reveal";
@@ -183,11 +183,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Groot woordmerk als afsluiter. */}
-      <div aria-hidden className="pointer-events-none -mb-[3vw] select-none overflow-hidden">
-        <p className="bg-[linear-gradient(180deg,rgba(255,255,255,0.11)_10%,rgba(255,255,255,0)_85%)] bg-clip-text text-center font-display text-[24vw] font-semibold leading-[0.8] tracking-[-0.05em] text-transparent">
-          Reactly
-        </p>
+      {/* Het logo groot als afsluiter, in de echte logoletter. */}
+      <div aria-hidden className="pointer-events-none -mb-[3vw] select-none overflow-hidden text-center">
+        <WoordmerkWatermerk className="pr-[2vw] text-[25vw]" />
       </div>
     </footer>
   );

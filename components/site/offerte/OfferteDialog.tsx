@@ -4,9 +4,9 @@
  * components/site/offerte/OfferteDialog.tsx
  *
  * De aanvraag als venster, geopend vanaf elke offerteknop op de site (zie
- * OfferteProvider). Telefoon: schermvullend; tablet: met een kleine marge;
- * desktop: een groot, gecentreerd venster met links het overzicht en rechts de
- * vraag. Escape of het kruisje sluit het; je keuzes blijven bewaard.
+ * OfferteProvider). Telefoon: schermvullend; tablet en desktop: een smal,
+ * hoog venster in het midden, met één vraag tegelijk (MEDVi-stijl). Escape of
+ * het kruisje sluit het; je keuzes blijven bewaard.
  * Deze code laadt pas bij de eerste klik (of als je met de muis over een
  * offerteknop gaat), dus niet bij het openen van de pagina.
  */
@@ -33,7 +33,7 @@ export default function OfferteDialog({
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={(e) => e.preventDefault()}
-          className="fixed inset-0 z-[211] flex flex-col overflow-hidden bg-page text-ink outline-none duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none sm:inset-4 sm:rounded-[1.75rem] sm:border sm:border-line sm:shadow-dialog lg:inset-auto lg:left-1/2 lg:top-1/2 lg:h-[min(820px,calc(100dvh-3rem))] lg:w-[min(1140px,calc(100vw-3rem))] lg:-translate-x-1/2 lg:-translate-y-1/2"
+          className="fixed inset-0 z-[211] flex flex-col overflow-hidden bg-page text-ink outline-none duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:h-[min(860px,calc(100dvh-2.5rem))] sm:w-[min(640px,calc(100vw-2.5rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[1.75rem] sm:border sm:border-line sm:shadow-dialog"
         >
           <Dialog.Title className="sr-only">Offerte aanvragen</Dialog.Title>
           <OfferteWizard variant="dialog" preset={preset} presetKey={presetKey} onClose={() => onOpenChange(false)} />

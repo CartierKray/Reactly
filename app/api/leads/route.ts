@@ -39,6 +39,12 @@ const SERVICE_ID = process.env.EMAILJS_SERVICE_ID ?? process.env.NEXT_PUBLIC_EMA
 const TEMPLATE_ID = process.env.EMAILJS_TEMPLATE_ID ?? process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "template_196x1XX";
 const PUBLIC_KEY = process.env.EMAILJS_PUBLIC_KEY ?? process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "K5wMHhtMWmcGoCuXX";
 const PRIVATE_KEY = process.env.EMAILJS_PRIVATE_KEY;
+/** Echte EmailJS-gegevens gezet? De standaardwaarden hierboven zijn plaatshouders. */
+const EMAILJS_INGESTELD = Boolean(
+  (process.env.EMAILJS_SERVICE_ID ?? process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID) &&
+    (process.env.EMAILJS_TEMPLATE_ID ?? process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID) &&
+    (process.env.EMAILJS_PUBLIC_KEY ?? process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY),
+);
 
 /** Optionele CRM-/automatiseringskoppeling (Zapier, Make, n8n…). */
 const WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL;
@@ -131,7 +137,15 @@ export async function POST(request: Request) {
 
   // 2. EmailJS vanaf de server (met privésleutel), anders via de browser.
   if (!PRIVATE_KEY) {
-    await naAflevering();
+    const [contact] = await naAflevering();
+    // Geen werkende mailroute (bijvoorbeeld zolang het domein in Resend nog niet
+    // geverifieerd is), maar de aanvraag staat wel als contact in het dashboard:
+    // dan is hij binnen en krijgt de bezoeker geen foutmelding.
+    if (!EMAILJS_INGESTELD && contact.status === "fulfilled" && contact.value) {
+      console.error("[leads] mail niet verstuurd; aanvraag alleen opgeslagen als contact in Resend");
+      log("stored-as-contact", { ip, type: lead.type });
+      return NextResponse.json({ ok: true, deliver: "server", delivered: true });
+    }
     return viaBrowser(ip, lead, templateParams);
   }
 

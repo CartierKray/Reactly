@@ -14,7 +14,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 
 import { Wordmark } from "./Brand";
-import { RubikCube } from "./RubikCube";
+import { CubeStage } from "./CubeStage";
 import Smoke from "./Smoke";
 import { TrustpilotStars } from "./Trust";
 import { toast } from "@/components/ui/use-toast";
@@ -45,9 +45,7 @@ export default function AuthPanel({ mode }: { mode: "signin" | "signup" }) {
             <div className="bg-grid mask-radial absolute inset-0 opacity-40" />
           </div>
           <Wordmark />
-          <div className="my-auto grid place-items-center py-10">
-            <RubikCube size={150} className="animate-float" />
-          </div>
+          <CubeStage className="my-auto h-[360px] w-full" zoom={0.85} />
           <figure>
             <TrustpilotStars className="h-[18px] w-[96px]" />
             <blockquote className="mt-4 text-[1.35rem] font-medium leading-snug tracking-[-0.01em]">

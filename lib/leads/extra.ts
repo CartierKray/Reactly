@@ -23,8 +23,9 @@ const sha = (v: string) => createHash("sha256").update(v.trim().toLowerCase()).d
 const schoon = (o: Record<string, string | undefined>) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v && v.trim()).map(([k, v]) => [k, v!.trim().slice(0, 250)]));
 
-export async function syncLeadContact(lead: NormalizedLead): Promise<void> {
-  if (!resendConfigured() || !isValidEmail(lead.email)) return;
+/** true als de aanvraag als contact in Resend staat. */
+export async function syncLeadContact(lead: NormalizedLead): Promise<boolean> {
+  if (!resendConfigured() || !isValidEmail(lead.email)) return false;
   try {
     const segment = await ensureSegment(process.env.RESEND_LEADS_SEGMENT || "Website-aanvragen");
     const [voornaam, ...rest] = lead.name.split(/\s+/);
@@ -44,8 +45,10 @@ export async function syncLeadContact(lead: NormalizedLead): Promise<void> {
       }),
       createOnly: { properties: { status: "nieuw" }, unsubscribed: !lead.consentMarketing },
     });
+    return true;
   } catch (e) {
     console.error("[leads] contact niet opgeslagen in Resend:", e instanceof Error ? e.message : "onbekende fout");
+    return false;
   }
 }
 

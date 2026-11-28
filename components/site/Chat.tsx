@@ -5,7 +5,9 @@
  *
  * De chatknop rechtsonder en de AI-chat, zoals bij BeterLease:
  *  - de knop is klein en direct beschikbaar, in het accent van het thema
- *    (blauw in licht, beige in donker), met een "1"-badge erbovenop;
+ *    (blauw in licht, beige in donker), met een rode, pulserende "1"-badge
+ *    erbovenop. Die verdwijnt voorgoed zodra de chat één keer geopend is
+ *    (dan weet de bezoeker dat hij er is);
  *  - na 15 seconden verschijnt eenmalig een ballonnetje "Wist je dat?";
  *  - de chat zelf (markdown, formulieren) laadt pas bij de eerste klik en
  *    blijft daarna gemount, zodat het gesprek bewaard blijft;
@@ -22,11 +24,22 @@ import { cn } from "@/lib/utils";
 const ChatBox = dynamic(() => import("./chat/ChatBox"), { ssr: false });
 
 const DISMISS_KEY = "reactly_chat_popup_dismissed";
+/** Eén keer geopend: geen badge meer. */
+const GEZIEN_KEY = "reactly_chat_gezien";
 
 export default function Chat() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
   const [bubble, setBubble] = React.useState(false);
+  const [gezien, setGezien] = React.useState(true); // pas na het mounten weten we het; zo flitst de badge niet
+
+  React.useEffect(() => {
+    try {
+      setGezien(localStorage.getItem(GEZIEN_KEY) === "1");
+    } catch {
+      setGezien(false);
+    }
+  }, []);
 
   // Ballonnetje eenmalig, 15 s na het laden, tenzij eerder gesloten.
   React.useEffect(() => {
@@ -52,6 +65,12 @@ export default function Chat() {
     setMounted(true);
     setIsOpen(true);
     setBubble(false);
+    setGezien(true);
+    try {
+      localStorage.setItem(GEZIEN_KEY, "1");
+    } catch {
+      /* geen opslag: dan alleen voor dit bezoek */
+    }
   }, []);
 
   React.useEffect(() => {
@@ -92,19 +111,28 @@ export default function Chat() {
 
       {/* Chatknop, met de badge ernaast in dezelfde houder (erboven, niet erachter). */}
       <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[110]">
-        {!isOpen && (
+        {!isOpen && !gezien && (
           <span aria-hidden className="pointer-events-none absolute -right-1 -top-1 z-10 flex h-[22px] w-[22px]">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white text-[10px] font-bold text-[#dc2626] shadow-[0_2px_8px_rgba(0,0,0,0.35)] ring-2 ring-[#dc2626]">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ef4444]/70 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-[22px] w-[22px] items-center justify-center rounded-full bg-gradient-to-b from-[#f87171] to-[#dc2626] text-[10.5px] font-bold text-white shadow-[0_4px_12px_-2px_rgba(220,38,38,0.7)] ring-2 ring-page">
               1
             </span>
           </span>
         )}
+        {!isOpen && (
+          <span
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-0 -z-10 rounded-full bg-[rgb(var(--glow-rgb)/0.55)] blur-xl transition-opacity duration-700",
+              gezien ? "opacity-40" : "animate-pulse opacity-80 motion-reduce:animate-none",
+            )}
+          />
+        )}
         <button
           type="button"
           onClick={onClick}
+          aria-label={isOpen ? "Chat sluiten" : gezien ? "Chat openen" : "Chat openen, 1 nieuw bericht"}
           aria-expanded={isOpen}
-          aria-label={isOpen ? "Chat sluiten" : "Chat openen"}
           className={cn(
             "accent-fill group relative grid h-14 w-14 place-items-center overflow-hidden rounded-full transition-transform duration-300 ease-premium hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-page",
             "shadow-[0_10px_30px_-6px_rgb(var(--glow-rgb)/0.65),inset_0_1px_0_rgba(255,255,255,0.3)]",

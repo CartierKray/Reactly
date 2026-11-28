@@ -3,7 +3,7 @@
  *
  * De aanvraag in stappen voor elke dienst, van website tot marketing.
  * Compacte, filmische kop (zelfde PageHero als de rest van de site) en
- * daaronder de wizard met het live overzicht.
+ * daaronder de wizard: één gecentreerde vraag tegelijk.
  */
 
 import type { Metadata } from "next";

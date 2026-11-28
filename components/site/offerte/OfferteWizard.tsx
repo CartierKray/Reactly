@@ -6,12 +6,14 @@
  * De aanvraag in stappen, voor elke dienst. Werkt op de pagina /offerte én als
  * venster (OfferteDialog) vanaf elke "Start je aanvraag"- of "Offerte"-knop.
  *
- *  - één vraag per scherm, met een segmentbalk per groep vragen;
+ *  - in de stijl van de MEDVi-intake (zoals bij MacroTrack): één smalle,
+ *    gecentreerde kolom, één vraag per scherm, een dunne segmentbalk, grote
+ *    keuzekaarten en de knop direct onder de vraag;
  *  - meerdere keuzes per vraag waar dat kan (diensten, doelen, situatie);
  *    planning en budget zijn één keuze en gaan daarna vanzelf door;
  *  - bij elke vraag een optionele opmerking;
- *  - een premium overzicht (opsomming) van alle keuzes, met "wijzig" per regel;
- *    op telefoon inklapbaar boven de vraag;
+ *  - pas op de laatste stap een rustig overzicht: per vraag één regel, met
+ *    "wijzig", vlak boven de verstuurknop;
  *  - een half ingevulde aanvraag blijft bewaard zolang de pagina openstaat (ook
  *    als je het venster sluit) en, met toestemming voor functionele cookies,
  *    ook na herladen (sessionStorage);
@@ -29,14 +31,12 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  ChevronDown,
   Clock,
   Compass,
   Gauge,
   Heart,
   Loader2,
   MessageSquarePlus,
-  Pencil,
   Rocket,
   Search,
   ShieldCheck,
@@ -51,8 +51,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { Wordmark } from "../Brand";
 import { WhatsAppIcon } from "../WhatsAppIcon";
-import { RubikCube } from "../RubikCube";
 import { track } from "@/lib/analytics";
 import { readConsent } from "@/lib/consent";
 import type { OffertePreset } from "@/lib/offerte";
@@ -203,6 +203,7 @@ const waardenVan = (a: Answers, s: Step): string[] =>
 
 /* ── Onderdelen ─────────────────────────────────────────────────────────── */
 
+/** Segmentbalk zoals in de MEDVi-intake: één dun segment per groep vragen. */
 function Progress({ current }: { current: number }) {
   return (
     <div
@@ -214,18 +215,35 @@ function Progress({ current }: { current: number }) {
       aria-label={`Stap ${current + 1} van ${GROUPS.length}: ${GROUPS[current]}`}
     >
       {GROUPS.map((g, i) => (
-        <div key={g} className="flex-1">
-          <div className="h-1 overflow-hidden rounded-full bg-surface-sunken">
-            <div className="accent-ink h-full rounded-full transition-[width] duration-500 ease-premium" style={{ width: i <= current ? "100%" : "0%" }} />
-          </div>
-          <span className={cn("mt-1.5 hidden text-[10px] font-semibold uppercase tracking-[0.16em] sm:block", i <= current ? "text-ink" : "text-ink-subtle")}>{g}</span>
+        <div key={g} className="h-1 flex-1 overflow-hidden rounded-full bg-ink/[0.08]">
+          <div className="h-full rounded-full bg-ink transition-[width] duration-500 ease-premium" style={{ width: i <= current ? "100%" : "0%" }} />
         </div>
       ))}
     </div>
   );
 }
 
-function ChoiceCard({ option, selected, multiple, onSelect, i }: { option: Option; selected: boolean; multiple: boolean; onSelect: () => void; i: number }) {
+/**
+ * Keuzekaart: de hele kaart is één knop, groot genoeg voor een duim. Elke keuze
+ * heeft zijn eigen kleur (`--tone`): een zacht gekleurd icoonrondje met gloed,
+ * en bij hover en keuze een gekleurde rand en gloed onder de kaart.
+ */
+function ChoiceCard({
+  option,
+  selected,
+  multiple,
+  compact,
+  onSelect,
+  i,
+}: {
+  option: Option;
+  selected: boolean;
+  multiple: boolean;
+  /** In twee kolommen alleen het label: rustiger en niets dat afbreekt. */
+  compact?: boolean;
+  onSelect: () => void;
+  i: number;
+}) {
   const Icon = option.icon;
   return (
     <button
@@ -233,34 +251,34 @@ function ChoiceCard({ option, selected, multiple, onSelect, i }: { option: Optio
       onClick={onSelect}
       role={multiple ? "checkbox" : "radio"}
       aria-checked={selected}
-      style={{ ["--tone" as string]: option.tone, ["--i" as string]: i, ["--stagger" as string]: "35ms", ["--in-y" as string]: "8px", ["--dur" as string]: "0.4s" }}
+      style={{ ["--tone" as string]: option.tone, ["--i" as string]: i, ["--stagger" as string]: "30ms", ["--in-y" as string]: "8px", ["--dur" as string]: "0.4s" }}
       className={cn(
-        "enter group relative flex w-full items-center gap-3 rounded-2xl border bg-surface p-3 text-left transition-[border-color,background-color,box-shadow,transform] duration-300 ease-premium active:scale-[0.985]",
+        "enter group relative flex w-full items-center gap-3.5 rounded-2xl border bg-surface px-3.5 py-3 text-left outline-none transition-[border-color,box-shadow,transform] duration-300 ease-premium active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-brand/50",
         selected
-          ? "border-ink/80 bg-surface-sunken shadow-[0_14px_32px_-20px_rgb(var(--glow-rgb)/0.9)] dark:border-brand/70"
-          : "border-line hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_14px_30px_-22px_rgb(var(--glow-rgb)/0.8)]",
+          ? "border-[rgb(var(--tone))] shadow-[inset_0_0_0_1px_rgb(var(--tone)),0_18px_40px_-24px_rgb(var(--tone)/0.8)]"
+          : "border-line hover:-translate-y-0.5 hover:border-[rgb(var(--tone)/0.45)] hover:shadow-[0_16px_34px_-26px_rgb(var(--tone)/0.75)]",
       )}
     >
       <span
         className={cn(
-          "grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-300",
+          "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[rgb(var(--tone)/0.12)] text-[rgb(var(--tone))] transition-[box-shadow,transform] duration-300 ease-premium",
           selected
-            ? "border-transparent bg-[rgb(var(--tone)/0.14)] text-[rgb(var(--tone))]"
-            : "border-line bg-surface-sunken text-ink-muted group-hover:text-[rgb(var(--tone))]",
+            ? "scale-105 shadow-[0_8px_22px_-6px_rgb(var(--tone)/0.75)]"
+            : "shadow-[0_6px_16px_-10px_rgb(var(--tone)/0.6)] group-hover:shadow-[0_8px_20px_-8px_rgb(var(--tone)/0.7)]",
         )}
       >
-        <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden />
+        <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13.5px] font-semibold text-ink">{option.label}</span>
-        {option.hint && <span className="block text-[12px] leading-snug text-ink-muted">{option.hint}</span>}
+        <span className="block text-[14px] font-medium leading-snug text-ink">{option.label}</span>
+        {option.hint && !compact && <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-muted">{option.hint}</span>}
       </span>
       <span
         aria-hidden
         className={cn(
-          "grid h-5 w-5 shrink-0 place-items-center border transition-colors duration-200",
-          multiple ? "rounded-md" : "rounded-full",
-          selected ? "accent-ink border-transparent" : "border-line-strong",
+          "grid h-[22px] w-[22px] shrink-0 place-items-center border transition-colors duration-200",
+          multiple ? "rounded-[7px]" : "rounded-full",
+          selected ? "border-transparent bg-[rgb(var(--tone))] text-white shadow-[0_4px_12px_-4px_rgb(var(--tone)/0.8)]" : "border-line-strong",
         )}
       >
         {selected && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -285,9 +303,8 @@ function NoteField({ value, onChange, open, onOpen }: { value: string; onChange:
     );
   return (
     <label className="enter mt-4 block" style={{ ["--in-y" as string]: "6px", ["--dur" as string]: "0.35s" }}>
-      <span className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-        Opmerking (optioneel)
-        <span className="font-normal normal-case tracking-normal text-ink-subtle tabular-nums">{value.length}/500</span>
+      <span className="mb-1.5 flex items-center justify-between text-[12.5px] font-medium text-ink">
+        Opmerking <span className="font-normal text-ink-subtle tabular-nums">{value.length}/500</span>
       </span>
       <textarea
         ref={ref}
@@ -296,9 +313,72 @@ function NoteField({ value, onChange, open, onOpen }: { value: string; onChange:
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Iets wat we moeten weten? Bijvoorbeeld een voorbeeldsite die je mooi vindt."
-        className="w-full resize-y rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[13px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-ink-subtle/80 hover:border-line-strong focus:border-ink/40 focus:shadow-[0_0_0_4px_rgb(var(--glow-rgb)/0.12)]"
+        className="w-full resize-y rounded-2xl border border-line bg-surface px-4 py-3 text-[13.5px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-ink-subtle/80 hover:border-ink/25 focus:border-ink/60 focus:shadow-[0_0_0_4px_rgb(var(--glow-rgb)/0.10)]"
       />
     </label>
+  );
+}
+
+/** Het overzicht op de laatste stap: per vraag één regel, met "Wijzig". Geen chips, geen percentages. */
+function Samenvatting({ a, pakket, onGa }: { a: Answers; pakket: string; onGa: (i: number) => void }) {
+  const rijen = STEPS.map((s, i) => ({ s, i })).filter(({ s }) => s.kind === "choice" && isBeantwoord(a, s));
+  if (!rijen.length && !pakket) return null;
+  return (
+    <section aria-labelledby="offerte-samenvatting" className="rounded-2xl bg-surface-sunken/70 px-4 py-1">
+      <h3 id="offerte-samenvatting" className="sr-only">
+        Jouw aanvraag
+      </h3>
+      <dl className="divide-y divide-line">
+        {pakket && (
+          <div className="flex items-baseline gap-4 py-3">
+            <dt className="w-20 shrink-0 text-[12.5px] text-ink-muted">Pakket</dt>
+            <dd className="min-w-0 flex-1 text-[13.5px] font-medium text-ink">{pakket}</dd>
+          </div>
+        )}
+        {rijen.map(({ s, i }) => {
+          const notitie = a.notes[s.id]?.trim();
+          return (
+            <div key={s.id} className="flex items-baseline gap-4 py-3">
+              <dt className="w-20 shrink-0 text-[12.5px] text-ink-muted">{s.label}</dt>
+              <dd className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+                <span className="min-w-0 text-[13.5px] leading-snug text-ink">
+                  {waardenVan(a, s).join(", ")}
+                  {notitie && <span className="mt-0.5 block truncate text-[12px] text-ink-muted">“{notitie}”</span>}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onGa(i)}
+                  aria-label={`${s.label} wijzigen`}
+                  className="shrink-0 text-[12px] font-medium text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+                >
+                  Wijzig
+                </button>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+  );
+}
+
+/** Vertrouwen onder de knop, in één stille regel. */
+function Vertrouwen() {
+  return (
+    <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px] text-ink-subtle">
+      <span className="inline-flex items-center gap-1.5">
+        <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+        Vrijblijvend
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <Clock className="h-3.5 w-3.5" aria-hidden />
+        Voorstel binnen 24 uur
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <Star className="h-3.5 w-3.5 fill-current text-[#00b67a]" aria-hidden />
+        4,8 op Trustpilot
+      </span>
+    </p>
   );
 }
 
@@ -326,7 +406,6 @@ export default function OfferteWizard({
   const [klaar, setKlaar] = React.useState(false);
   const [fout, setFout] = React.useState<string | null>(null);
   const [velden, setVelden] = React.useState<Record<string, string>>({});
-  const [mobielOverzicht, setMobielOverzicht] = React.useState(false);
   const startedAt = React.useRef(Date.now());
   const kopRef = React.useRef<HTMLHeadingElement>(null);
   const scrollRef = React.useRef<HTMLDivElement>(null);
@@ -429,7 +508,6 @@ export default function OfferteWizard({
     if (autoTimer.current) window.clearTimeout(autoTimer.current);
     setRichting(i > index ? 1 : -1);
     setIndex(Math.min(Math.max(0, i), STEPS.length - 1));
-    setMobielOverzicht(false);
   };
   const volgende = () => kanVerder && !laatste && naar(index + 1);
   const terug = () => index > 0 && naar(index - 1);
@@ -496,79 +574,103 @@ export default function OfferteWizard({
   }
 
   const veld =
-    "w-full rounded-xl border border-line bg-surface px-3.5 py-3 text-[13.5px] text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)] outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-ink-subtle/80 hover:border-line-strong focus:border-ink/40 focus:shadow-[0_0_0_4px_rgb(var(--glow-rgb)/0.12)] aria-[invalid=true]:border-destructive";
-  const label = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted";
+    "h-12 w-full rounded-2xl border border-line bg-surface px-4 text-[14px] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-ink-subtle/80 hover:border-ink/25 focus:border-ink/60 focus:shadow-[0_0_0_4px_rgb(var(--glow-rgb)/0.10)] aria-[invalid=true]:border-destructive";
+  const label = "mb-1.5 block text-[12.5px] font-medium text-ink";
 
   /* ── Bedankt ── */
   if (klaar) {
     const voornaam = a.name.trim().split(/\s+/)[0];
-    return (
-      <div data-wizard className={cn("grid", dialog ? "h-full min-h-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]" : "gap-5 lg:grid-cols-[0.9fr_1.1fr]")}>
-        <Overzicht a={a} pakket={pakket} index={STEPS.length} klaar onGa={() => {}} className={cn("hidden lg:flex", dialog && "min-h-0 rounded-none border-0")} />
-        <div className={cn("relative flex flex-col items-center overflow-y-auto p-7 text-center sm:p-12", dialog ? "min-h-0 justify-center" : "card enter")}>
-          {dialog && <SluitKnop onClose={onClose} />}
-          <span className="accent-ink grid h-14 w-14 place-items-center rounded-full">
-            <Check className="h-7 w-7" strokeWidth={2.6} aria-hidden />
-          </span>
-          <h2 ref={kopRef} tabIndex={-1} className="mt-6 text-[1.7rem] leading-tight tracking-[-0.02em] text-ink outline-none">
-            Bedankt{voornaam ? `, ${voornaam}` : ""}!
-          </h2>
-          <p className="mt-3 max-w-md text-[14px] leading-relaxed text-ink-muted">
-            We hebben je aanvraag ontvangen. Binnen 24 uur ontvang je een voorstel op maat, met planning en investering.
-            {a.email ? " Er staat een bevestiging in je mailbox." : ""}
-          </p>
-          <ol className="mt-7 w-full max-w-md space-y-2.5 text-left">
-            {["We bekijken je aanvraag persoonlijk", "Je ontvangt binnen 24 uur een voorstel op maat", "We plannen een vrijblijvende kennismaking"].map((t, i) => (
-              <li key={t} className="flex items-center gap-3 rounded-xl border border-line bg-surface-sunken/60 px-4 py-3 text-[13px] text-ink">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-semibold text-page">{i + 1}</span>
-                {t}
-              </li>
-            ))}
-          </ol>
-          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
-            {dialog ? (
-              <button type="button" onClick={onClose} className="btn btn-primary">
-                Sluiten
-              </button>
-            ) : (
-              <Link href="/" className="btn btn-primary">
-                Terug naar home
-              </Link>
-            )}
-            <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-              WhatsApp ons
-            </a>
-          </div>
+    const inhoud = (
+      <div className="enter mx-auto flex w-full max-w-[440px] flex-col items-center text-center">
+        <Wordmark className="mb-7 text-[1.35rem] text-ink" />
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-ink text-page">
+          <Check className="h-7 w-7" strokeWidth={2.4} aria-hidden />
+        </span>
+        <h2 ref={kopRef} tabIndex={-1} className="mt-6 text-[1.75rem] font-medium leading-tight tracking-[-0.025em] text-ink outline-none">
+          Bedankt{voornaam ? `, ${voornaam}` : ""}
+        </h2>
+        <p className="mt-3 text-[14px] leading-relaxed text-ink-muted">
+          We hebben je aanvraag ontvangen. Binnen 24 uur ontvang je een voorstel op maat, met planning en investering.
+          {a.email ? " Er staat een bevestiging in je mailbox." : ""}
+        </p>
+        <ol className="mt-8 w-full divide-y divide-line border-y border-line text-left">
+          {["We bekijken je aanvraag persoonlijk", "Binnen 24 uur een voorstel op maat", "Een vrijblijvende kennismaking"].map((t, i) => (
+            <li key={t} className="flex items-center gap-4 py-3.5 text-[13.5px] text-ink">
+              <span className="w-5 text-[12px] font-medium text-ink-subtle tabular-nums">0{i + 1}</span>
+              {t}
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 flex w-full flex-col gap-2.5 sm:flex-row sm:justify-center">
+          {dialog ? (
+            <button type="button" onClick={onClose} className="btn btn-primary">
+              Sluiten
+            </button>
+          ) : (
+            <Link href="/" className="btn btn-primary">
+              Terug naar home
+            </Link>
+          )}
+          <a href={SITE.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+            WhatsApp ons
+          </a>
         </div>
+      </div>
+    );
+    if (dialog)
+      return (
+        <div data-wizard className="relative flex h-full min-h-0 items-center overflow-y-auto px-5 py-14">
+          <SluitKnop onClose={onClose} />
+          {inhoud}
+        </div>
+      );
+    return (
+      <div data-wizard className="mx-auto w-full max-w-[620px]">
+        <div className="card px-6 py-10 sm:px-12 sm:py-14">{inhoud}</div>
       </div>
     );
   }
 
   /* ── Stappen ── */
+  const knop = laatste ? (
+    <button type="submit" disabled={bezig} className="btn btn-primary mt-6 h-12 w-full rounded-2xl text-[13px] disabled:opacity-60">
+      {bezig ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+          Versturen…
+        </>
+      ) : (
+        <>
+          Verstuur aanvraag
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </>
+      )}
+    </button>
+  ) : (
+    <button type="button" onClick={volgende} disabled={!kanVerder} className="btn btn-primary mt-7 h-12 w-full rounded-2xl text-[13px] disabled:pointer-events-none disabled:opacity-35">
+      Volgende
+      <ArrowRight className="h-4 w-4" aria-hidden />
+    </button>
+  );
+
   const vraag = (
     <div
       key={step.id}
       className="enter relative"
       style={{ ["--in-x" as string]: `${richting * 24}px`, ["--in-y" as string]: "0px", ["--dur" as string]: "0.4s" }}
     >
-      <h2 ref={kopRef} tabIndex={-1} className="text-[1.45rem] leading-tight tracking-[-0.02em] text-ink outline-none sm:text-[1.7rem]">
+      <h2 ref={kopRef} tabIndex={-1} className="text-balance text-[1.55rem] font-medium leading-[1.15] tracking-[-0.025em] text-ink outline-none sm:text-[1.85rem]">
         {step.title}
       </h2>
-      {step.subtitle && <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-muted">{step.subtitle}</p>}
-      {step.kind === "choice" && step.multiple && (
-        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-surface-sunken px-2.5 py-1 text-[11px] font-medium text-ink-muted">
-          <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden />
-          Meerdere keuzes mogelijk
-        </p>
-      )}
+      {step.subtitle && <p className="mt-2 text-pretty text-[14px] leading-relaxed text-ink-muted">{step.subtitle}</p>}
 
       {step.kind === "choice" ? (
         <>
           <div
             role={step.multiple ? "group" : "radiogroup"}
             aria-label={step.title}
-            className={cn("mt-5 grid gap-2", (step.multiple || step.options.length > 4) && "sm:grid-cols-2")}
+            className={cn("mt-6 grid gap-2.5", step.options.length > 6 && "sm:grid-cols-2")}
           >
             {step.options.map((o, i) => (
               <ChoiceCard
@@ -576,6 +678,7 @@ export default function OfferteWizard({
                 i={i}
                 option={o}
                 multiple={step.multiple}
+                compact={step.options.length > 6}
                 selected={a[step.field].includes(o.value)}
                 onSelect={() => kies(step, o.value)}
               />
@@ -583,7 +686,7 @@ export default function OfferteWizard({
           </div>
 
           {step.id === "situatie" && a.situations.some((s) => s !== "Ik begin vanaf nul") && (
-            <label className="enter mt-4 block" style={{ ["--in-y" as string]: "6px" }}>
+            <label className="enter mt-5 block" style={{ ["--in-y" as string]: "6px" }}>
               <span className={label}>Huidige website (optioneel)</span>
               <input className={veld} inputMode="url" placeholder="www.jouwbedrijf.nl" value={a.siteUrl} onChange={(e) => setA((x) => ({ ...x, siteUrl: e.target.value }))} />
             </label>
@@ -595,9 +698,10 @@ export default function OfferteWizard({
             open={Boolean(open[step.id] || a.notes[step.id])}
             onOpen={() => setOpen((o) => ({ ...o, [step.id]: true }))}
           />
+          {knop}
         </>
       ) : (
-        <form id="offerte-gegevens" onSubmit={verstuur} noValidate className="mt-5 grid gap-3.5 sm:grid-cols-2">
+        <form onSubmit={verstuur} noValidate className="mt-6">
           {/* Honeypot */}
           <input
             type="text"
@@ -610,162 +714,135 @@ export default function OfferteWizard({
             className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
           />
           {fout && (
-            <p role="alert" className="rounded-xl bg-destructive-soft px-4 py-3 text-[13px] text-destructive sm:col-span-2">
+            <p role="alert" className="mb-4 rounded-2xl bg-destructive-soft px-4 py-3 text-[13px] text-destructive">
               {fout}
             </p>
           )}
-          <label className="block">
-            <span className={label}>
-              Naam <span className="text-ink">*</span>
-            </span>
-            <input className={veld} autoComplete="name" value={a.name} onChange={(e) => setA((x) => ({ ...x, name: e.target.value }))} aria-invalid={!!velden.name || undefined} />
-            {velden.name && <span className="mt-1 block text-[12px] text-destructive">{velden.name}</span>}
-          </label>
-          <label className="block">
-            <span className={label}>Bedrijf</span>
-            <input className={veld} autoComplete="organization" value={a.company} onChange={(e) => setA((x) => ({ ...x, company: e.target.value }))} />
-          </label>
-          <label className="block">
-            <span className={label}>
-              E-mailadres <span className="text-ink">*</span>
-            </span>
-            <input className={veld} type="email" inputMode="email" autoComplete="email" value={a.email} onChange={(e) => setA((x) => ({ ...x, email: e.target.value }))} aria-invalid={!!velden.email || undefined} />
-            {velden.email && <span className="mt-1 block text-[12px] text-destructive">{velden.email}</span>}
-          </label>
-          <label className="block">
-            <span className={label}>Telefoonnummer</span>
-            <input className={veld} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12345678" value={a.phone} onChange={(e) => setA((x) => ({ ...x, phone: e.target.value }))} aria-invalid={!!velden.phone || undefined} />
-            {velden.phone && <span className="mt-1 block text-[12px] text-destructive">{velden.phone}</span>}
-          </label>
-          {!a.situations.some((s) => s !== "Ik begin vanaf nul") && (
-            <label className="block sm:col-span-2">
-              <span className={label}>Huidige website (optioneel)</span>
-              <input className={veld} inputMode="url" placeholder="www.jouwbedrijf.nl" value={a.siteUrl} onChange={(e) => setA((x) => ({ ...x, siteUrl: e.target.value }))} />
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <label className="block">
+              <span className={label}>Naam</span>
+              <input className={veld} autoComplete="name" value={a.name} onChange={(e) => setA((x) => ({ ...x, name: e.target.value }))} aria-invalid={!!velden.name || undefined} required />
+              {velden.name && <span className="mt-1 block text-[12px] text-destructive">{velden.name}</span>}
             </label>
-          )}
-          <label className="block sm:col-span-2">
-            <span className={label}>Vertel kort over je project (optioneel)</span>
-            <textarea
-              className={`${veld} min-h-[92px] resize-y`}
-              rows={3}
-              value={a.message}
-              onChange={(e) => setA((x) => ({ ...x, message: e.target.value }))}
-              placeholder="Bijvoorbeeld: wat je verkoopt, voor wie, en wat de website of campagne moet opleveren."
-            />
-          </label>
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface-sunken/50 px-3.5 py-3 sm:col-span-2">
+            <label className="block">
+              <span className={label}>E-mailadres</span>
+              <input className={veld} type="email" inputMode="email" autoComplete="email" value={a.email} onChange={(e) => setA((x) => ({ ...x, email: e.target.value }))} aria-invalid={!!velden.email || undefined} required />
+              {velden.email && <span className="mt-1 block text-[12px] text-destructive">{velden.email}</span>}
+            </label>
+            <label className="block">
+              <span className={label}>
+                Telefoon <span className="font-normal text-ink-subtle">(optioneel)</span>
+              </span>
+              <input className={veld} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12345678" value={a.phone} onChange={(e) => setA((x) => ({ ...x, phone: e.target.value }))} aria-invalid={!!velden.phone || undefined} />
+              {velden.phone && <span className="mt-1 block text-[12px] text-destructive">{velden.phone}</span>}
+            </label>
+            <label className="block">
+              <span className={label}>
+                Bedrijf <span className="font-normal text-ink-subtle">(optioneel)</span>
+              </span>
+              <input className={veld} autoComplete="organization" value={a.company} onChange={(e) => setA((x) => ({ ...x, company: e.target.value }))} />
+            </label>
+            {!a.situations.some((s) => s !== "Ik begin vanaf nul") && (
+              <label className="block sm:col-span-2">
+                <span className={label}>
+                  Huidige website <span className="font-normal text-ink-subtle">(optioneel)</span>
+                </span>
+                <input className={veld} inputMode="url" placeholder="www.jouwbedrijf.nl" value={a.siteUrl} onChange={(e) => setA((x) => ({ ...x, siteUrl: e.target.value }))} />
+              </label>
+            )}
+            <label className="block sm:col-span-2">
+              <span className={label}>
+                Over je project <span className="font-normal text-ink-subtle">(optioneel)</span>
+              </span>
+              <textarea
+                className={`${veld} h-auto min-h-[96px] resize-y py-3`}
+                rows={3}
+                value={a.message}
+                onChange={(e) => setA((x) => ({ ...x, message: e.target.value }))}
+                placeholder="Wat je verkoopt, voor wie, en wat de website of campagne moet opleveren."
+              />
+            </label>
+          </div>
+
+          <div className="mt-6">
+            <Samenvatting a={a} pakket={pakket} onGa={naar} />
+          </div>
+
+          <label className="mt-5 flex cursor-pointer items-start gap-3">
             <input type="checkbox" checked={a.newsletter} onChange={(e) => setA((x) => ({ ...x, newsletter: e.target.checked }))} className="peer sr-only" />
             <span
               aria-hidden
-              className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded border border-line-strong bg-surface transition-colors peer-checked:border-transparent peer-checked:bg-ink peer-checked:text-page peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
+              className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[6px] border border-line-strong bg-surface transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-page peer-focus-visible:ring-2 peer-focus-visible:ring-brand/50"
             >
               {a.newsletter && <Check className="h-3 w-3" strokeWidth={3} />}
             </span>
-            <span className="text-[12.5px] leading-relaxed text-ink-muted">Stuur me af en toe tips, cases en acties van Reactly. Afmelden kan altijd met één klik.</span>
+            <span className="text-[12.5px] leading-relaxed text-ink-muted">Stuur me af en toe tips, cases en acties. Afmelden kan altijd met één klik.</span>
           </label>
-          <p className="flex items-start gap-2 text-[12px] leading-relaxed text-ink-subtle sm:col-span-2">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
-            We gebruiken je gegevens alleen om je aanvraag te beantwoorden. Lees ons{" "}
+
+          {knop}
+          <p className="mt-3 text-center text-[11.5px] leading-relaxed text-ink-subtle">
+            We gebruiken je gegevens alleen voor je aanvraag.{" "}
             <Link href="/privacybeleid" className="underline underline-offset-2 hover:text-ink">
-              privacybeleid
+              Privacybeleid
             </Link>
-            .
           </p>
         </form>
       )}
-    </div>
-  );
-
-  const acties = (
-    <div className={cn("flex items-center gap-3", dialog ? "border-t border-line bg-page/90 px-5 py-3.5 backdrop-blur sm:px-8" : "mt-7")}>
-      <button
-        type="button"
-        onClick={terug}
-        className={cn(
-          "inline-flex h-11 items-center gap-2 rounded-xl px-3 text-[12.5px] font-medium text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink",
-          index === 0 && "pointer-events-none opacity-0",
-        )}
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden />
-        Terug
-      </button>
-      <span className="ml-auto hidden text-[11px] font-medium uppercase tracking-[0.16em] text-ink-subtle tabular-nums sm:inline">
-        Stap {index + 1} van {STEPS.length}
-      </span>
-      {laatste ? (
-        <button type="submit" form="offerte-gegevens" disabled={bezig} className="btn btn-primary ml-auto disabled:opacity-60 sm:ml-0">
-          {bezig ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-              Versturen…
-            </>
-          ) : (
-            <>
-              Verstuur aanvraag
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </>
-          )}
-        </button>
-      ) : (
-        <button type="button" onClick={volgende} disabled={!kanVerder} className="btn btn-primary ml-auto disabled:pointer-events-none disabled:opacity-40 sm:ml-0">
-          Volgende
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </button>
-      )}
+      <Vertrouwen />
     </div>
   );
 
   const kop = (
-    <div className={cn(dialog ? "px-5 pb-4 pt-4 sm:px-8 sm:pt-6" : "")}>
-      <div className="flex items-center justify-between gap-4">
-        <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ink-subtle">{pakket ? `Aanvraag · ${pakket}` : "Offerte aanvragen"}</p>
-        {dialog && <SluitKnop onClose={onClose} inline />}
-      </div>
-      <div className="mt-3">
-        <Progress current={step.group} />
-      </div>
-      {/* Telefoon en tablet: inklapbaar overzicht van je keuzes. */}
-      <div className="mt-3 lg:hidden">
+    <div className={cn(dialog && "border-b border-line/70 px-4 pb-4 pt-3 sm:px-6 sm:pt-4")}>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         <button
           type="button"
-          onClick={() => setMobielOverzicht((v) => !v)}
-          aria-expanded={mobielOverzicht}
-          className="flex w-full items-center justify-between gap-3 rounded-xl border border-line bg-surface-sunken/60 px-3.5 py-2.5 text-left text-[12px] font-medium text-ink"
+          onClick={terug}
+          aria-label="Vorige vraag"
+          tabIndex={index === 0 ? -1 : undefined}
+          className={cn(
+            "grid h-9 w-9 place-items-center justify-self-start rounded-full text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink",
+            index === 0 && "pointer-events-none opacity-0",
+          )}
         >
-          <span className="truncate">{a.services.length ? `Jouw keuzes: ${a.services.map(titelVan).join(", ")}` : "Jouw aanvraag: nog niets gekozen"}</span>
-          <ChevronDown className={cn("h-4 w-4 shrink-0 text-ink-muted transition-transform", mobielOverzicht && "rotate-180")} aria-hidden />
+          <ArrowLeft className="h-[18px] w-[18px]" aria-hidden />
         </button>
-        {mobielOverzicht && (
-          <div className="enter mt-2 rounded-xl border border-line bg-surface p-2" style={{ ["--in-y" as string]: "-4px", ["--dur" as string]: "0.3s" }}>
-            <Rijen a={a} index={index} onGa={naar} licht />
-          </div>
-        )}
+        <Wordmark className="text-[1.2rem] text-ink" />
+        <div className="flex items-center gap-1.5 justify-self-end">
+          <span className="min-w-9 text-right text-[12px] font-medium text-ink-subtle tabular-nums">
+            {index + 1}/{STEPS.length}
+          </span>
+          {dialog && <SluitKnop onClose={onClose} inline />}
+        </div>
+      </div>
+      <div className="mx-auto mt-3 max-w-[520px]">
+        <Progress current={step.group} />
       </div>
     </div>
   );
 
   if (dialog) {
     return (
-      <div data-wizard className="grid h-full min-h-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-        <Overzicht a={a} pakket={pakket} index={index} onGa={naar} className="hidden min-h-0 rounded-none border-0 lg:flex" />
-        <div className="flex min-h-0 flex-col">
-          {kop}
-          <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-2 sm:px-8">
+      <div data-wizard className="flex h-full min-h-0 flex-col">
+        {kop}
+        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-8 sm:px-8 sm:pt-10">
+          <div className="mx-auto w-full max-w-[520px]">
+            {pakket && <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">Aanvraag · {pakket}</p>}
             {vraag}
           </div>
-          {acties}
         </div>
       </div>
     );
   }
 
   return (
-    <div data-wizard className="grid items-start gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-      <Overzicht a={a} pakket={pakket} index={index} onGa={naar} className="hidden lg:sticky lg:top-24 lg:flex lg:min-h-[560px]" />
-      <div className="card relative overflow-hidden p-5 sm:p-8">
+    <div data-wizard className="mx-auto w-full max-w-[620px]">
+      <div className="card relative px-5 pb-8 pt-5 sm:px-10 sm:pb-12 sm:pt-7">
         {kop}
-        <div className="mt-6">{vraag}</div>
-        {acties}
+        <div className="mx-auto mt-9 max-w-[520px]">
+          {pakket && <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">Aanvraag · {pakket}</p>}
+          {vraag}
+        </div>
       </div>
     </div>
   );
@@ -778,186 +855,12 @@ function SluitKnop({ onClose, inline }: { onClose?: () => void; inline?: boolean
       onClick={onClose}
       aria-label="Venster sluiten (je keuzes blijven bewaard)"
       className={cn(
-        "grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink",
+        "grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink",
         !inline && "absolute right-4 top-4",
       )}
     >
-      <X className="h-4 w-4" aria-hidden />
+      <X className="h-[18px] w-[18px]" aria-hidden />
     </button>
-  );
-}
-
-/* ── Overzicht (opsomming) ─────────────────────────────────────────────── */
-
-/** De regels van het overzicht: per vraag status, keuzes, opmerking en "wijzig". */
-function Rijen({ a, index, onGa, klaar, licht }: { a: Answers; index: number; onGa: (i: number) => void; klaar?: boolean; licht?: boolean }) {
-  return (
-    <ol className="space-y-1">
-      {STEPS.map((s, i) => {
-        const beantwoord = isBeantwoord(a, s);
-        const huidig = !klaar && i === index;
-        const waarden = waardenVan(a, s);
-        const notitie = a.notes[s.id]?.trim();
-        return (
-          <li key={s.id}>
-            <button
-              type="button"
-              onClick={() => onGa(i)}
-              disabled={klaar}
-              aria-current={huidig ? "step" : undefined}
-              className={cn(
-                "group flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors",
-                licht ? "hover:bg-surface-sunken" : "hover:bg-white/[0.05]",
-                huidig && (licht ? "bg-surface-sunken" : "bg-white/[0.06]"),
-              )}
-            >
-              <span
-                className={cn(
-                  "mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-[10.5px] font-semibold tabular-nums transition-colors",
-                  beantwoord
-                    ? licht
-                      ? "bg-ink text-page"
-                      : "bg-white text-[#0a0b10]"
-                    : huidig
-                      ? licht
-                        ? "border border-ink text-ink"
-                        : "border border-white/70 text-white"
-                      : licht
-                        ? "border border-line-strong text-ink-subtle"
-                        : "border border-white/20 text-white/45",
-                )}
-              >
-                {beantwoord ? <Check className="h-3 w-3" strokeWidth={3} aria-hidden /> : i + 1}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-3">
-                  <span className={cn("text-[11px] font-semibold uppercase tracking-[0.16em]", licht ? "text-ink-muted" : "text-white/55")}>{s.label}</span>
-                  {beantwoord && !klaar && (
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1 text-[11px] font-medium opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
-                        licht ? "text-ink-muted" : "text-white/60",
-                      )}
-                    >
-                      <Pencil className="h-3 w-3" aria-hidden />
-                      Wijzig
-                    </span>
-                  )}
-                </span>
-                {waarden.length > 0 ? (
-                  <span className="mt-1.5 flex flex-wrap gap-1.5">
-                    {waarden.slice(0, 4).map((w) => (
-                      <span
-                        key={w}
-                        className={cn(
-                          "rounded-full px-2.5 py-[3px] text-[11.5px] font-medium",
-                          licht ? "border border-line bg-surface text-ink" : "border border-white/12 bg-white/[0.06] text-white/90",
-                        )}
-                      >
-                        {w}
-                      </span>
-                    ))}
-                    {waarden.length > 4 && <span className={cn("rounded-full px-2 py-[3px] text-[11.5px]", licht ? "text-ink-muted" : "text-white/55")}>+{waarden.length - 4}</span>}
-                  </span>
-                ) : (
-                  <span className={cn("mt-0.5 block text-[12px]", licht ? "text-ink-subtle" : "text-white/35")}>{huidig ? "Nu aan de beurt" : "Nog open"}</span>
-                )}
-                {notitie && (
-                  <span className={cn("mt-1.5 line-clamp-2 block border-l-2 pl-2 text-[11.5px] italic", licht ? "border-line-strong text-ink-muted" : "border-white/20 text-white/60")}>
-                    {notitie}
-                  </span>
-                )}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/** Het live overzicht naast de stappen: een diep vlak met je keuzes, voortgang en vertrouwen. */
-function Overzicht({
-  a,
-  pakket,
-  index,
-  onGa,
-  klaar,
-  className,
-}: {
-  a: Answers;
-  pakket: string;
-  index: number;
-  onGa: (i: number) => void;
-  klaar?: boolean;
-  className?: string;
-}) {
-  const klaarAantal = STEPS.filter((s) => isBeantwoord(a, s)).length;
-  const pct = klaar ? 100 : Math.round((klaarAantal / STEPS.length) * 100);
-  const r = 22;
-  const omtrek = 2 * Math.PI * r;
-  return (
-    <aside className={cn("deep noise relative isolate flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-page p-6 text-white lg:p-7", className)}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-24 -top-28 h-80 w-80 bg-[radial-gradient(closest-side,var(--deep-glow-a),transparent)]" />
-        <div className="absolute -bottom-28 -right-20 h-80 w-80 bg-[radial-gradient(closest-side,var(--deep-glow-b),transparent)]" />
-        <div className="bg-grid mask-radial absolute inset-0 opacity-[0.15]" />
-      </div>
-      <RubikCube size={46} pose="tilt" shadow={false} className="absolute -right-1 top-3 animate-float opacity-95" />
-
-      <div className="flex items-center gap-4 pr-16">
-        <div className="relative h-14 w-14 shrink-0">
-          <svg viewBox="0 0 56 56" className="h-14 w-14 -rotate-90" aria-hidden>
-            <circle cx="28" cy="28" r={r} fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="3.5" />
-            <circle
-              cx="28"
-              cy="28"
-              r={r}
-              fill="none"
-              stroke="white"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeDasharray={omtrek}
-              strokeDashoffset={omtrek * (1 - pct / 100)}
-              className="transition-[stroke-dashoffset] duration-700 ease-premium"
-            />
-          </svg>
-          <span className="absolute inset-0 grid place-items-center text-[11.5px] font-semibold tabular-nums">{pct}%</span>
-        </div>
-        <div>
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/55">Jouw aanvraag</p>
-          <h3 className="mt-1 text-[1.15rem] font-medium leading-tight tracking-[-0.01em]">
-            {klaar ? "Verstuurd, dank je wel" : klaarAantal === 0 ? "Stel je aanvraag samen" : klaarAantal >= 5 ? "Bijna klaar" : "Je aanvraag krijgt vorm"}
-          </h3>
-        </div>
-      </div>
-
-      {pakket && (
-        <p className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2.5 text-[12px]">
-          <span className="text-white/55">Gekozen pakket</span>
-          <span className="text-right font-semibold text-white">{pakket}</span>
-        </p>
-      )}
-
-      <div className="mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
-        <Rijen a={a} index={index} onGa={onGa} klaar={klaar} />
-      </div>
-
-      <ul className="mt-5 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-[11px] text-white/70">
-        <li className="flex flex-col items-start gap-1.5">
-          <Clock className="h-4 w-4 text-white/80" aria-hidden />
-          Voorstel binnen 24 uur
-        </li>
-        <li className="flex flex-col items-start gap-1.5">
-          <ShieldCheck className="h-4 w-4 text-white/80" aria-hidden />
-          Vrijblijvend
-        </li>
-        <li className="flex flex-col items-start gap-1.5">
-          <Star className="h-4 w-4 fill-current text-[#00b67a]" aria-hidden />
-          4,8 / 5 op Trustpilot
-        </li>
-      </ul>
-    </aside>
   );
 }
 

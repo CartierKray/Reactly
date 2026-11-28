@@ -280,12 +280,14 @@ export default function ChatBox({ isOpen, setIsOpen }: { isOpen: boolean; setIsO
       const tekst =
         (e as Error)?.message && !/^HTTP \d+$/.test((e as Error).message)
           ? (e as Error).message
-          : "Sorry, ik kon geen antwoord ophalen. Probeer het opnieuw of bel ons gerust.";
+          : "Ik kan je vraag nu even niet beantwoorden, maar een collega helpt je graag verder.";
+      // Nooit een doodlopend gesprek: altijd knoppen en de kaart om je gegevens achter te laten.
+      const terugval: ChatMessage = { from: "bot", text: tekst, knoppen: ["offerte", "whatsapp"], medewerker: true };
       setMessages((prev) => {
         const next = [...prev];
         const i = next.length - 1;
-        if (next[i]?.from === "bot") next[i] = { from: "bot", text: tekst };
-        else next.push({ from: "bot", text: tekst });
+        if (next[i]?.from === "bot") next[i] = terugval;
+        else next.push(terugval);
         return next;
       });
     } finally {
@@ -497,7 +499,7 @@ export default function ChatBox({ isOpen, setIsOpen }: { isOpen: boolean; setIsO
 
   const renderChat = () => (
     <div className="flex h-full flex-col bg-page">
-      <div className="flex items-center justify-between border-b border-line bg-surface px-3 py-3 text-sm font-medium shadow-sm">
+      <div className="relative z-10 flex items-center justify-between border-b border-line/70 bg-surface/85 px-3 py-3 text-sm font-medium shadow-[0_10px_30px_-24px_rgba(15,20,40,0.5)] backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -519,7 +521,7 @@ export default function ChatBox({ isOpen, setIsOpen }: { isOpen: boolean; setIsO
         <KopKnoppen />
       </div>
 
-      <div className="flex flex-1 flex-col space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite">
+      <div className="flex flex-1 flex-col space-y-3 overflow-y-auto bg-[radial-gradient(120%_60%_at_50%_0%,rgb(var(--glow-rgb)/0.06),transparent_70%)] p-4 text-sm" aria-live="polite">
         {messages.map((msg, index) => (
           <React.Fragment key={index}>
             {index === 0 && startTijd && <div className="text-center text-[10px] text-ink-subtle">{startTijd}</div>}
