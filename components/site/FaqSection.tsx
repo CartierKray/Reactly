@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
+import { ButtonLink } from "./Button";
 import FaqList, { faqJsonLd } from "./FaqList";
 import { Container, Eyebrow, Section } from "./Layout";
 import Reveal from "./Reveal";
@@ -33,19 +34,24 @@ export default function FaqSection({
     <Section id="faq" aria-labelledby="faq-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(items)) }} />
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        {/* Op telefoon en tablet staat dit blok gecentreerd boven de vragen;
+            vanaf laptop (twee kolommen) links uitgelijnd en sticky. */}
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow center={false}>FAQ</Eyebrow>
+          {/* Gecentreerd met een streepje aan beide kanten, links alleen het eerste. */}
+          <Eyebrow className="flex justify-center lg:justify-start lg:[&>span:last-of-type]:hidden">FAQ</Eyebrow>
           <h2
             id="faq-title"
-            className="mt-5 text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.5rem] md:text-[3.25rem]"
+            className="mt-5 text-center text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.5rem] md:text-[3.25rem] lg:text-left"
           >
             {title}
           </h2>
-          <p className="mt-5 max-w-md text-[14px] leading-relaxed text-ink-muted md:text-[15.5px]">{lede}</p>
+          <p className="mx-auto mt-5 max-w-md text-center text-[14px] leading-relaxed text-ink-muted md:text-[15.5px] lg:mx-0 lg:text-left">
+            {lede}
+          </p>
 
-          <div className="card mt-8 max-w-md p-6">
-            <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-fg">
+          <div className="card mx-auto mt-8 max-w-md p-6 lg:mx-0">
+            <div className="flex items-center justify-center gap-3 lg:justify-start">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-fg">
                 <MessageCircle className="h-5 w-5" aria-hidden />
               </span>
               <div>
@@ -53,7 +59,7 @@ export default function FaqSection({
                 <p className="text-[12px] text-ink-subtle">We reageren binnen één werkdag.</p>
               </div>
             </div>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-semibold">
+            <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[12px] font-semibold lg:justify-start">
               <a href={`mailto:${SITE.email}`} className="text-ink underline-offset-4 hover:text-brand-fg hover:underline">
                 {SITE.email}
               </a>
@@ -63,10 +69,15 @@ export default function FaqSection({
             </div>
           </div>
 
+          {/* Even breed als de kaart erboven; opent het aanvraagformulier als venster. */}
+          <ButtonLink href="/offerte" size="lg" arrow="right" className="mx-auto mt-3 flex w-full max-w-md lg:mx-0">
+            Start je aanvraag
+          </ButtonLink>
+
           {all && (
             <Link
               href="/faq"
-              className="group mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:text-brand-fg"
+              className="group mx-auto mt-6 flex w-fit items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:text-brand-fg lg:mx-0"
             >
               Alle veelgestelde vragen
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />

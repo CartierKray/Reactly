@@ -82,8 +82,9 @@ function ShowcaseCard({
         // Lopende band (vanaf tablet): vaste breedte; de ruimte zit in een marge,
         // zodat -50% precies één ronde is en de lus naadloos doorloopt.
         "md:mr-5 md:w-[440px] lg:w-[500px] xl:w-[540px]",
-        // Lichtrand die de muis volgt: in licht een zachte grijze rand, in donker wit.
-        "bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(15_20_40/0.22),rgb(15_20_40/0.08)_42%,rgb(15_20_40/0.07))]",
+        // Lichtrand die de muis volgt: in licht een grijze rand (net donker genoeg
+        // om de kaart van de witte pagina los te zetten), in donker wit.
+        "bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(15_20_40/0.3),rgb(15_20_40/0.14)_42%,rgb(15_20_40/0.13))]",
         "dark:bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(255_255_255/0.28),rgb(255_255_255/0.07)_42%,rgb(255_255_255/0.06))]",
         "shadow-[0_24px_60px_-42px_rgba(15,20,40,0.5)] dark:shadow-[0_30px_70px_-34px_rgba(0,0,0,0.75)]",
         className,
@@ -402,7 +403,10 @@ function EasingDemo() {
           </div>
         ))}
       </Stage>
-      <style>{`@keyframes rd-move { from { left: 0%; transform: translate(0, -50%); } to { left: 100%; transform: translate(-100%, -50%); } }`}</style>
+      {/* Alleen horizontaal: het centreren op de lijn doet -translate-y-1/2 al
+          (de `translate`-eigenschap telt op bij `transform`, dus -50% hier
+          erbij zette de blokjes een half blokje te hoog). */}
+      <style>{`@keyframes rd-move { from { left: 0%; transform: translateX(0); } to { left: 100%; transform: translateX(-100%); } }`}</style>
     </div>
   );
 }

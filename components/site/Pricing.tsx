@@ -19,13 +19,35 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Clock, Gauge, Loader2, Search, ShieldCheck, Sparkles, Star, Target, Wand2 } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  Check,
+  Clock,
+  Gauge,
+  Layers,
+  Loader2,
+  MapPin,
+  Palette,
+  PenLine,
+  Plus,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Target,
+  TrendingUp,
+  Wand2,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 
 import { RubikCube } from "./RubikCube";
 import { useOfferte } from "./offerte/OfferteProvider";
 import { SwipeDots } from "./SwipeDots";
 import { track } from "@/lib/analytics";
-import { ADDONS, CARE_PLAN, WEBSITE_TIERS, euro, type Tier, type TierId } from "@/lib/content";
+import { ADDONS, CARE_PLAN, WEBSITE_TIERS, euro, type Addon, type Tier, type TierId } from "@/lib/content";
 import { submitLead, toFieldErrorMap } from "@/lib/leads/client";
 import { offerteHref } from "@/lib/offerte";
 import { cn } from "@/lib/utils";
@@ -123,6 +145,73 @@ function TierCard({ tier: t }: { tier: Tier }) {
 
 /* ── Pakketsamensteller ────────────────────────────────────────────────── */
 
+/**
+ * Kleur en icoon per keuze, net als in het aanvraagformulier. Elke optie heeft
+ * een eigen toon (`--tone`, als "r g b") voor het icoonrondje, de rand en de
+ * gloed bij hover en keuze, en voor de regels in het overzicht. Kleur is nooit
+ * het enige signaal: naam, vinkje en prijs staan er altijd bij.
+ */
+const LOOK: Record<string, { icon: LucideIcon; tone: string }> = {
+  start: { icon: Rocket, tone: "14 165 233" },
+  groei: { icon: TrendingUp, tone: "16 185 129" },
+  pro: { icon: Gauge, tone: "99 102 241" },
+  maatwerk: { icon: Sparkles, tone: "139 92 246" },
+  "ai-chatbot": { icon: Bot, tone: "59 130 246" },
+  "ai-opvolging": { icon: Zap, tone: "245 158 11" },
+  "ai-content": { icon: PenLine, tone: "236 72 153" },
+  "lokale-seo": { icon: MapPin, tone: "20 184 166" },
+  huisstijl: { icon: Palette, tone: "217 70 239" },
+  "extra-paginas": { icon: Layers, tone: "249 115 22" },
+  onderhoud: { icon: ShieldCheck, tone: "6 182 212" },
+};
+const lookVan = (id: string) => LOOK[id] ?? { icon: Sparkles, tone: "99 102 241" };
+const toon = (id: string, extra?: Record<string, string>) => ({ ["--tone" as string]: lookVan(id).tone, ...extra }) as React.CSSProperties;
+
+/** Rand en gloed van een keuzetegel, zoals de keuzekaarten in het aanvraagformulier. */
+const tegel = (aan: boolean) =>
+  cn(
+    "group relative rounded-2xl border bg-surface text-left outline-none transition-[border-color,box-shadow,transform] duration-300 ease-premium active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-brand/50",
+    aan
+      ? "border-[rgb(var(--tone))] shadow-[inset_0_0_0_1px_rgb(var(--tone)),0_18px_40px_-24px_rgb(var(--tone)/0.8)]"
+      : "border-line hover:-translate-y-0.5 hover:border-[rgb(var(--tone)/0.45)] hover:shadow-[0_16px_34px_-26px_rgb(var(--tone)/0.75)]",
+  );
+
+/** Telt vloeiend naar een nieuw bedrag; bij null ("op maat") blijft hij staan. */
+function useTelOp(doel: number | null, duur = 650) {
+  const [waarde, setWaarde] = React.useState(doel ?? 0);
+  const huidig = React.useRef(doel ?? 0);
+  React.useEffect(() => {
+    if (doel === null || doel === huidig.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      huidig.current = doel;
+      setWaarde(doel);
+      return;
+    }
+    const van = huidig.current;
+    const start = performance.now();
+    let frame = 0;
+    const stap = (nu: number) => {
+      const p = Math.min(1, (nu - start) / duur);
+      huidig.current = van + (doel - van) * (1 - Math.pow(1 - p, 4));
+      setWaarde(huidig.current);
+      if (p < 1) frame = requestAnimationFrame(stap);
+    };
+    frame = requestAnimationFrame(stap);
+    // Vangnet: in een achtergrondtab pauzeert de browser animatieframes; dan
+    // staat het eindbedrag er toch na afloop.
+    const vangnet = window.setTimeout(() => {
+      cancelAnimationFrame(frame);
+      huidig.current = doel;
+      setWaarde(doel);
+    }, duur + 200);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(vangnet);
+    };
+  }, [doel, duur]);
+  return Math.round(waarde);
+}
+
 export function PackageBuilder() {
   const { open } = useOfferte();
   const [tierId, setTierId] = React.useState<TierId>("groei");
@@ -130,9 +219,12 @@ export function PackageBuilder() {
   const [onderhoud, setOnderhoud] = React.useState(false);
 
   const tier = WEBSITE_TIERS.find((t) => t.id === tierId)!;
+  // In de volgorde van de lijst, niet van klikken: zo springt het overzicht niet rond.
   const extras = ADDONS.filter((a) => gekozen.includes(a.id));
   const eenmalig = tier.price === null ? null : tier.price + extras.reduce((s, a) => s + a.price, 0);
   const maandelijks = extras.reduce((s, a) => s + (a.monthly ?? 0), 0) + (onderhoud ? CARE_PLAN.monthly : 0);
+  const eenmaligTeller = useTelOp(eenmalig);
+  const maandTeller = useTelOp(maandelijks);
 
   const toggle = (id: string) => setGekozen((g) => (g.includes(id) ? g.filter((x) => x !== id) : [...g, id]));
 
@@ -148,121 +240,129 @@ export function PackageBuilder() {
 
   const ai = ADDONS.filter((a) => a.ai);
   const overig = ADDONS.filter((a) => !a.ai);
+  const aantal = (lijst: Addon[]) => lijst.filter((a) => gekozen.includes(a.id)).length;
+  const aantalAi = aantal(ai);
+  const aantalOverig = aantal(overig);
 
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_0.7fr]">
-      <div className="card p-5 sm:p-7">
-        <Stap nummer={1} titel="Kies je basis" uitleg="Je website, eenmalig en excl. btw.">
-          <div role="radiogroup" aria-label="Basispakket" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {WEBSITE_TIERS.map((t) => {
-              const actief = t.id === tierId;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={actief}
-                  onClick={() => setTierId(t.id)}
-                  className={cn(
-                    "rounded-xl border px-3 py-3 text-left transition-all duration-300",
-                    actief ? "border-ink/80 bg-surface-sunken shadow-[0_12px_28px_-20px_rgb(var(--glow-rgb)/0.9)] dark:border-brand/70" : "border-line hover:border-line-strong",
-                  )}
-                >
-                  <span className="block text-[12.5px] font-semibold text-ink">{t.name}</span>
-                  <span className="mt-0.5 block text-[12px] text-ink-muted tabular-nums">{t.price ? euro(t.price) : "Op maat"}</span>
-                </button>
-              );
-            })}
+      <div className="card p-4 sm:p-7">
+        <Stap nummer={1} titel="Kies je basis" uitleg="Je website, eenmalig en excl. btw." klaar>
+          <div role="radiogroup" aria-label="Basispakket" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {WEBSITE_TIERS.map((t) => (
+              <TierTegel key={t.id} tier={t} aan={t.id === tierId} onKies={() => setTierId(t.id)} />
+            ))}
           </div>
         </Stap>
 
-        <Stap nummer={2} titel="Maak hem slim met AI" uitleg="Werkt dag en nacht voor je, ook als je zelf druk bent.">
-          <div className="grid gap-2 sm:grid-cols-3">
+        <Stap
+          nummer={2}
+          titel="Maak hem slim met AI"
+          uitleg="Werkt dag en nacht voor je, ook als je zelf druk bent."
+          klaar={aantalAi > 0}
+          status={aantalAi ? `${aantalAi} gekozen` : "Optioneel"}
+        >
+          <div className="grid gap-2.5 sm:grid-cols-3">
             {ai.map((a) => (
               <OptieKaart key={a.id} addon={a} aan={gekozen.includes(a.id)} onToggle={() => toggle(a.id)} />
             ))}
           </div>
         </Stap>
 
-        <Stap nummer={3} titel="Extra's" uitleg="Voor een complete start.">
-          <div className="grid gap-2 sm:grid-cols-3">
+        <Stap nummer={3} titel="Extra's" uitleg="Voor een complete start." klaar={aantalOverig > 0} status={aantalOverig ? `${aantalOverig} gekozen` : "Optioneel"}>
+          <div className="grid gap-2.5 sm:grid-cols-3">
             {overig.map((a) => (
               <OptieKaart key={a.id} addon={a} aan={gekozen.includes(a.id)} onToggle={() => toggle(a.id)} />
             ))}
           </div>
         </Stap>
 
-        <Stap nummer={4} titel="Zorgeloos online" laatste>
-          <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-line px-4 py-3.5 transition-colors hover:border-line-strong">
-            <span>
-              <span className="block text-[13px] font-semibold text-ink">{CARE_PLAN.name}</span>
-              <span className="block text-[12px] text-ink-muted">{CARE_PLAN.description}</span>
-            </span>
-            <span className="flex shrink-0 items-center gap-3">
-              <span className="text-[12px] font-medium text-ink tabular-nums">{euro(CARE_PLAN.monthly)} p/m</span>
-              <input type="checkbox" checked={onderhoud} onChange={(e) => setOnderhoud(e.target.checked)} className="peer sr-only" />
-              <span
-                aria-hidden
-                className={cn(
-                  "relative h-6 w-11 rounded-full transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-ring",
-                  onderhoud ? "bg-ink dark:bg-brand" : "bg-line-strong",
-                )}
-              >
-                <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200", onderhoud ? "translate-x-[22px]" : "translate-x-0.5")} />
-              </span>
-            </span>
-          </label>
+        <Stap nummer={4} titel="Zorgeloos online" klaar={onderhoud} status={onderhoud ? "Aan" : "Optioneel"} laatste>
+          <OnderhoudRegel aan={onderhoud} onChange={setOnderhoud} />
         </Stap>
       </div>
 
       {/* Overzicht met live totaal */}
-      <aside className="deep noise relative isolate overflow-hidden rounded-[1.5rem] border border-white/10 bg-page p-6 text-white lg:sticky lg:top-24">
+      <aside
+        aria-labelledby="pakket-overzicht"
+        className="deep noise relative isolate overflow-hidden rounded-[1.6rem] border border-white/10 bg-page p-6 text-white sm:p-7 lg:sticky lg:top-24"
+      >
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -right-20 -top-24 h-72 w-72 bg-[radial-gradient(closest-side,var(--deep-glow-a),transparent)]" />
-          <div className="absolute -bottom-24 -left-16 h-64 w-64 bg-[radial-gradient(closest-side,var(--deep-glow-b),transparent)]" />
+          {/* Gloed in de kleur van het gekozen basispakket; wisselt zacht mee. */}
+          {WEBSITE_TIERS.map((t) => (
+            <div
+              key={t.id}
+              className={cn("absolute -right-28 -top-32 h-[23rem] w-[23rem] transition-opacity duration-700 ease-premium", t.id === tier.id ? "opacity-100" : "opacity-0")}
+              style={{ backgroundImage: `radial-gradient(closest-side, rgb(${lookVan(t.id).tone} / 0.3), transparent)` }}
+            />
+          ))}
+          <div className="absolute -bottom-28 -left-20 h-72 w-72 bg-[radial-gradient(closest-side,var(--deep-glow-b),transparent)]" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
         </div>
         <RubikCube size={40} pose="front" shadow={false} className="absolute right-2 top-2 animate-float" />
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/55">Jouw pakket</p>
-        <h3 className="mt-2 pr-16 text-[1.25rem] font-medium tracking-[-0.01em]">{tier.name}</h3>
 
-        <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-[12.5px]">
-          <li className="flex justify-between gap-4">
-            <span className="text-white/70">Website · {tier.name}</span>
-            <span className="tabular-nums">{tier.price ? euro(tier.price) : "op maat"}</span>
-          </li>
+        <p id="pakket-overzicht" className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/55">
+          Jouw pakket
+        </p>
+        <div
+          key={tier.id}
+          className="enter mt-3.5 flex items-center gap-3.5 pr-16"
+          style={toon(tier.id, { "--in-y": "6px", "--dur": "0.4s" })}
+        >
+          <ToonIcoon id={tier.id} maat="lg" diep aan />
+          <div className="min-w-0">
+            <h3 className="text-[1.3rem] font-medium leading-tight tracking-[-0.01em]">{tier.name}</h3>
+            <p className="mt-1 flex items-center gap-1.5 text-[11.5px] text-white/55">
+              <Clock className="h-3.5 w-3.5" aria-hidden />
+              {tier.delivery}
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-6 space-y-3 border-t border-white/10 pt-5">
+          <OverzichtRegel key={tier.id} id={tier.id} naam={`Website ${tier.name}`} hoofd={tier.price ? euro(tier.price) : "Op maat"} />
           {extras.map((a) => (
-            <li key={a.id} className="enter flex justify-between gap-4" style={{ ["--in-y" as string]: "4px", ["--dur" as string]: "0.3s" }}>
-              <span className="text-white/70">{a.name}</span>
-              <span className="text-right tabular-nums">
-                {a.price ? euro(a.price) : ""}
-                {a.price && a.monthly ? " + " : ""}
-                {a.monthly ? `${euro(a.monthly)} p/m` : ""}
-              </span>
-            </li>
+            <OverzichtRegel
+              key={a.id}
+              id={a.id}
+              naam={a.name}
+              hoofd={a.price ? euro(a.price) : `${euro(a.monthly ?? 0)} p/m`}
+              sub={a.price && a.monthly ? `+ ${euro(a.monthly)} p/m` : undefined}
+            />
           ))}
-          {onderhoud && (
-            <li className="enter flex justify-between gap-4" style={{ ["--in-y" as string]: "4px", ["--dur" as string]: "0.3s" }}>
-              <span className="text-white/70">{CARE_PLAN.name}</span>
-              <span className="tabular-nums">{euro(CARE_PLAN.monthly)} p/m</span>
+          {onderhoud && <OverzichtRegel id={CARE_PLAN.id} naam={CARE_PLAN.name} hoofd={`${euro(CARE_PLAN.monthly)} p/m`} />}
+          {extras.length === 0 && !onderhoud && (
+            <li className="flex items-center gap-3 rounded-xl border border-dashed border-white/15 px-3 py-2.5 text-[12px] text-white/50">
+              <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-dashed border-white/25">
+                <Plus className="h-3.5 w-3.5" />
+              </span>
+              Maak je website slimmer met AI of een extra
             </li>
           )}
         </ul>
 
-        <dl className="mt-5 space-y-1 border-t border-white/10 pt-4">
+        <dl className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-[12px] text-white/60">Eenmalig</dt>
-            <dd key={eenmalig ?? "maat"} className="enter text-[1.9rem] font-medium leading-none tracking-[-0.03em] tabular-nums" style={{ ["--in-y" as string]: "6px", ["--dur" as string]: "0.35s" }}>
-              {eenmalig !== null ? euro(eenmalig) : "Op maat"}
+            <dd className="text-[2rem] font-medium leading-none tracking-[-0.03em] tabular-nums">
+              <span aria-hidden>{eenmalig === null ? "Op maat" : euro(eenmaligTeller)}</span>
+              <span className="sr-only">{eenmalig === null ? "Op maat" : euro(eenmalig)}</span>
             </dd>
           </div>
           {maandelijks > 0 && (
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="enter flex items-baseline justify-between gap-4" style={{ ["--in-y" as string]: "4px", ["--dur" as string]: "0.35s" }}>
               <dt className="text-[12px] text-white/60">Per maand</dt>
-              <dd className="text-[1.05rem] font-medium tabular-nums">{euro(maandelijks)}</dd>
+              <dd className="text-[1.1rem] font-medium tabular-nums">
+                <span aria-hidden>{euro(maandTeller)}</span>
+                <span className="sr-only">{euro(maandelijks)}</span>
+              </dd>
             </div>
           )}
-          <p className="pt-1 text-[11px] text-white/45">Indicatie, excl. btw. Je ontvangt binnen 24 uur een exact voorstel.</p>
         </dl>
+        <p className="mt-3 text-[11px] leading-relaxed text-white/45">Indicatie, excl. btw. Je ontvangt binnen 24 uur een exact voorstel.</p>
+        <p className="sr-only" aria-live="polite">
+          {`Indicatie: ${eenmalig === null ? "op maat" : euro(eenmalig)} eenmalig${maandelijks ? ` en ${euro(maandelijks)} per maand` : ""}.`}
+        </p>
 
         <button type="button" onClick={aanvragen} className="btn btn-primary group mt-6 w-full">
           Vraag deze offerte aan
@@ -287,48 +387,205 @@ export function PackageBuilder() {
   );
 }
 
-function Stap({ nummer, titel, uitleg, laatste, children }: { nummer: number; titel: string; uitleg?: string; laatste?: boolean; children: React.ReactNode }) {
+/** Een stap op de tijdlijn; het rondje kleurt in zodra er in die stap iets gekozen is. */
+function Stap({
+  nummer,
+  titel,
+  uitleg,
+  status,
+  klaar,
+  laatste,
+  children,
+}: {
+  nummer: number;
+  titel: string;
+  uitleg?: string;
+  status?: string;
+  klaar?: boolean;
+  laatste?: boolean;
+  children: React.ReactNode;
+}) {
+  // Op telefoon staat het rondje naast de titel en krijgen de keuzes de volle
+  // breedte; vanaf tablet een tijdlijn met de keuzes ingesprongen.
   return (
-    <section className={cn("relative pl-10", !laatste && "pb-7")}>
-      {!laatste && <span aria-hidden className="absolute bottom-0 left-[13px] top-8 w-px bg-line" />}
-      <span className="absolute left-0 top-0 grid h-7 w-7 place-items-center rounded-full border border-line-strong bg-surface text-[11px] font-semibold text-ink tabular-nums">{nummer}</span>
-      <h3 className="text-[14.5px] font-semibold text-ink">{titel}</h3>
-      {uitleg && <p className="mt-0.5 text-[12px] text-ink-muted">{uitleg}</p>}
-      <div className="mt-3.5">{children}</div>
+    <section className={cn("relative sm:pl-11", !laatste && "pb-8")}>
+      {!laatste && <span aria-hidden className="absolute bottom-1 left-[13px] top-9 hidden w-px bg-line sm:block" />}
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden
+          className={cn(
+            "grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-semibold tabular-nums transition-[color,border-color,box-shadow] duration-500 ease-premium sm:absolute sm:left-0 sm:top-0",
+            klaar ? "accent-ink" : "border border-line-strong bg-surface text-ink-muted",
+          )}
+        >
+          {nummer}
+        </span>
+        <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 className="text-[14.5px] font-semibold text-ink">
+            <span className="sr-only">Stap {nummer}: </span>
+            {titel}
+          </h3>
+          {status && (
+            <span className={cn("text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300", klaar ? "text-ink" : "text-ink-subtle")}>{status}</span>
+          )}
+        </div>
+      </div>
+      {uitleg && <p className="mt-1 pl-10 text-[12px] text-ink-muted sm:mt-0.5 sm:pl-0">{uitleg}</p>}
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
 
-function OptieKaart({ addon: a, aan, onToggle }: { addon: (typeof ADDONS)[number]; aan: boolean; onToggle: () => void }) {
+const ICOON_MAAT = {
+  sm: ["h-7 w-7", "h-3.5 w-3.5"],
+  md: ["h-9 w-9", "h-[17px] w-[17px]"],
+  lg: ["h-11 w-11", "h-5 w-5"],
+} as const;
+
+/** Zacht gekleurd icoonrondje met gloed; leest `--tone` van de ouder. */
+function ToonIcoon({ id, aan, maat = "md", diep }: { id: string; aan?: boolean; maat?: keyof typeof ICOON_MAAT; diep?: boolean }) {
+  const { icon: Icon } = lookVan(id);
+  const [vak, icoon] = ICOON_MAAT[maat];
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid shrink-0 place-items-center rounded-full transition-[box-shadow,transform] duration-300 ease-premium",
+        vak,
+        // Op wit een tikje dieper getint, zodat lichte tonen (groen, hemelsblauw) goed leesbaar blijven.
+        diep
+          ? "bg-[rgb(var(--tone)/0.18)] text-[rgb(var(--tone))]"
+          : "text-[color:color-mix(in_srgb,rgb(var(--tone))_80%,black)] dark:text-[rgb(var(--tone))]",
+        !diep && (aan ? "bg-[rgb(var(--tone)/0.18)]" : "bg-[rgb(var(--tone)/0.12)]"),
+        // De gloed zit vooral ónder het rondje: een brede gloed eromheen liet
+        // het (doorzichtige) rondje er bleek uitzien, als een gat in het licht.
+        aan
+          ? "scale-105 shadow-[0_10px_20px_-8px_rgb(var(--tone)/0.85)]"
+          : "shadow-[0_6px_16px_-10px_rgb(var(--tone)/0.6)] group-hover:shadow-[0_8px_18px_-9px_rgb(var(--tone)/0.7)]",
+      )}
+    >
+      <Icon className={icoon} strokeWidth={1.7} />
+    </span>
+  );
+}
+
+/** Vinkje (vierkant) of keuzerondje, gevuld in de kleur van de keuze. */
+function Vinkje({ aan, rond }: { aan: boolean; rond?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid h-5 w-5 shrink-0 place-items-center border transition-[background-color,border-color,box-shadow] duration-200",
+        rond ? "rounded-full" : "rounded-[6px]",
+        aan ? "border-transparent bg-[rgb(var(--tone))] text-white shadow-[0_4px_12px_-4px_rgb(var(--tone)/0.8)]" : "border-line-strong bg-surface",
+      )}
+    >
+      {aan && <Check className="h-3 w-3" strokeWidth={3} />}
+    </span>
+  );
+}
+
+function TierTegel({ tier: t, aan, onKies }: { tier: Tier; aan: boolean; onKies: () => void }) {
+  return (
+    <button type="button" role="radio" aria-checked={aan} onClick={onKies} style={toon(t.id)} className={cn(tegel(aan), "flex flex-col p-3.5")}>
+      {t.highlight && (
+        <span className="absolute -top-2 left-3 inline-flex items-center gap-1 rounded-full bg-ink px-2 py-[3px] text-[8.5px] font-semibold uppercase tracking-[0.14em] text-page shadow-[0_6px_14px_-6px_rgb(0_0_0/0.45)]">
+          <Star className="h-2.5 w-2.5 fill-current" aria-hidden />
+          Meest gekozen
+        </span>
+      )}
+      <span className="flex items-start justify-between gap-2">
+        <ToonIcoon id={t.id} aan={aan} />
+        <Vinkje aan={aan} rond />
+      </span>
+      <span className="mt-3 block text-[13px] font-semibold leading-tight text-ink">{t.name}</span>
+      <span className="mt-1 block text-[12.5px] text-ink-muted tabular-nums">{t.price ? euro(t.price) : "Op maat"}</span>
+    </button>
+  );
+}
+
+/** Uitbreiding: op telefoon een rij (zoals in het formulier), vanaf tablet een kaartje. */
+function OptieKaart({ addon: a, aan, onToggle }: { addon: Addon; aan: boolean; onToggle: () => void }) {
   return (
     <button
       type="button"
       role="checkbox"
       aria-checked={aan}
       onClick={onToggle}
-      className={cn(
-        "relative flex h-full flex-col rounded-xl border p-3.5 text-left transition-all duration-300",
-        aan ? "border-ink/80 bg-surface-sunken shadow-[0_12px_28px_-20px_rgb(var(--glow-rgb)/0.9)] dark:border-brand/70" : "border-line hover:-translate-y-0.5 hover:border-line-strong",
-      )}
+      style={toon(a.id)}
+      className={cn(tegel(aan), "flex h-full items-start gap-3.5 p-3.5 sm:flex-col sm:gap-0")}
     >
-      <span className="flex items-start justify-between gap-2">
-        <span className="text-[12.5px] font-semibold text-ink">{a.name}</span>
-        <span aria-hidden className={cn("grid h-4 w-4 shrink-0 place-items-center rounded border transition-colors", aan ? "accent-ink border-transparent" : "border-line-strong")}>
-          {aan && <Check className="h-2.5 w-2.5" strokeWidth={3.2} />}
+      <span className="flex shrink-0 items-start justify-between sm:w-full">
+        <ToonIcoon id={a.id} aan={aan} />
+        <span className="hidden sm:block">
+          <Vinkje aan={aan} />
         </span>
       </span>
-      {a.popular && (
-        <span className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-ink/[0.07] px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-ink dark:bg-brand/15 dark:text-brand-fg">
-          <Star className="h-2.5 w-2.5 fill-current" aria-hidden />
-          Populair
+      <span className="flex min-w-0 flex-1 flex-col self-stretch sm:mt-3">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-[13px] font-semibold leading-snug text-ink">{a.name}</span>
+          {a.popular && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-ink/[0.06] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink dark:bg-white/10">
+              <Star className="h-2.5 w-2.5 fill-current" aria-hidden />
+              Populair
+            </span>
+          )}
         </span>
-      )}
-      <span className="mt-1.5 flex-1 text-[11.5px] leading-snug text-ink-muted">{a.description}</span>
-      <span className="mt-3 text-[12px] font-medium text-ink tabular-nums">
-        {a.price ? euro(a.price) : "Geen opstartkosten"}
-        {a.monthly ? <span className="text-ink-muted"> + {euro(a.monthly)} p/m</span> : null}
+        <span className="mt-1 flex-1 text-[12px] leading-snug text-ink-muted">{a.description}</span>
+        <span className="mt-3 text-[12.5px] font-medium text-ink tabular-nums">
+          {a.price ? euro(a.price) : `${euro(a.monthly ?? 0)} p/m`}
+          {a.price && a.monthly ? <span className="font-normal text-ink-muted"> + {euro(a.monthly)} p/m</span> : null}
+          {!a.price && <span className="font-normal text-ink-muted"> · geen opstartkosten</span>}
+        </span>
+      </span>
+      <span className="sm:hidden">
+        <Vinkje aan={aan} />
       </span>
     </button>
+  );
+}
+
+function OnderhoudRegel({ aan, onChange }: { aan: boolean; onChange: (aan: boolean) => void }) {
+  const prijs = `${euro(CARE_PLAN.monthly)} p/m`;
+  return (
+    <label
+      style={toon(CARE_PLAN.id)}
+      className={cn(tegel(aan), "flex cursor-pointer items-center gap-3.5 p-3.5 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-brand/50")}
+    >
+      <ToonIcoon id={CARE_PLAN.id} aan={aan} />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] font-semibold text-ink">{CARE_PLAN.name}</span>
+        <span className="mt-0.5 block text-[12px] leading-snug text-ink-muted">{CARE_PLAN.description}</span>
+        <span className="mt-1.5 block text-[12.5px] font-medium text-ink tabular-nums sm:hidden">{prijs}</span>
+      </span>
+      <span className="flex shrink-0 items-center gap-3">
+        <span className="hidden text-[12.5px] font-medium text-ink tabular-nums sm:block">{prijs}</span>
+        <input type="checkbox" role="switch" checked={aan} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+        <span
+          aria-hidden
+          className={cn(
+            "relative h-6 w-11 rounded-full transition-[background-color,box-shadow] duration-300",
+            aan ? "bg-[rgb(var(--tone))] shadow-[0_6px_16px_-6px_rgb(var(--tone)/0.8)]" : "bg-line-strong",
+          )}
+        >
+          <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ease-premium", aan ? "translate-x-[22px]" : "translate-x-0.5")} />
+        </span>
+      </span>
+    </label>
+  );
+}
+
+/** Regel in het overzicht: gekleurd icoontje, naam en bedrag (maandbedrag eronder). */
+function OverzichtRegel({ id, naam, hoofd, sub }: { id: string; naam: string; hoofd: string; sub?: string }) {
+  return (
+    <li className="enter flex items-center gap-3" style={toon(id, { "--in-y": "6px", "--dur": "0.35s" })}>
+      <ToonIcoon id={id} maat="sm" diep aan />
+      <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-white/80">{naam}</span>
+      <span className="shrink-0 text-right tabular-nums">
+        <span className="block text-[12.5px] text-white">{hoofd}</span>
+        {sub && <span className="block text-[11px] text-white/50">{sub}</span>}
+      </span>
+    </li>
   );
 }
 
