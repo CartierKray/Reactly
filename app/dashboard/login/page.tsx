@@ -11,7 +11,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, LockKeyhole } from "lucide-react";
 
-import { Wordmark } from "@/components/site/Brand";
+import { AllAccessLockup } from "@/components/site/AllAccess";
 import { RubikCube } from "@/components/site/RubikCube";
 
 export default function LoginPage() {
@@ -48,8 +48,8 @@ export default function LoginPage() {
           <RubikCube size={70} pose="front" className="animate-float" priority />
         </div>
         <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.04] p-7 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
-          <div className="flex items-center gap-2">
-            <Wordmark className="text-[1.4rem]" />
+          <div className="flex items-start justify-between gap-3">
+            <AllAccessLockup className="items-start text-[1.6rem]" />
             <span className="rounded-md border border-white/12 bg-white/[0.06] px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white/60">Dashboard</span>
           </div>
           <h1 className="mt-5 text-[1.3rem] font-medium tracking-[-0.01em]">Welkom terug</h1>

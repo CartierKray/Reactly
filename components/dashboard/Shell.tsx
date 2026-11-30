@@ -11,9 +11,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, ExternalLink, LayoutDashboard, LogOut, Mail, Megaphone, Settings, Users } from "lucide-react";
+import { ExternalLink, LayoutDashboard, LogOut, Mail, Megaphone, Settings, Users } from "lucide-react";
 
-import { Wordmark } from "@/components/site/Brand";
+import { AllAccessLockup } from "@/components/site/AllAccess";
 import { RubikCube } from "@/components/site/RubikCube";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -42,8 +42,8 @@ export default function Shell({ children, zonderWachtwoord }: { children: React.
       {/* Zijbalk (desktop) */}
       <aside className="deep noise sticky top-0 hidden h-[100dvh] flex-col overflow-hidden border-r border-white/10 bg-page text-white lg:flex">
         <div aria-hidden className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 bg-[radial-gradient(closest-side,var(--deep-glow-a),transparent)]" />
-        <div className="relative flex items-center gap-2 px-5 pb-6 pt-6">
-          <Wordmark className="text-[1.35rem]" />
+        <div className="relative flex items-start justify-between gap-2 px-5 pb-6 pt-6">
+          <AllAccessLockup className="items-start text-[1.35rem]" />
           <span className="rounded-md border border-white/12 bg-white/[0.06] px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white/60">Intern</span>
         </div>
         <nav aria-label="Dashboard" className="relative flex-1 space-y-0.5 px-3">
@@ -77,10 +77,7 @@ export default function Shell({ children, zonderWachtwoord }: { children: React.
         {/* Bovenbalk */}
         <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-xl">
           <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
-            <div className="flex items-center gap-2 lg:hidden">
-              <BarChart3 className="h-4 w-4" aria-hidden />
-              <span className="text-[13px] font-semibold">Reactly dashboard</span>
-            </div>
+            <AllAccessLockup variant="inline" className="text-[1.05rem] lg:hidden" />
             <p className="hidden text-[12px] text-ink-muted lg:block">{NAV.find((n) => actief(n.href))?.label ?? "Dashboard"}</p>
             <div className="flex items-center gap-1">
               <ThemeToggle className="text-ink-muted hover:bg-surface-sunken hover:text-ink" />

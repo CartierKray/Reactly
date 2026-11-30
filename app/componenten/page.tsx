@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { AllAccessRibbon, AllAccessSection } from "@/components/site/AllAccess";
 import Catalog from "@/components/site/Catalog";
 import CtaBand from "@/components/site/CtaBand";
 import { Container, Section, SectionHeading } from "@/components/site/Layout";
@@ -31,7 +32,17 @@ export default function ComponentenPage() {
 
       <Section className="pt-14 md:pt-16">
         <Container>
+          <AllAccessRibbon className="mb-8" />
           <Catalog />
+        </Container>
+      </Section>
+
+      {/* Reactly All Access: de hele bibliotheek in één pas. */}
+      <Section id="all-access" aria-labelledby="all-access-title" className="scroll-mt-20 pt-0 md:pt-0">
+        <Container>
+          <Reveal>
+            <AllAccessSection />
+          </Reveal>
         </Container>
       </Section>
 

@@ -750,6 +750,17 @@
     transform: scale(1.5);
   }
 }
+/* Hoek van de rondlopende rand van de All Access-pas (zie .pass-rand). */
+@property --pass-hoek {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes pass-draai {
+  to {
+    --pass-hoek: 360deg;
+  }
+}
 
 @layer utilities {
   /* Logo's en badges: bij hover dezelfde blauwe gloed als de CTA-knoppen.
@@ -804,6 +815,35 @@
     box-shadow:
       0 8px 22px -8px rgb(var(--btn-glow-rgb) / 0.75),
       inset 0 1px 0 rgb(255 255 255 / 0.28);
+  }
+
+  /* Rand van de All Access-pas: een dunne lichtlijn die langzaam rondloopt
+     (conic-gradient, uitgesneden tot 1px met een mask). */
+  .pass-rand {
+    padding: 1px;
+    background: conic-gradient(
+      from var(--pass-hoek),
+      rgb(255 255 255 / 0.1),
+      rgb(255 255 255 / 0.6) 12%,
+      rgb(var(--glow-rgb) / 0.55) 20%,
+      rgb(255 255 255 / 0.1) 34%,
+      rgb(255 255 255 / 0.1) 62%,
+      rgb(255 255 255 / 0.45) 76%,
+      rgb(255 255 255 / 0.1) 90%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: pass-draai 9s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pass-rand {
+      animation: none;
+    }
   }
 
   .enter {
