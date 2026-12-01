@@ -9,8 +9,8 @@
 
 export type Plan = "maand" | "jaar";
 
-/** Bedragen in euro, inclusief btw. */
-export const PRIJZEN: Record<Plan, number> = { maand: 19, jaar: 149 };
+/** Bedragen in euro, inclusief btw. Jaarlijks is tien keer het maandbedrag: twee maanden gratis. */
+export const PRIJZEN: Record<Plan, number> = { maand: 49, jaar: 490 };
 
 /** Wat het per maand kost, voor beide plannen. */
 export const PER_MAAND: Record<Plan, number> = { maand: PRIJZEN.maand, jaar: PRIJZEN.jaar / 12 };

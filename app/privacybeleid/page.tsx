@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 
 import LegalLayout from "@/components/site/LegalLayout";
 import { SITE } from "@/lib/site";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacybeleid",
-  description: "Hoe Reactly omgaat met je persoonsgegevens: welke gegevens we verzamelen, waarom, en welke rechten je hebt.",
-  alternates: { canonical: "/privacybeleid" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Privacybeleid",
+  beschrijving: "Hoe Reactly omgaat met je persoonsgegevens: welke gegevens we verzamelen, waarom, en welke rechten je hebt.",
+  pad: "/privacybeleid",
+});
 
 export default function PrivacybeleidPage() {
   return (

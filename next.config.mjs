@@ -12,6 +12,8 @@ const nextConfig = {
     // Beeldoptimalisatie staat weer aan (stond uit): afbeeldingen worden in
     // AVIF/WebP en op de juiste maat geserveerd in plaats van als ruwe PNG/JPG.
     formats: ["image/avif", "image/webp"],
+    // Geoptimaliseerde afbeeldingen een week in de cache (standaard 60 seconden).
+    minimumCacheTTL: 60 * 60 * 24 * 7,
     remotePatterns: [
       { protocol: "https", hostname: "i.pravatar.cc", pathname: "/**" },
       { protocol: "https", hostname: "cdn.sanity.io", pathname: "/**" },
@@ -26,12 +28,34 @@ const nextConfig = {
       "/api/bibliotheek/**": ["./components/bibliotheek/**/*"],
     },
   },
+  async redirects() {
+    return [
+      // Het oude "klantportaal" is nu het ledendashboard van Reactly All Access.
+      { source: "/signin", destination: "/account", permanent: true },
+      { source: "/signup", destination: "/componenten/all-access", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
         // Video, 3D-scène en lettertypes veranderen zelden: lang cachen.
         source: "/:dir(video|spline|fonts)/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+      {
+        // Afbeeldingen en logo's: een week, daarna op de achtergrond verversen.
+        source: "/:dir(images|svg)/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+      {
+        // Nette standaardheaders voor elke pagina.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        ],
       },
     ];
   },

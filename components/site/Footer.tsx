@@ -20,6 +20,7 @@ import { order } from "@/lib/motion";
 import { TrustpilotStars } from "./Trust";
 import { SERVICES } from "@/lib/content";
 import { OPENING_HOURS, SITE, formatHours } from "@/lib/site";
+import { dienstHref } from "@/lib/landing";
 
 const BUREAU = [
   { label: "Werkwijze", href: "/#werkwijze" },
@@ -27,7 +28,7 @@ const BUREAU = [
   { label: "Componenten", href: "/componenten" },
   { label: "Veelgestelde vragen", href: "/faq" },
   { label: "Contact", href: "/contact" },
-  { label: "Klantportaal", href: "/signin" },
+  { label: "Mijn Reactly", href: "/account" },
 ];
 
 const KOP = "mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white";
@@ -108,7 +109,7 @@ export default function Footer() {
             <ul className="space-y-0.5">
               {SERVICES.slice(0, 7).map((s) => (
                 <li key={s.id}>
-                  <Link href={`/diensten#${s.id}`} className={LINK}>
+                  <Link href={dienstHref(s.id)} className={LINK}>
                     {s.title}
                   </Link>
                 </li>

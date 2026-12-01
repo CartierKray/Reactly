@@ -1,0 +1,11 @@
+/* Letter Pull Up: letters die van onder een rand omhoog schuiven (Tailwind CSS v4). */
+@theme {
+  --animate-letter-up: letter-up 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+
+  @keyframes letter-up {
+    from {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+  }
+}

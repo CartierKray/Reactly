@@ -61,8 +61,19 @@ function Chip({ actief, onClick, toon, children }: { actief: boolean; onClick: (
   );
 }
 
-export function SnelleAanvraag() {
-  const [diensten, setDiensten] = React.useState<string[]>([]);
+export function SnelleAanvraag({
+  dienst,
+  bron = "Dienstenpagina: gratis adviesgesprek",
+  meerHref = "#aanvraag",
+}: {
+  /** Vooraf gekozen dienst (landingspagina's). */
+  dienst?: string;
+  /** Herkomst in de aanvraag, voor sales en de advertentie-attributie. */
+  bron?: string;
+  /** Waar "Vertel ons alvast meer" heen gaat na versturen. */
+  meerHref?: string;
+} = {}) {
+  const [diensten, setDiensten] = React.useState<string[]>(dienst && DIENST_DETAILS[dienst] ? [dienst] : []);
   const [budget, setBudget] = React.useState("");
   const [start, setStart] = React.useState("");
   const [voorkeur, setVoorkeur] = React.useState<string>(CONTACTVOORKEUREN[0]);
@@ -109,7 +120,7 @@ export function SnelleAanvraag() {
       website: String(f.get("website") ?? ""),
       startedAt: geopend.current,
       consentMarketing: f.get("tips") === "on",
-      extra: { Bron: "Dienstenpagina: gratis adviesgesprek" },
+      extra: { Bron: bron },
     });
     if (resultaat.ok) {
       setNaam(String(f.get("naam") ?? "").split(" ")[0]);
@@ -131,7 +142,7 @@ export function SnelleAanvraag() {
         <p className="mt-2 max-w-xs text-[13.5px] leading-relaxed text-white/65">
           We nemen binnen 24 uur contact met je op{voorkeur ? ` (${voorkeur.toLowerCase()})` : ""}. Je krijgt ook een bevestiging per mail.
         </p>
-        <a href="#aanvraag" className="btn btn-glass btn-sm mt-7">
+        <a href={meerHref} className="btn btn-glass btn-sm mt-7">
           Vertel ons alvast meer
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </a>

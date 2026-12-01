@@ -21,6 +21,7 @@ import { DienstVisual } from "../home/DienstVisuals";
 import { KIES_DIENST } from "./SnelleAanvraag";
 import { SERVICES, euro } from "@/lib/content";
 import { DIENST_DETAILS, HOOFDSTUKKEN } from "@/lib/diensten";
+import { dienstHref } from "@/lib/landing";
 import { offerteHref } from "@/lib/offerte";
 import { cn } from "@/lib/utils";
 
@@ -231,6 +232,10 @@ export function Verkenner() {
                       </button>
                     </div>
                   </div>
+                  <Link href={dienstHref(s.id)} className="group/meer mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink-muted transition-colors hover:text-ink">
+                    Alles over {s.title.toLowerCase()}
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/meer:-translate-y-0.5 group-hover/meer:translate-x-0.5" aria-hidden />
+                  </Link>
                 </div>
               </article>
             );

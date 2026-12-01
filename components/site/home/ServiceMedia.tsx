@@ -23,6 +23,7 @@ import { BorderBeam } from "@/components/bibliotheek/border-beam";
 import { order } from "@/lib/motion";
 import { SERVICES, type Service } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { dienstHref } from "@/lib/landing";
 
 export type Chip = { icon: LucideIcon; text: string; pos: string; shift: string };
 export type Media = { tone: string; label: string; chips: Chip[] };
@@ -70,7 +71,7 @@ export function ServiceCard({
   return (
     <Tilt className={cn("reveal-item", wide && "md:col-span-2", vul && "flex-1")} style={order(index)} max={wide ? 3 : 6}>
       <Link
-        href={`/diensten#${s.id}`}
+        href={dienstHref(s.id)}
         style={{ ["--tone" as string]: media.tone }}
         className={cn(
           "group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface p-2.5 shadow-card",

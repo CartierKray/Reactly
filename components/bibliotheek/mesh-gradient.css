@@ -1,0 +1,16 @@
+/* Mesh Gradient: kleurvlekken die traag rond drijven (Tailwind CSS v4). */
+@theme {
+  --animate-mesh-drift: mesh-drift 20s ease-in-out infinite alternate;
+
+  @keyframes mesh-drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(var(--mx, 10%), var(--my, -8%), 0) scale(1.15);
+    }
+    100% {
+      transform: translate3d(calc(var(--mx, 10%) * -0.6), calc(var(--my, -8%) * -0.8), 0) scale(0.95);
+    }
+  }
+}

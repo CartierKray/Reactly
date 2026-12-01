@@ -11,7 +11,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, LayoutDashboard, LogOut, Mail, Megaphone, Settings, Users } from "lucide-react";
+import { BadgeCheck, Blocks, ExternalLink, LayoutDashboard, LogOut, Mail, Megaphone, Settings, Users } from "lucide-react";
 
 import { AllAccessLockup } from "@/components/site/AllAccess";
 import { RubikCube } from "@/components/site/RubikCube";
@@ -23,7 +23,14 @@ const NAV = [
   { href: "/dashboard/campagnes", label: "Campagnes", icon: Megaphone },
   { href: "/dashboard/leads", label: "Leads", icon: Users },
   { href: "/dashboard/mail", label: "Mail", icon: Mail },
+  { href: "/dashboard/leden", label: "Leden", icon: BadgeCheck },
   { href: "/dashboard/instellingen", label: "Instellingen", icon: Settings },
+];
+
+/** Buiten het dashboard: de bibliotheek en het ledendashboard. */
+const EXTERN = [
+  { href: "/componenten", label: "Componenten", icon: Blocks },
+  { href: "/account", label: "Ledendashboard", icon: BadgeCheck },
 ];
 
 export default function Shell({ children, zonderWachtwoord }: { children: React.ReactNode; zonderWachtwoord: boolean }) {
@@ -61,11 +68,22 @@ export default function Shell({ children, zonderWachtwoord }: { children: React.
               {label}
             </Link>
           ))}
+          <p className="px-3 pb-1 pt-5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-white/35">Reactly All Access</p>
+          {EXTERN.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
+            >
+              <Icon className="h-4 w-4" aria-hidden />
+              {label}
+            </Link>
+          ))}
         </nav>
         <div className="relative mx-3 mb-3 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4">
           <RubikCube size={34} pose="tilt" shadow={false} className="absolute -right-1 -top-1" />
           <p className="pr-12 text-[12px] font-semibold">Reactly Growth</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-white/55">Ads, leads en mail op één plek. Alleen voor intern gebruik.</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-white/55">Ads, leads, mail en leden op één plek. Alleen voor intern gebruik.</p>
           <a href="/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/70 hover:text-white">
             Naar de website
             <ExternalLink className="h-3 w-3" aria-hidden />
@@ -93,7 +111,7 @@ export default function Shell({ children, zonderWachtwoord }: { children: React.
           </div>
           {/* Tabs (telefoon en tablet) */}
           <nav aria-label="Dashboard" className="scrollbar-hide flex gap-1 overflow-x-auto px-3 pb-2 lg:hidden">
-            {NAV.map(({ href, label, icon: Icon }) => (
+            {[...NAV, ...EXTERN].map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}

@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   try {
     const sessie = await s.billingPortal.sessions.create({
       customer: gelezen.pas.klant,
-      return_url: `${req.nextUrl.origin}/componenten/all-access`,
+      return_url: `${req.nextUrl.origin}/account/abonnement`,
       locale: "nl",
     });
     return NextResponse.json({ ok: true, url: sessie.url });

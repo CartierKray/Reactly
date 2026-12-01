@@ -10,13 +10,13 @@ import { Raster } from "@/components/site/bibliotheek/Raster";
 import { BibliotheekShell } from "@/components/site/bibliotheek/Shell";
 import { betalenAan } from "@/lib/all-access/stripe";
 import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Componenten",
-  description:
-    "Premium React-componenten met Tailwind CSS v4: bekijk ze live, kopieer de code en bouw verder. Gratis componenten en alles met Reactly All Access.",
-  alternates: { canonical: "/componenten" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Componenten",
+  beschrijving: "Premium React-componenten met Tailwind CSS v4: bekijk ze live, kopieer de code en bouw verder. Gratis componenten en alles met Reactly All Access.",
+  pad: "/componenten",
+});
 
 const KENMERKEN = ["React en TypeScript", "Tailwind CSS v4", "Licht en donker", "Toegankelijk", "Kopiëren en plakken"];
 

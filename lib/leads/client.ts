@@ -13,6 +13,7 @@
  */
 
 import { newEventId, trackLead } from "@/lib/analytics";
+import { leesAttributie } from "@/lib/attributie";
 import { readConsent } from "@/lib/consent";
 
 import { validateLead, type FieldError, type LeadInput } from "./schema";
@@ -29,6 +30,8 @@ const DELIVERY_ERROR =
 export async function submitLead(input: LeadInput): Promise<LeadResult> {
   const payload: LeadInput = {
     ...input,
+    // Eerst de eigen velden van het formulier, daarna de campagne (de server houdt er hooguit twaalf).
+    extra: { ...(input.extra ?? {}), ...leesAttributie() },
     pageUrl: input.pageUrl ?? (typeof window !== "undefined" ? window.location.href : ""),
     eventId: input.eventId ?? newEventId(input.type),
     consentAds: readConsent()?.marketing === true,

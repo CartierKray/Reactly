@@ -1,0 +1,12 @@
+/* Countdown: elk nieuw cijfer valt zacht op zijn plek (Tailwind CSS v4). */
+@theme {
+  --animate-count-in: count-in 0.45s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+
+  @keyframes count-in {
+    from {
+      transform: translateY(-55%);
+      opacity: 0;
+      filter: blur(4px);
+    }
+  }
+}

@@ -10,12 +10,13 @@ import Reveal from "@/components/site/Reveal";
 import Reviews from "@/components/site/Reviews";
 import { FAQ_GROUPS, PRICE_FROM, euro } from "@/lib/content";
 import { order } from "@/lib/motion";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Prijzen & pakketten",
-  description: `Websites vanaf ${euro(PRICE_FROM)}: Start, Groei, Pro en AI & maatwerk. Stel je pakket samen met AI-chatbot, leadopvolging en onderhoud. Binnen 24 uur een offerte op maat.`,
-  alternates: { canonical: "/prijzen" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Prijzen & pakketten",
+  beschrijving: `Websites vanaf ${euro(PRICE_FROM)}: Start, Groei, Pro en AI & maatwerk. Stel je pakket samen met AI-chatbot, leadopvolging en onderhoud. Binnen 24 uur een offerte op maat.`,
+  pad: "/prijzen",
+});
 
 const ALWAYS = [
   { icon: Smartphone, title: "Responsief design", text: "Pixel-perfect op elk scherm." },

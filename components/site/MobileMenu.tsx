@@ -23,10 +23,12 @@ import { trackContact } from "@/lib/analytics";
 import { SERVICES } from "@/lib/content";
 import { SITE, isOpenNow, todayOpeningLabel } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { dienstHref } from "@/lib/landing";
 
 const MAIN = [
   { label: "Home", href: "/" },
   { label: "Diensten", href: "/diensten" },
+  { label: "Componenten", href: "/componenten" },
   { label: "Prijzen", href: "/prijzen" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -157,7 +159,7 @@ export default function MobileMenu({ open, onOpenChange }: { open: boolean; onOp
                 {SERVICES.map((s) => (
                   <li key={s.id}>
                     <Link
-                      href={`/diensten#${s.id}`}
+                      href={dienstHref(s.id)}
                       onClick={close}
                       className="flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-[12.5px] text-white/70 transition-colors hover:text-white"
                     >

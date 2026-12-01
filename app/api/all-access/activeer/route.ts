@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
     const token = maakPas({ klant, email: sessie.customer_details?.email ?? undefined, plan: abonnement.plan, tot });
     if (!token) return naar("/componenten/all-access?fout=instelling");
 
-    const res = naar("/componenten/all-access?welkom=1");
+    const res = naar("/account?welkom=1");
     zetPasCookies(res, token, tot);
     return res;
   } catch (e) {

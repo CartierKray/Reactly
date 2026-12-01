@@ -11,13 +11,13 @@ import type { Metadata } from "next";
 import { Container } from "@/components/site/Layout";
 import OfferteWizard from "@/components/site/offerte/OfferteWizard";
 import PageHero from "@/components/site/PageHero";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Offerte aanvragen",
-  description:
-    "Vraag in 2 minuten een offerte aan voor je website, webshop, SEO, Google Ads, social advertising, branding of AI. Binnen 24 uur een voorstel op maat.",
-  alternates: { canonical: "/offerte" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Offerte aanvragen",
+  beschrijving: "Vraag in 2 minuten een offerte aan voor je website, webshop, SEO, Google Ads, social advertising, branding of AI. Binnen 24 uur een voorstel op maat.",
+  pad: "/offerte",
+});
 
 export default function OffertePage() {
   return (

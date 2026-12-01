@@ -27,6 +27,7 @@ import * as React from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
+import { legAttributieVast } from "@/lib/attributie";
 import { readConsent, type ConsentPrefs } from "@/lib/consent";
 
 const GTM = process.env.NEXT_PUBLIC_GTM_ID;
@@ -38,6 +39,11 @@ const g = (v: boolean) => (v ? "granted" : "denied");
 
 export default function Analytics() {
   const pathname = usePathname();
+
+  // Campagnegegevens van de landingspagina bewaren voor de aanvraag (zie lib/attributie.ts).
+  React.useEffect(() => {
+    legAttributieVast();
+  }, []);
   const [prefs, setPrefs] = React.useState<ConsentPrefs | null>(null);
   const eerstePagina = React.useRef(true);
 

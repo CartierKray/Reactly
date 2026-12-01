@@ -11,13 +11,13 @@ import { Verkenner } from "@/components/site/diensten/Verkenner";
 import Process from "@/components/site/home/Process";
 import TrustBand from "@/components/site/home/TrustBand";
 import { FAQ_GROUPS } from "@/lib/content";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Diensten: webdesign, development, SEO & marketing",
-  description:
-    "Webdesign, webdevelopment in Next.js, SEO, Google Ads, social advertising, branding, e-commerce, CRO en AI-automatisering. Bekijk wat je krijgt en plan een gratis adviesgesprek.",
-  alternates: { canonical: "/diensten" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Diensten: webdesign, development, SEO & marketing",
+  beschrijving: "Webdesign, webdevelopment in Next.js, SEO, Google Ads, social advertising, branding, e-commerce, CRO en AI-automatisering. Bekijk wat je krijgt en plan een gratis adviesgesprek.",
+  pad: "/diensten",
+});
 
 /**
  * De dienstenpagina als salespagina: wat we doen, wat je krijgt en hoe je

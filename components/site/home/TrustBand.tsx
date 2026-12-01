@@ -45,30 +45,32 @@ export default function TrustBand() {
         </Reveal>
       </Container>
 
-      {/* Klantlogo's */}
-      <Reveal className="mt-14 md:mt-16" style={{ ["--d" as string]: "150ms" }}>
-        <p className="mb-8 text-center text-[10px] font-semibold uppercase tracking-[0.28em] text-ink-subtle">
-          Ambitieuze merken die met ons groeien
-        </p>
-        <div className="mask-fade-x group relative overflow-hidden">
-          <ul
-            className="animate-marquee-x flex w-max items-center group-hover:[animation-play-state:paused]"
-            style={{ ["--marquee-duration" as string]: "55s" }}
-          >
-            {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, i) => (
-              <li key={`${logo.alt}-${i}`} aria-hidden={i >= CLIENT_LOGOS.length} className="flex h-16 w-[170px] shrink-0 items-center justify-center px-6 md:w-[210px]">
-                <Image
-                  src={logo.src}
-                  alt={i >= CLIENT_LOGOS.length ? "" : logo.alt}
-                  width={140}
-                  height={48}
-                  className="logo-glow max-h-9 w-auto max-w-[130px] object-contain opacity-55 brightness-0 dark:invert md:max-h-10"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
+      {/* Klantlogo's: even breed als de inhoud van de navbar (Container), niet over de hele breedte. */}
+      <Container>
+        <Reveal className="mt-14 md:mt-16" style={{ ["--d" as string]: "150ms" }}>
+          <p className="mb-8 text-center text-[10px] font-semibold uppercase tracking-[0.28em] text-ink-subtle">
+            Ambitieuze merken die met ons groeien
+          </p>
+          <div className="mask-fade-x group relative overflow-hidden">
+            <ul
+              className="animate-marquee-x flex w-max items-center group-hover:[animation-play-state:paused]"
+              style={{ ["--marquee-duration" as string]: "55s" }}
+            >
+              {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, i) => (
+                <li key={`${logo.alt}-${i}`} aria-hidden={i >= CLIENT_LOGOS.length} className="flex h-16 w-[170px] shrink-0 items-center justify-center px-6 md:w-[210px]">
+                  <Image
+                    src={logo.src}
+                    alt={i >= CLIENT_LOGOS.length ? "" : logo.alt}
+                    width={140}
+                    height={48}
+                    className="logo-glow max-h-9 w-auto max-w-[130px] object-contain opacity-55 brightness-0 dark:invert md:max-h-10"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }

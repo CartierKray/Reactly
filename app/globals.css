@@ -30,6 +30,7 @@
 @source "./";
 @source "../components/site";
 @source "../components/dashboard";
+@source "../components/account";
 @source "../components/ui";
 @source "../lib";
 @source "../components/CodeShowCase";
@@ -843,8 +844,31 @@
       linear-gradient(#000 0 0);
     animation: pass-draai 9s linear infinite;
   }
+  /* Dezelfde rondlopende lichtlijn in de kleur van de kaart (--tone), zodat
+     hij ook op een lichte kaart zichtbaar is (werkwijze, prijskaarten). */
+  .toon-rand {
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--pass-hoek),
+      rgb(var(--tone) / 0.1),
+      rgb(var(--tone) / 0.95) 12%,
+      rgb(var(--tone) / 0.1) 30%,
+      rgb(var(--tone) / 0.1) 60%,
+      rgb(var(--tone) / 0.55) 76%,
+      rgb(var(--tone) / 0.1) 92%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: pass-draai 6s linear infinite;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .pass-rand {
+    .pass-rand,
+    .toon-rand {
       animation: none;
     }
   }

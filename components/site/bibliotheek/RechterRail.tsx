@@ -13,11 +13,9 @@ import { ArrowRight, Check } from "lucide-react";
 
 import { AllAccessLockup, AllAccessPass } from "@/components/site/AllAccess";
 import { BESPARING, PER_MAAND, bedrag } from "@/lib/all-access/aanbod";
-import { BIBLIOTHEEK_CIJFERS, ONDERDELEN } from "@/lib/bibliotheek";
+import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
 
 import { useLid } from "./useLid";
-
-const NIEUW = ONDERDELEN.filter((o) => o.nieuw);
 
 export function RechterRail() {
   const lid = useLid();
@@ -40,8 +38,8 @@ export function RechterRail() {
               Je pas is actief
             </p>
             <p className="mt-1.5 text-[12px] leading-relaxed text-white/60">Alle code staat voor je open. Kopieer wat je nodig hebt.</p>
-            <Link href="/componenten/all-access" className="btn btn-glass btn-sm mt-5 w-full">
-              Mijn pas
+            <Link href="/account" className="btn btn-glass btn-sm mt-5 w-full">
+              Mijn dashboard
             </Link>
           </>
         ) : (
@@ -59,33 +57,13 @@ export function RechterRail() {
               Word lid
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
             </Link>
-            <Link href="/componenten/all-access#inloggen" className="mt-3 block text-center text-[11.5px] text-white/55 transition-colors hover:text-white">
+            <Link href="/account" className="mt-3 block text-center text-[11.5px] text-white/55 transition-colors hover:text-white">
               Al lid? Log in
             </Link>
           </>
         )}
       </div>
 
-      {NIEUW.length > 0 && (
-        <div className="mt-6 px-1">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">Nieuw in de bibliotheek</p>
-          <ul className="mt-3 space-y-1">
-            {NIEUW.map((o) => (
-              <li key={o.slug}>
-                <Link
-                  href={`/componenten/${o.slug}`}
-                  style={{ ["--tone" as string]: o.toon }}
-                  className="group flex items-center gap-2.5 rounded-xl px-2 py-2 text-[12.5px] text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink"
-                >
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[rgb(var(--tone))] shadow-[0_0_10px_rgb(var(--tone)/0.8)]" />
-                  {o.titel}
-                  <ArrowRight className="ml-auto h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </aside>
   );
 }

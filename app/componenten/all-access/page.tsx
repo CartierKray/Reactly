@@ -14,14 +14,15 @@ import { isBeheerPas } from "@/lib/all-access/toegang";
 import { isBeheerder } from "@/lib/beheer";
 import { SESSION_COOKIE, verifySession } from "@/lib/dashboard/auth";
 import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
+import { paginaMeta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Reactly All Access",
-  description: "Eén abonnement op de broncode van alle Reactly-componenten, per maand of per jaar. Log in of word lid.",
-  alternates: { canonical: "/componenten/all-access" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Reactly All Access",
+  beschrijving: "Eén abonnement op de broncode van alle Reactly-componenten, per maand of per jaar. Log in of word lid.",
+  pad: "/componenten/all-access",
+});
 
 const FOUTEN: Record<string, string> = {
   sessie: "We konden je betaling niet koppelen. Is er afgeschreven? Neem dan contact met ons op, dan regelen we het meteen.",
@@ -92,9 +93,12 @@ export default async function AllAccessPagina({ searchParams }: { searchParams: 
                 </dl>
 
                 <div className="mt-8 flex flex-wrap items-start gap-3">
-                  <Link href="/componenten" className="btn btn-primary group">
-                    Naar de componenten
+                  <Link href="/account" className="btn btn-primary group">
+                    Naar je dashboard
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                  <Link href="/componenten" className="btn btn-glass">
+                    Naar de componenten
                   </Link>
                   {beheerder ? (
                     <Link href="/dashboard" className="btn btn-glass">

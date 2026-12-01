@@ -33,6 +33,7 @@ import { trackContact } from "@/lib/analytics";
 import { NAV_LINKS, PACKAGE_GROUPS, SERVICES, euro } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { dienstHref } from "@/lib/landing";
 
 // Het mobiele menu (met Radix Dialog) laadt pas bij de eerste keer openen.
 const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
@@ -319,7 +320,7 @@ export default function Navbar() {
                   {SERVICES.map((s) => (
                     <li key={s.id}>
                       <Link
-                        href={`/diensten#${s.id}`}
+                        href={dienstHref(s.id)}
                         className="group flex items-center gap-3.5 rounded-xl p-2.5 transition-colors duration-200 hover:bg-surface-sunken"
                       >
                         <IconTile icon={s.icon} className="h-10 w-10" />

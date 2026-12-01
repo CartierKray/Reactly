@@ -109,8 +109,9 @@ export function DienstenHero() {
         {/* De snelle aanvraag */}
         <div id="snel-advies" className="enter relative scroll-mt-24" style={{ ["--i" as string]: 3 }}>
           <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgb(var(--glow-rgb)/0.35),transparent)] blur-2xl" />
+          {/* Lichtrand buiten de kaart: binnen de kaart zou overflow-hidden hem wegknippen. */}
+          <div aria-hidden className="pass-rand absolute -inset-px rounded-[calc(1.8rem+1px)] opacity-60" />
           <div className="relative overflow-hidden rounded-[1.8rem] border border-white/12 bg-[linear-gradient(180deg,rgb(255_255_255/0.08),rgb(255_255_255/0.03))] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-xl">
-            <div aria-hidden className="pass-rand absolute -inset-px rounded-[calc(1.8rem+1px)] opacity-60" />
             <span aria-hidden className="absolute right-5 top-5 hidden items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-2.5 py-1 text-[10.5px] font-semibold text-emerald-200 sm:inline-flex">
               <Sparkles className="h-3 w-3" aria-hidden />
               Reactie binnen 24 uur

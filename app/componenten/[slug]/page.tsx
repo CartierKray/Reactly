@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import Bekeken from "@/components/site/bibliotheek/Bekeken";
 import { CodeToegangProvider } from "@/components/site/bibliotheek/CodeToegang";
 import { Installatie } from "@/components/site/bibliotheek/Installatie";
 import { OnderdeelKaart } from "@/components/site/bibliotheek/Kaart";
@@ -12,6 +13,7 @@ import { BibliotheekShell } from "@/components/site/bibliotheek/Shell";
 import { Voorbeeld } from "@/components/site/bibliotheek/Voorbeeld";
 import { ONDERDELEN, categorieVan, vindOnderdeel } from "@/lib/bibliotheek";
 import { leesOnderdeel, utilsBestand } from "@/lib/bibliotheek-bron";
+import { paginaMeta } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
 
@@ -24,11 +26,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const o = vindOnderdeel(params.slug);
   if (!o) return {};
-  return {
-    title: `${o.titel}: React-component`,
-    description: `${o.kort} ${o.toegang === "gratis" ? "Gratis te kopiëren" : "Met Reactly All Access"}, gebouwd met React en Tailwind CSS v4.`,
-    alternates: { canonical: `/componenten/${o.slug}` },
-  };
+  return paginaMeta({
+    titel: `${o.titel}: React-component`,
+    beschrijving: `${o.kort} ${o.toegang === "gratis" ? "Gratis te kopiëren" : "Met Reactly All Access"}, gebouwd met React en Tailwind CSS v4.`,
+    pad: `/componenten/${o.slug}`,
+  });
 }
 
 function Kop({ id, children }: { id: string; children: React.ReactNode }) {
@@ -65,6 +67,7 @@ export default async function OnderdeelPagina({ params }: Props) {
 
   return (
     <BibliotheekShell huidig={o.titel}>
+      <Bekeken slug={o.slug} />
       <article style={{ ["--tone" as string]: o.toon }}>
         <nav aria-label="Kruimelpad" className="enter">
           <ol className="flex flex-wrap items-center gap-2 text-[12px] text-ink-subtle">

@@ -9,7 +9,7 @@
  */
 
 export type Toegang = "gratis" | "all-access";
-export type CategorieSlug = "achtergronden" | "kaarten" | "tekst" | "knoppen" | "beweging";
+export type CategorieSlug = "achtergronden" | "kaarten" | "tekst" | "knoppen" | "beweging" | "interface";
 
 export const CATEGORIEEN: { slug: CategorieSlug; titel: string; uitleg: string }[] = [
   { slug: "achtergronden", titel: "Achtergronden", uitleg: "Sfeer achter je content: licht, sterren en rasters die leven." },
@@ -17,6 +17,7 @@ export const CATEGORIEEN: { slug: CategorieSlug; titel: string; uitleg: string }
   { slug: "tekst", titel: "Tekst", uitleg: "Koppen en getallen die de aandacht pakken." },
   { slug: "knoppen", titel: "Knoppen", uitleg: "Knoppen die uitnodigen om te klikken." },
   { slug: "beweging", titel: "Beweging", uitleg: "Banden, banen, docks en lijsten in beweging." },
+  { slug: "interface", titel: "Interface", uitleg: "Tabs, menu's, schakelaars en tijdlijnen die soepel reageren." },
 ];
 
 export type PropRij = { naam: string; type: string; standaard?: string; uitleg: string };
@@ -49,6 +50,583 @@ const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tail
 
 export const ONDERDELEN: Onderdeel[] = [
   {
+    slug: "mesh-gradient",
+    titel: "Mesh Gradient",
+    kort: "Kleurvlekken die traag door elkaar drijven, met filmkorrel.",
+    uitleg:
+      "Vier zachte kleurvlekken die traag door elkaar drijven, met een vleugje filmkorrel erover: de rijke, levende achtergrond van moderne productsites. Puur CSS, staat stil bij beweging verminderen.",
+    categorie: "achtergronden",
+    toegang: "all-access",
+    toon: "168 85 247",
+    nieuw: true,
+    bestand: "mesh-gradient.tsx",
+    css: "mesh-gradient.css",
+    client: false,
+    props: [
+      {
+        component: "MeshGradient",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#6366f1\", \"#ec4899\", \"#22d3ee\", \"#f59e0b\"]", uitleg: "Tot vier kleuren voor de vlekken." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid: 2 is twee keer zo snel." },
+          { naam: "grain", type: "boolean", standaard: "true", uitleg: "Filmkorrel over het verloop." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["verloop", "mesh", "kleur", "korrel", "hero"],
+  },
+  {
+    slug: "command-palette",
+    titel: "Command Palette",
+    kort: "Een ⌘K-menu om te zoeken en snel te navigeren.",
+    uitleg:
+      "Zoeken in groepen opdrachten, kiezen met de pijltjes, Enter om uit te voeren en Esc om te sluiten. Opent met ⌘K of Ctrl+K, of staat vast in de pagina met inline. Toegankelijk als combobox met listbox.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "148 163 184",
+    nieuw: true,
+    bestand: "command-palette.tsx",
+    client: true,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "CommandPalette",
+        rijen: [
+          { naam: "groups", type: "CommandGroup[]", uitleg: "Groepen met opdrachten (label, icon, shortcut, onSelect)." },
+          { naam: "open", type: "boolean", uitleg: "Gecontroleerd open of dicht." },
+          { naam: "onOpenChange", type: "(open: boolean) => void", uitleg: "Bij openen of sluiten." },
+          { naam: "inline", type: "boolean", standaard: "false", uitleg: "Altijd zichtbaar, zonder overlay." },
+          { naam: "placeholder", type: "string", standaard: "\"Zoek een opdracht…\"", uitleg: "Tekst in het zoekveld." },
+          { naam: "className", type: "string", uitleg: "Extra klassen voor het paneel." },
+        ],
+      },
+    ],
+    trefwoorden: ["zoeken", "cmdk", "menu", "sneltoets", "navigatie"],
+  },
+  {
+    slug: "stat-card",
+    titel: "Stat Card",
+    kort: "Een KPI-kaart met een sparkline die zichzelf tekent.",
+    uitleg:
+      "Label, getal, verschil in groen of rood en een vloeiende sparkline die zichzelf tekent. Geef een reeks getallen mee; de lijn schaalt mee. Puur SVG en CSS, ook als servercomponent.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "stat-card.tsx",
+    css: "stat-card.css",
+    client: false,
+    props: [
+      {
+        component: "StatCard",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Wat het getal is." },
+          { naam: "value", type: "ReactNode", uitleg: "Het getal, al opgemaakt (of een NumberTicker)." },
+          { naam: "delta", type: "number", uitleg: "Verschil in procent, bijvoorbeeld 12.4 of -3." },
+          { naam: "deltaLabel", type: "string", standaard: "\"t.o.v. vorige periode\"", uitleg: "Tekst onder het verschil." },
+          { naam: "data", type: "number[]", uitleg: "De reeks voor de sparkline." },
+          { naam: "color", type: "string", standaard: "\"#10b981\"", uitleg: "Kleur van de lijn." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["kpi", "dashboard", "grafiek", "sparkline", "statistiek"],
+  },
+  {
+    slug: "letter-pull-up",
+    titel: "Letter Pull Up",
+    kort: "Een kop die letter voor letter omhoog schuift in beeld.",
+    uitleg:
+      "Elke letter schuift van onder een rand omhoog zodra de kop in beeld komt. Woorden breken netjes af en schermlezers horen de hele zin in één keer. Bij beweging verminderen staat de tekst er meteen.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "129 140 248",
+    nieuw: true,
+    bestand: "letter-pull-up.tsx",
+    css: "letter-pull-up.css",
+    client: true,
+    props: [
+      {
+        component: "LetterPullUp",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "stagger", type: "number", standaard: "28", uitleg: "Tijd tussen twee letters in ms." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Wachttijd in ms na in beeld komen." },
+          { naam: "as", type: "\"h1\" | \"h2\" | \"h3\" | \"p\"", standaard: "\"h1\"", uitleg: "Het element." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["letters", "kop", "intro", "animatie", "hero"],
+  },
+  {
+    slug: "reveal-card",
+    titel: "Reveal Card",
+    kort: "Een tweede laag die als een cirkel openvouwt vanaf je muis.",
+    uitleg:
+      "Een kaart met een tweede laag die als een cirkel openvouwt vanaf de plek waar je muis binnenkomt. Voor een voor en na, een prijs achter een teaser of extra uitleg. Werkt ook met het toetsenbord.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "244 63 94",
+    nieuw: true,
+    bestand: "reveal-card.tsx",
+    client: true,
+    props: [
+      {
+        component: "RevealCard",
+        rijen: [
+          { naam: "base", type: "ReactNode", uitleg: "De laag die je eerst ziet." },
+          { naam: "reveal", type: "ReactNode", uitleg: "De laag die openvouwt." },
+          { naam: "duration", type: "number", standaard: "700", uitleg: "Duur van het openvouwen in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["onthullen", "voor en na", "hover", "clip-path", "kaart"],
+  },
+  {
+    slug: "starfield",
+    titel: "Starfield",
+    kort: "Sterren die op je af komen, met warpsnelheid bij hover.",
+    uitleg:
+      "Sterren die vanuit het midden op je af komen, alsof je door de ruimte reist; bij hover gaat het even op warpsnelheid. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",
+    categorie: "achtergronden",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "starfield.tsx",
+    client: true,
+    props: [
+      {
+        component: "Starfield",
+        rijen: [
+          { naam: "count", type: "number", standaard: "420", uitleg: "Aantal sterren." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Basissnelheid." },
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur van de sterren." },
+          { naam: "warpOnHover", type: "boolean", standaard: "true", uitleg: "Versnel bij hover." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["sterren", "ruimte", "warp", "canvas", "hero"],
+  },
+  {
+    slug: "animated-tabs",
+    titel: "Animated Tabs",
+    kort: "Tabs met een pil die soepel naar je keuze glijdt.",
+    uitleg:
+      "Een pil die soepel naar de gekozen tab glijdt en panelen die zacht invloeien. Volledig toegankelijk: pijltjestoetsen, Home en End en de juiste ARIA-rollen.",
+    categorie: "interface",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "animated-tabs.tsx",
+    client: true,
+    props: [
+      {
+        component: "AnimatedTabs",
+        rijen: [
+          { naam: "tabs", type: "AnimatedTab[]", uitleg: "De tabs: id, label en content." },
+          { naam: "defaultTab", type: "string", uitleg: "De tab die eerst open staat." },
+          { naam: "onChange", type: "(id: string) => void", uitleg: "Bij het wisselen van tab." },
+          { naam: "listClassName", type: "string", uitleg: "Klassen voor de rij met tabs." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["tabs", "navigatie", "pil", "segment", "toegankelijk"],
+  },
+  {
+    slug: "toggle-switch",
+    titel: "Toggle Switch",
+    kort: "Een schakelaar met een verende knop en iconen.",
+    uitleg:
+      "Een knop die verend overschiet, een kleur die meeloopt en optioneel iconen in de knop. Toegankelijk als role=\"switch\", met of zonder eigen state.",
+    categorie: "knoppen",
+    toegang: "all-access",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "toggle-switch.tsx",
+    client: true,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "ToggleSwitch",
+        rijen: [
+          { naam: "checked", type: "boolean", uitleg: "Gecontroleerde stand." },
+          { naam: "defaultChecked", type: "boolean", standaard: "false", uitleg: "Beginstand zonder eigen state." },
+          { naam: "onCheckedChange", type: "(checked: boolean) => void", uitleg: "Bij omzetten." },
+          { naam: "label", type: "string", uitleg: "Toegankelijke naam." },
+          { naam: "size", type: "\"sm\" | \"md\" | \"lg\"", standaard: "\"md\"", uitleg: "Maat." },
+          { naam: "color", type: "string", standaard: "\"#10b981\"", uitleg: "Kleur als hij aan staat." },
+          { naam: "icons", type: "[ReactNode, ReactNode]", uitleg: "Inhoud van de knop: uit en aan." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["schakelaar", "switch", "instellingen", "aan uit", "formulier"],
+  },
+  {
+    slug: "countdown",
+    titel: "Countdown",
+    kort: "Aftellen naar een datum, met cijfers die zacht vallen.",
+    uitleg:
+      "Vier tegels (dagen, uren, minuten, seconden) waarin elk nieuw cijfer zacht op zijn plek valt. Voor lanceringen, acties en webinars; roept onComplete aan als de tijd om is.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "239 68 68",
+    nieuw: true,
+    bestand: "countdown.tsx",
+    css: "countdown.css",
+    client: true,
+    props: [
+      {
+        component: "Countdown",
+        rijen: [
+          { naam: "target", type: "Date | string | number", uitleg: "Het moment waar naartoe wordt geteld." },
+          { naam: "labels", type: "[string, string, string, string]", standaard: "[\"dagen\", \"uren\", \"minuten\", \"seconden\"]", uitleg: "De vier labels." },
+          { naam: "onComplete", type: "() => void", uitleg: "Eén keer aangeroepen als de tijd om is." },
+          { naam: "tileClassName", type: "string", uitleg: "Klassen per tegel." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["aftellen", "timer", "actie", "lancering", "webinar"],
+  },
+  {
+    slug: "wavy-background",
+    titel: "Wavy Background",
+    kort: "Zachte lagen golven die traag over elkaar deinen.",
+    uitleg:
+      "Lagen zachte golven die traag over elkaar heen deinen, getekend op één canvas. Scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen. Zet je content er gewoon in.",
+    categorie: "achtergronden",
+    toegang: "all-access",
+    toon: "56 189 248",
+    nieuw: true,
+    bestand: "wavy-background.tsx",
+    client: true,
+    props: [
+      {
+        component: "WavyBackground",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#38bdf8\", \"#818cf8\", \"#c084fc\", \"#e879f9\", \"#22d3ee\"]", uitleg: "Kleur per golf." },
+          { naam: "waveWidth", type: "number", standaard: "50", uitleg: "Dikte van een golf in px." },
+          { naam: "blur", type: "number", standaard: "10", uitleg: "Vervaging in px." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid." },
+          { naam: "waveOpacity", type: "number", standaard: "0.5", uitleg: "Doorzichtigheid, van 0 tot 1." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["golven", "canvas", "hero", "beweging", "licht"],
+  },
+  {
+    slug: "flip-card",
+    titel: "Flip Card",
+    kort: "Een kaart met een voor- en achterkant die in 3D omdraait.",
+    uitleg:
+      "Draait in 3D om: bij hover met de muis, met een tik op telefoon en met Enter of spatie op het toetsenbord. Geef de kaart een vaste maat via className.",
+    categorie: "kaarten",
+    toegang: "gratis",
+    toon: "14 165 233",
+    nieuw: true,
+    bestand: "flip-card.tsx",
+    client: true,
+    props: [
+      {
+        component: "FlipCard",
+        rijen: [
+          { naam: "front", type: "ReactNode", uitleg: "De voorkant." },
+          { naam: "back", type: "ReactNode", uitleg: "De achterkant." },
+          { naam: "flipOnHover", type: "boolean", standaard: "true", uitleg: "Draai bij hover met de muis." },
+          { naam: "direction", type: "\"horizontal\" | \"vertical\"", standaard: "\"horizontal\"", uitleg: "Om welke as hij draait." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["omdraaien", "3d", "kaart", "prijs", "hover"],
+  },
+  {
+    slug: "timeline",
+    titel: "Timeline",
+    kort: "Een tijdlijn die zich vult terwijl je scrolt.",
+    uitleg:
+      "De lijn vult zich terwijl je scrolt en elk punt licht op zodra je erlangs komt. Werkt in de pagina én in een eigen scrollvak. Voor roadmaps, werkwijzen en ons verhaal.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "168 85 247",
+    nieuw: true,
+    bestand: "timeline.tsx",
+    client: true,
+    props: [
+      {
+        component: "Timeline",
+        rijen: [
+          { naam: "items", type: "TimelineItem[]", uitleg: "De stappen: date, title en text." },
+          { naam: "color", type: "string", standaard: "\"#a855f7\"", uitleg: "Kleur van de lijn en de punten." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["tijdlijn", "roadmap", "werkwijze", "scroll", "stappen"],
+  },
+  {
+    slug: "gradient-text",
+    titel: "Gradient Text",
+    kort: "Een kleurverloop dat traag door de letters stroomt.",
+    uitleg:
+      "Tekst met een kleurverloop dat traag door de letters stroomt. Werkt op elk element en blijft gewone, selecteerbare tekst. Staat stil bij beweging verminderen.",
+    categorie: "tekst",
+    toegang: "gratis",
+    toon: "236 72 153",
+    nieuw: true,
+    bestand: "gradient-text.tsx",
+    css: "gradient-text.css",
+    client: false,
+    props: [
+      {
+        component: "GradientText",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#6366f1\", \"#ec4899\", \"#f59e0b\", \"#22d3ee\"]", uitleg: "De kleuren van het verloop." },
+          { naam: "duration", type: "number", standaard: "6", uitleg: "Seconden per golf." },
+          { naam: "as", type: "\"span\" | \"h1\" | \"h2\" | \"h3\" | \"p\"", standaard: "\"span\"", uitleg: "Het element." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["verloop", "kop", "kleur", "tekst", "animatie"],
+  },
+  {
+    slug: "pulse-button",
+    titel: "Pulse Button",
+    kort: "Je hoofdknop met ringen die rustig uitdijen.",
+    uitleg:
+      "Twee ringen die rustig uitdijen en een zachte gloed eronder: je belangrijkste knop valt op zonder te knipperen. Kleur instelbaar, puur CSS en stil bij beweging verminderen.",
+    categorie: "knoppen",
+    toegang: "all-access",
+    toon: "249 115 22",
+    nieuw: true,
+    bestand: "pulse-button.tsx",
+    css: "pulse-button.css",
+    client: false,
+    props: [
+      {
+        component: "PulseButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#f97316\"", uitleg: "Kleur van de knop en de ringen." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["cta", "puls", "ring", "aandacht", "knop"],
+  },
+  {
+    slug: "team-card",
+    titel: "Team Card",
+    kort: "Een profielkaart met een ring van kleurlicht om de avatar.",
+    uitleg:
+      "Avatar met een ring van kleurlicht die bij hover gaat draaien, naam, rol, korte bio en links. Zonder foto worden het initialen. Voor teams, sprekers en over-ons-pagina's.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "245 158 11",
+    nieuw: true,
+    bestand: "team-card.tsx",
+    client: false,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "TeamCard",
+        rijen: [
+          { naam: "name", type: "string", uitleg: "Naam." },
+          { naam: "role", type: "string", uitleg: "Rol of functie." },
+          { naam: "bio", type: "string", uitleg: "Korte bio." },
+          { naam: "image", type: "string", uitleg: "Foto (url); anders initialen." },
+          { naam: "color", type: "string", standaard: "\"#f59e0b\"", uitleg: "Kleur van de ring en de gloed." },
+          { naam: "links", type: "TeamCardLink[]", standaard: "[]", uitleg: "Links met label, href en icon." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["team", "profiel", "avatar", "over ons", "spreker"],
+  },
+  {
+    slug: "accordion",
+    titel: "Accordion",
+    kort: "Vragen die soepel openvouwen tot precies hun hoogte.",
+    uitleg:
+      "Openvouwen tot precies de hoogte van de inhoud, zonder vaste maxima, met een plus die een min wordt. Eén tegelijk open of meerdere; toegankelijk met de juiste ARIA en het toetsenbord.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "14 165 233",
+    nieuw: true,
+    bestand: "accordion.tsx",
+    client: true,
+    props: [
+      {
+        component: "Accordion",
+        rijen: [
+          { naam: "items", type: "AccordionItem[]", uitleg: "De items: id, title en content." },
+          { naam: "type", type: "\"single\" | \"multiple\"", standaard: "\"single\"", uitleg: "Eén of meerdere tegelijk open." },
+          { naam: "defaultOpen", type: "string[]", standaard: "[]", uitleg: "Welke items eerst open staan." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["faq", "vragen", "inklappen", "accordeon", "toegankelijk"],
+  },
+  {
+    slug: "dot-pattern",
+    titel: "Dot Pattern",
+    kort: "Een fijn stippenraster dat naar de randen vervaagt.",
+    uitleg:
+      "Een SVG-patroon van stippen dat naar de randen vervaagt, met optioneel een zachte gloed in het midden. Scherp op elk scherm, zonder JavaScript en zonder plaatjes.",
+    categorie: "achtergronden",
+    toegang: "gratis",
+    toon: "148 163 184",
+    nieuw: true,
+    bestand: "dot-pattern.tsx",
+    client: false,
+    props: [
+      {
+        component: "DotPattern",
+        rijen: [
+          { naam: "gap", type: "number", standaard: "18", uitleg: "Afstand tussen de stippen in px." },
+          { naam: "radius", type: "number", standaard: "1", uitleg: "Straal van een stip in px." },
+          { naam: "fade", type: "boolean", standaard: "true", uitleg: "Vervaag naar de randen." },
+          { naam: "glow", type: "string", uitleg: "Kleur van de gloed in het midden." },
+          { naam: "dotClassName", type: "string", uitleg: "Klassen voor de stippen." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["stippen", "raster", "patroon", "hero", "subtiel"],
+  },
+  {
+    slug: "arrow-button",
+    titel: "Arrow Button",
+    kort: "Een pijlvlak dat bij hover uitgroeit tot de hele knop.",
+    uitleg:
+      "Een rond pijlvlak dat bij hover uitgroeit tot de hele knop, terwijl de tekst van kleur wisselt en de pijl doorschiet. Puur CSS; als <button>, of als link met href.",
+    categorie: "knoppen",
+    toegang: "gratis",
+    toon: "59 130 246",
+    nieuw: true,
+    bestand: "arrow-button.tsx",
+    client: false,
+    props: [
+      {
+        component: "ArrowButton",
+        rijen: [
+          { naam: "variant", type: "\"dark\" | \"light\"", standaard: "\"dark\"", uitleg: "Donker of licht." },
+          { naam: "href", type: "string", uitleg: "Maakt er een link van." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["knop", "pijl", "cta", "hover", "link"],
+  },
+  {
+    slug: "spotlight-text",
+    titel: "Spotlight Text",
+    kort: "Een kop waar een lichtbundel overheen glijdt.",
+    uitleg:
+      "Een grote, ingetogen kop die oplicht waar je muis is. Zonder muis zwerft het licht vanzelf rustig heen en weer.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "250 204 21",
+    nieuw: true,
+    bestand: "spotlight-text.tsx",
+    client: true,
+    props: [
+      {
+        component: "SpotlightText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "radius", type: "number", standaard: "160", uitleg: "Straal van de lichtbundel in px." },
+          { naam: "highlightClassName", type: "string", uitleg: "Klassen voor de opgelichte tekst." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["spotlight", "licht", "kop", "muis", "masker"],
+  },
+  {
+    slug: "avatar-stack",
+    titel: "Avatar Stack",
+    kort: "Avatars die overlappen en bij hover uit elkaar waaieren.",
+    uitleg:
+      "Overlappende avatars die bij hover uit elkaar waaieren, met de naam als tooltip en een +n-bolletje voor de rest. Voor social proof bij je CTA of het team in een kaart. Puur CSS.",
+    categorie: "interface",
+    toegang: "gratis",
+    toon: "244 114 182",
+    nieuw: true,
+    bestand: "avatar-stack.tsx",
+    client: false,
+    props: [
+      {
+        component: "AvatarStack",
+        rijen: [
+          { naam: "people", type: "AvatarPersoon[]", uitleg: "Mensen: name, src en color." },
+          { naam: "max", type: "number", standaard: "5", uitleg: "Hoeveel er zichtbaar zijn." },
+          { naam: "size", type: "number", standaard: "44", uitleg: "Doorsnede in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["avatars", "team", "social proof", "gebruikers", "groep"],
+  },
+  {
+    slug: "copy-button",
+    titel: "Copy Button",
+    kort: "Kopieert naar het klembord en morpht naar een vinkje.",
+    uitleg:
+      "Kopieert tekst naar het klembord; het icoon morpht naar een vinkje en schermlezers horen Gekopieerd. Voor installatieregels, kortingscodes en API-sleutels.",
+    categorie: "knoppen",
+    toegang: "gratis",
+    toon: "34 197 94",
+    nieuw: true,
+    bestand: "copy-button.tsx",
+    client: true,
+    props: [
+      {
+        component: "CopyButton",
+        rijen: [
+          { naam: "value", type: "string", uitleg: "De tekst die gekopieerd wordt." },
+          { naam: "label", type: "string", uitleg: "Tekst naast het icoon." },
+          { naam: "copiedLabel", type: "string", standaard: "\"Gekopieerd\"", uitleg: "Tekst na het kopiëren." },
+          { naam: "onCopy", type: "(value: string) => void", uitleg: "Na kopiëren." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["kopiëren", "klembord", "code", "kortingscode", "docs"],
+  },
+  {
+    slug: "scroll-progress",
+    titel: "Scroll Progress",
+    kort: "Een balk die meeloopt met hoe ver je gelezen hebt.",
+    uitleg:
+      "Een dunne balk met een gloed aan de kop die meeloopt met hoe ver je gelezen hebt. Volgt de pagina of een eigen scrollvak.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "56 189 248",
+    nieuw: true,
+    bestand: "scroll-progress.tsx",
+    client: true,
+    props: [
+      {
+        component: "ScrollProgress",
+        rijen: [
+          { naam: "target", type: "RefObject<HTMLElement | null>", uitleg: "Een eigen scrollvak; anders de pagina." },
+          { naam: "colors", type: "string[]", standaard: "[\"#38bdf8\", \"#818cf8\", \"#e879f9\"]", uitleg: "Kleuren van de balk." },
+          { naam: "height", type: "number", standaard: "3", uitleg: "Dikte in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["voortgang", "lezen", "blog", "scroll", "balk"],
+  },
+  {
     slug: "sparkles",
     titel: "Sparkles",
     kort: "Een veld vol fonkelende sterren dat langzaam opstijgt.",
@@ -57,7 +635,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "all-access",
     toon: "129 140 248",
-    nieuw: true,
     bestand: "sparkles.tsx",
     client: true,
     props: [
@@ -84,7 +661,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "gratis",
     toon: "236 72 153",
-    nieuw: true,
     bestand: "retro-grid.tsx",
     css: "retro-grid.css",
     client: false,
@@ -111,7 +687,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "all-access",
     toon: "34 211 238",
-    nieuw: true,
     bestand: "light-beams.tsx",
     css: "light-beams.css",
     client: false,
@@ -137,7 +712,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "gratis",
     toon: "236 72 153",
-    nieuw: true,
     bestand: "glow-card.tsx",
     css: "glow-card.css",
     client: false,
@@ -164,7 +738,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "all-access",
     toon: "99 102 241",
-    nieuw: true,
     bestand: "card-stack.tsx",
     client: true,
     props: [
@@ -191,7 +764,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "all-access",
     toon: "16 185 129",
-    nieuw: true,
     bestand: "bento-grid.tsx",
     client: false,
     demoPakketten: ["lucide-react"],
@@ -221,7 +793,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "gratis",
     toon: "168 85 247",
-    nieuw: true,
     bestand: "blur-reveal.tsx",
     css: "blur-reveal.css",
     client: true,
@@ -249,7 +820,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "all-access",
     toon: "16 185 129",
-    nieuw: true,
     bestand: "scramble-text.tsx",
     client: true,
     props: [
@@ -275,7 +845,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "gratis",
     toon: "250 204 21",
-    nieuw: true,
     bestand: "highlight-text.tsx",
     client: true,
     props: [
@@ -300,7 +869,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "knoppen",
     toegang: "gratis",
     toon: "99 102 241",
-    nieuw: true,
     bestand: "ripple-button.tsx",
     css: "ripple-button.css",
     client: true,
@@ -326,7 +894,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "knoppen",
     toegang: "all-access",
     toon: "217 70 239",
-    nieuw: true,
     bestand: "halo-button.tsx",
     css: "halo-button.css",
     client: false,
@@ -352,7 +919,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "beweging",
     toegang: "all-access",
     toon: "249 115 22",
-    nieuw: true,
     bestand: "compare-slider.tsx",
     client: true,
     props: [

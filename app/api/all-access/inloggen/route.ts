@@ -52,26 +52,26 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const naar = (pad: string) => NextResponse.redirect(new URL(pad, req.url), 303);
   const inlog = leesInlogToken(req.nextUrl.searchParams.get("token"));
-  if (!inlog) return naar("/componenten/all-access?fout=link");
+  if (!inlog) return naar("/account?fout=link");
 
   // Beheerder: een pas van een jaar, zonder Stripe.
   if (inlog.klant.startsWith("beheer:")) {
-    if (!isBeheerder(inlog.email)) return naar("/componenten/all-access?fout=link");
+    if (!isBeheerder(inlog.email)) return naar("/account?fout=link");
     const tot = Math.floor(Date.now() / 1000) + BEHEER_DUUR;
     const token = maakPas({ klant: inlog.klant, email: inlog.email, plan: "jaar", tot });
     if (!token) return naar("/componenten/all-access?fout=instelling");
-    const res = naar("/componenten/all-access?welkom=terug");
+    const res = naar("/account?welkom=terug");
     zetPasCookies(res, token, tot);
     return res;
   }
 
   const abonnement = await lopendAbonnement(inlog.klant).catch(() => null);
-  if (!abonnement) return naar("/componenten/all-access?fout=abonnement");
+  if (!abonnement) return naar("/account?fout=abonnement");
 
   const tot = abonnement.tot + SPELING;
   const token = maakPas({ klant: inlog.klant, email: inlog.email, plan: abonnement.plan, tot });
   if (!token) return naar("/componenten/all-access?fout=instelling");
-  const res = naar("/componenten/all-access?welkom=terug");
+  const res = naar("/account?welkom=terug");
   zetPasCookies(res, token, tot);
   return res;
 }

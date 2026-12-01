@@ -141,6 +141,16 @@ export default function LoginPage() {
           >
             {modus === "wachtwoord" ? "Inloggen met een link per mail (beheerders)" : "Inloggen met het wachtwoord"}
           </button>
+          <a
+            href="/account"
+            className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[12px] text-white/70 transition-colors hover:border-white/25 hover:text-white"
+          >
+            <span>
+              <span className="block font-semibold text-white">Lid van Reactly All Access?</span>
+              Log in op je ledendashboard
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          </a>
         </div>
       </div>
     </div>

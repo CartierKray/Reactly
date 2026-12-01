@@ -6,13 +6,13 @@ import FaqSection from "@/components/site/FaqSection";
 import PageHero from "@/components/site/PageHero";
 import { FAQ_GROUPS } from "@/lib/content";
 import { SITE } from "@/lib/site";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Neem contact op met Reactly in Velsen-Noord. Bel, mail, WhatsApp of plan een vrijblijvende kennismaking; binnen 24 uur een voorstel op maat.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Contact",
+  beschrijving: "Neem contact op met Reactly in Velsen-Noord. Bel, mail, WhatsApp of plan een vrijblijvende kennismaking; binnen 24 uur een voorstel op maat.",
+  pad: "/contact",
+});
 
 export default function ContactPage() {
   return (

@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 
 import LegalLayout from "@/components/site/LegalLayout";
 import { SITE } from "@/lib/site";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Algemene voorwaarden",
-  description: "De algemene voorwaarden en disclaimer van Reactly, webdesign & online marketing bureau.",
-  alternates: { canonical: "/algemene-voorwaarden" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Algemene voorwaarden",
+  beschrijving: "De algemene voorwaarden en disclaimer van Reactly, webdesign & online marketing bureau.",
+  pad: "/algemene-voorwaarden",
+});
 
 export default function AlgemeneVoorwaardenPage() {
   return (

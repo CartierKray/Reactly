@@ -5,12 +5,13 @@ import { ArrowRight } from "lucide-react";
 import { CodeBlok, CodeRegel } from "@/components/site/bibliotheek/CodeBlok";
 import { BibliotheekShell } from "@/components/site/bibliotheek/Shell";
 import { markeer, utilsBestand } from "@/lib/bibliotheek-bron";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Installatie van de componenten",
-  description: "Zo zet je je project klaar voor de componenten van Reactly: React, Tailwind CSS v4 en één kleine helper.",
-  alternates: { canonical: "/componenten/installatie" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Installatie van de componenten",
+  beschrijving: "Zo zet je je project klaar voor de componenten van Reactly: React, Tailwind CSS v4 en één kleine helper.",
+  pad: "/componenten/installatie",
+});
 
 const DARK = `@import "tailwindcss";
 

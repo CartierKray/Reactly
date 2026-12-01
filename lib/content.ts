@@ -24,10 +24,10 @@ import {
 
 export type NavLink = { label: string; href: string; /** Alleen vanaf xl in de balk. */ wide?: boolean };
 
-// "Werkwijze" en "Componenten" staan voorlopig niet in de navigatie; de
-// componentenpagina (/componenten) bestaat nog en krijgt later een premium
-// plek terug.
+// "Werkwijze" staat niet in de navigatie; Componenten (de bibliotheek met
+// Reactly All Access) wel.
 export const NAV_LINKS: NavLink[] = [
+  { label: "Componenten", href: "/componenten" },
   { label: "Prijzen", href: "/prijzen" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -428,6 +428,18 @@ export const FAQ_GROUPS: FaqGroup[] = [
         q: "Kan ik zelf teksten en afbeeldingen aanpassen?",
         a: "Ja. We koppelen je website aan een gebruiksvriendelijk (headless) CMS, zodat je zelf pagina's, blogs en afbeeldingen beheert. We laten je zien hoe alles werkt.",
       },
+      {
+        q: "Werken jullie ook voor bedrijven buiten Velsen?",
+        a: "Ja. We zitten in Velsen-Noord, maar werken voor bedrijven in heel Nederland en België. Kennismaken kan online of bij jou op locatie.",
+      },
+      {
+        q: "Wie is mijn aanspreekpunt?",
+        a: "Je hebt één vast aanspreekpunt dat je project van begin tot eind begeleidt, met korte lijnen naar design, development en marketing. Geen wisselende gezichten en geen ticketsysteem.",
+      },
+      {
+        q: "Wat heb ik nodig om te starten?",
+        a: "Een idee van wat je wilt bereiken is genoeg. We helpen met structuur, teksten en beeld; heb je al een huisstijl of content, dan nemen we die mee.",
+      },
     ],
   },
   {
@@ -444,6 +456,14 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         q: "Zijn er doorlopende kosten?",
         a: "Alleen als je dat wilt. Hosting, onderhoud en doorlopende marketing bieden we als aparte dienst aan, zodat je alleen betaalt voor wat je nodig hebt.",
+      },
+      {
+        q: "Krijg ik een vaste prijs?",
+        a: "Ja. Je krijgt vooraf een voorstel met een vaste investering en een planning. Extra werk doen we alleen in overleg, zodat je nooit voor verrassingen komt te staan.",
+      },
+      {
+        q: "Zijn de prijzen inclusief btw?",
+        a: "De prijzen voor websites en marketing zijn exclusief btw. Reactly All Access, het abonnement op onze componentenbibliotheek, is inclusief btw.",
       },
     ],
   },
@@ -462,6 +482,18 @@ export const FAQ_GROUPS: FaqGroup[] = [
         q: "Beheren jullie ook advertenties en social media?",
         a: "Ja. We zetten campagnes op in Google Ads, Meta, TikTok en LinkedIn, inclusief creatie, conversietracking en doorlopende optimalisatie. Ook social media management en contentcreatie kunnen we volledig voor je verzorgen.",
       },
+      {
+        q: "Hoeveel budget heb ik nodig voor Google Ads?",
+        a: "Dat hangt af van je markt en doelen. In ons voorstel adviseren we een realistisch startbudget voor advertenties, los van de kosten voor opzet en beheer, en schalen we op zodra duidelijk is wat werkt.",
+      },
+      {
+        q: "Meten jullie wat advertenties opleveren?",
+        a: "Ja. We zetten conversietracking op in Google Ads, GA4 en Meta, zodat je per campagne ziet hoeveel aanvragen en omzet elke euro oplevert.",
+      },
+      {
+        q: "Helpen jullie ook met lokale vindbaarheid?",
+        a: "Ja, met lokale SEO: je Google Bedrijfsprofiel, lokale pagina's en reviews, zodat je opvalt in Google Maps en bij zoekopdrachten in jouw regio.",
+      },
     ],
   },
   {
@@ -478,6 +510,52 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         q: "Kunnen jullie mijn bestaande website overzetten?",
         a: "Zeker. We migreren je website naar een nieuw platform met behoud van je vindbaarheid: redirects, metadata en contentstructuur nemen we zorgvuldig mee.",
+      },
+      {
+        q: "Waar wordt mijn website gehost?",
+        a: "Op snelle cloudhosting met een wereldwijd netwerk, automatische SSL-certificaten en back-ups. Je website laadt daardoor overal razendsnel.",
+      },
+      {
+        q: "Krijg ik onderhoud en support?",
+        a: "Ja. Met een onderhoudsabonnement houden we je website veilig, snel en up-to-date, en kun je bij ons terecht met vragen en kleine aanpassingen.",
+      },
+    ],
+  },
+  {
+    title: "AI & automatisering",
+    items: [
+      {
+        q: "Wat doet een AI-chatbot op mijn website?",
+        a: "Hij beantwoordt vragen van bezoekers dag en nacht, op basis van jouw eigen website en informatie, en legt aanvragen vast zodat jij ze direct kunt opvolgen.",
+      },
+      {
+        q: "Is AI-content wel goed genoeg?",
+        a: "AI helpt ons sneller te schrijven, maar wij controleren en verbeteren alles voordat het live gaat. Zo blijft de kwaliteit hoog en de toon van je merk herkenbaar.",
+      },
+      {
+        q: "Werkt AI samen met mijn CRM?",
+        a: "Ja. We koppelen chatbots en automatiseringen aan je CRM en mailsoftware, zodat elke lead automatisch op de juiste plek terechtkomt en niets blijft liggen.",
+      },
+    ],
+  },
+  {
+    title: "Componenten & All Access",
+    items: [
+      {
+        q: "Wat is Reactly All Access?",
+        a: "Eén abonnement op de broncode van alle componenten in onze bibliotheek. Bij elk component krijg je de code, de CSS en een compleet voorbeeld, en nieuwe componenten komen er vanzelf bij.",
+      },
+      {
+        q: "Wat kost All Access?",
+        a: "€ 49 per maand, of € 490 per jaar: dan krijg je twee maanden gratis. Opzeggen kan altijd; je houdt toegang tot het einde van de betaalde periode.",
+      },
+      {
+        q: "Zijn er ook gratis componenten?",
+        a: "Ja. Een deel van de bibliotheek is gratis: bekijk de componenten live, kopieer de code en gebruik ze in je eigen projecten.",
+      },
+      {
+        q: "Voor welke techniek zijn de componenten?",
+        a: "Voor React 18 of nieuwer met Tailwind CSS v4, in TypeScript. Ze werken in Next.js, maar ook in Vite en andere React-projecten.",
       },
     ],
   },

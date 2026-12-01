@@ -1,0 +1,19 @@
+/* Stat Card: de lijn tekent zichzelf, het vlak eronder vloeit in (Tailwind CSS v4). */
+@theme {
+  --animate-stat-draw: stat-draw 1.8s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  --animate-stat-fade: stat-fade 1.2s ease-out 0.6s both;
+
+  @keyframes stat-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes stat-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

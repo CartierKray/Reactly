@@ -6,13 +6,13 @@ import { faqJsonLd } from "@/components/site/FaqList";
 import { Container, Section } from "@/components/site/Layout";
 import PageHero from "@/components/site/PageHero";
 import { ALL_FAQS, FAQ_GROUPS } from "@/lib/content";
+import { paginaMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Veelgestelde vragen",
-  description:
-    "Antwoorden op de meest gestelde vragen over webdesign, kosten, SEO, advertenties en techniek. Staat je vraag er niet tussen? Neem contact op.",
-  alternates: { canonical: "/faq" },
-};
+export const metadata: Metadata = paginaMeta({
+  titel: "Veelgestelde vragen",
+  beschrijving: "Antwoorden op de meest gestelde vragen over webdesign, kosten, SEO, advertenties en techniek. Staat je vraag er niet tussen? Neem contact op.",
+  pad: "/faq",
+});
 
 export default function FAQPage() {
   return (

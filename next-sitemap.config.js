@@ -11,8 +11,9 @@ module.exports = {
     siteUrl,
     generateRobotsTxt: true, // Genereert automatisch een robots.txt
     sitemapSize: 5000, // Aantal links per sitemapbestand (standaard is 5000)
-    exclude: ['/404', '/admin', '/dashboard', '/dashboard/*'], // Intern dashboard nooit in de sitemap
+    // Intern dashboard, ledendashboard en de deelafbeelding nooit in de sitemap.
+    exclude: ['/404', '/admin', '/dashboard', '/dashboard/*', '/account', '/account/*', '/opengraph-image*', '/icon*', '/apple-icon*'],
     robotsTxtOptions: {
-        policies: [{ userAgent: '*', allow: '/', disallow: ['/dashboard', '/api/'] }],
+        policies: [{ userAgent: '*', allow: '/', disallow: ['/dashboard', '/account', '/api/'] }],
     },
 };
