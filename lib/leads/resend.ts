@@ -19,22 +19,24 @@ const ENDPOINT = "https://api.resend.com/emails";
 
 export const resendGeconfigureerd = () => Boolean(process.env.RESEND_API_KEY);
 
+/** Resend's eigen testafzender: werkt alleen naar het adres van de accounteigenaar. */
+const NOODAFZENDER = "Reactly <onboarding@resend.dev>";
+
 export async function verstuurViaResend(lead: NormalizedLead): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
-
   const naar = (process.env.LEAD_TO_EMAIL ?? "cartierkray@gmail.com")
     .split(",")
     .map((a) => a.trim())
     .filter(Boolean);
   const van = process.env.LEAD_FROM_EMAIL ?? "Reactly <info@reactly.nl>";
 
-  try {
-    const res = await fetch(ENDPOINT, {
+  const verstuur = (afzender: string) =>
+    fetch(ENDPOINT, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: van,
+        from: afzender,
         to: naar,
         ...(isValidEmail(lead.email) ? { reply_to: lead.email } : {}),
         subject: leadSubject(lead),
@@ -43,11 +45,22 @@ export async function verstuurViaResend(lead: NormalizedLead): Promise<boolean> 
       }),
       signal: AbortSignal.timeout(10_000),
     });
+
+  try {
+    let res = await verstuur(van);
     if (!res.ok) {
       // Geen persoonsgegevens loggen: alleen status en de foutmelding van Resend.
       const detail = (await res.text().catch(() => "")).slice(0, 300);
       console.error(`[leads] Resend weigerde (${res.status}): ${detail}`);
-      return false;
+      // Is het afzenderdomein (nog) niet geverifieerd, dan via Resend's testafzender naar
+      // het eigen adres van het account: zo gaat er geen aanvraag verloren tot de DNS klaar is.
+      if (res.status !== 403 || !/verif/i.test(detail)) return false;
+      res = await verstuur(NOODAFZENDER);
+      if (!res.ok) {
+        console.error(`[leads] Ook de noodroute weigerde (${res.status}): ${(await res.text().catch(() => "")).slice(0, 300)}`);
+        return false;
+      }
+      console.error("[leads] Aanvraag via de noodroute afgeleverd; verifieer het domein in Resend.");
     }
     return true;
   } catch (error) {

@@ -1,0 +1,10 @@
+/* Big Marquee: reuzentekst die eindeloos voorbij schuift (Tailwind CSS v4). */
+@theme {
+  --animate-big-marquee: big-marquee 30s linear infinite;
+
+  @keyframes big-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

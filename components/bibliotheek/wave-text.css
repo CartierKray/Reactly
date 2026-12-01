@@ -1,0 +1,9 @@
+/* Wave Text: letters die als een golf op en neer deinen (Tailwind CSS v4). */
+@theme {
+  --animate-wave-letter: wave-letter 2s ease-in-out infinite;
+
+  @keyframes wave-letter {
+    0%, 40%, 100% { transform: translateY(0); }
+    20% { transform: translateY(-0.25em); }
+  }
+}

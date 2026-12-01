@@ -1,0 +1,15 @@
+/* Spotlight Beam: een lichtbundel die van boven binnenkomt (Tailwind CSS v4). */
+@theme {
+  --animate-spot-in: spot-in 2.2s cubic-bezier(0.2, 0.75, 0.2, 1) 0.2s both;
+
+  @keyframes spot-in {
+    from {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+}

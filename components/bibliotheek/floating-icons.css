@@ -1,0 +1,14 @@
+/* Floating Icons: iconen die rustig zweven (Tailwind CSS v4). */
+@theme {
+  --animate-float-icon: float-icon 6s ease-in-out infinite;
+
+  @keyframes float-icon {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translate(-50%, -50%) translateY(-14px) rotate(4deg);
+    }
+  }
+}

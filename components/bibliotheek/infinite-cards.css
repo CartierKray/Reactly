@@ -1,0 +1,10 @@
+/* Infinite Cards: kaarten die eindeloos voorbij glijden (Tailwind CSS v4). */
+@theme {
+  --animate-infinite-cards: infinite-cards 40s linear infinite;
+
+  @keyframes infinite-cards {
+    to {
+      transform: translateX(calc(-50% - 0.5rem));
+    }
+  }
+}

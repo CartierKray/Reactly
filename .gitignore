@@ -35,3 +35,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Testbuilds naast de dev-server (NEXT_DIST_DIR=.next-test)
+/.next-test/

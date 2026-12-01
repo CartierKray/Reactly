@@ -1,0 +1,18 @@
+/* Glitch Text: twee verschoven kleurlagen die even haperen (Tailwind CSS v4). */
+@theme {
+  --animate-glitch-a: glitch-a 2.8s steps(1) infinite;
+  --animate-glitch-b: glitch-b 3.1s steps(1) infinite;
+
+  @keyframes glitch-a {
+    0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+    88% { clip-path: inset(18% 0 58% 0); transform: translate(-3px, -1px); }
+    91% { clip-path: inset(62% 0 12% 0); transform: translate(3px, 1px); }
+    94% { clip-path: inset(36% 0 40% 0); transform: translate(-2px, 0); }
+  }
+  @keyframes glitch-b {
+    0%, 84%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+    86% { clip-path: inset(70% 0 6% 0); transform: translate(3px, 1px); }
+    90% { clip-path: inset(8% 0 72% 0); transform: translate(-3px, -1px); }
+    95% { clip-path: inset(44% 0 30% 0); transform: translate(2px, 0); }
+  }
+}

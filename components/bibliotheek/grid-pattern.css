@@ -1,0 +1,15 @@
+/* Grid Pattern: vakjes die oplichten en weer doven (Tailwind CSS v4). */
+@theme {
+  --animate-grid-blink: grid-blink 3.6s ease-in-out both;
+
+  @keyframes grid-blink {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    45%,
+    55% {
+      opacity: 1;
+    }
+  }
+}

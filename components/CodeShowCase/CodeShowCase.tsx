@@ -78,10 +78,10 @@ function ShowcaseCard({
       ref={ref}
       onPointerMove={onMove}
       className={cn(
-        "group/card relative isolate shrink-0 rounded-[1.75rem] p-px transition-transform duration-500 ease-premium hover:-translate-y-1",
+        "group/card relative isolate shrink-0 rounded-[1.5rem] p-px transition-transform duration-500 ease-premium hover:-translate-y-1",
         // Lopende band (vanaf tablet): vaste breedte; de ruimte zit in een marge,
         // zodat -50% precies één ronde is en de lus naadloos doorloopt.
-        "md:mr-5 md:w-[440px] lg:w-[500px] xl:w-[540px]",
+        "md:mr-4 md:w-[370px] lg:w-[410px] xl:w-[430px]",
         // Lichtrand die de muis volgt: in licht een grijze rand (net donker genoeg
         // om de kaart van de witte pagina los te zetten), in donker wit.
         "bg-[radial-gradient(520px_circle_at_var(--mx,50%)_var(--my,0%),rgb(15_20_40/0.3),rgb(15_20_40/0.14)_42%,rgb(15_20_40/0.13))]",
@@ -90,19 +90,21 @@ function ShowcaseCard({
         className,
       )}
     >
-      <div className="relative h-full overflow-hidden rounded-[calc(1.75rem-1px)] bg-[#f3f4f6] p-4 text-ink dark:bg-page dark:text-white">
+      <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#f3f4f6] p-3.5 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] dark:bg-page dark:text-white dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
+        {/* Zachte lichtval bovenin: geeft elke kaart diepte. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(80%_100%_at_50%_0%,rgba(255,255,255,0.9),transparent_70%)] dark:bg-[radial-gradient(80%_100%_at_50%_0%,rgba(255,255,255,0.05),transparent_70%)]" />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(460px_circle_at_var(--mx,50%)_var(--my,0%),rgba(255,255,255,0.8),transparent_62%)] opacity-0 transition-opacity duration-500 group-hover/card:opacity-100 dark:bg-[radial-gradient(460px_circle_at_var(--mx,50%)_var(--my,0%),rgba(255,255,255,0.07),transparent_62%)]"
         />
-        <header className="relative z-10 mb-7 flex items-start gap-4 px-1 pt-5 max-md:flex-col max-md:gap-3 md:pt-6">
-          <div className="shrink-0 pt-0.5 opacity-90 transition-transform duration-500 ease-premium group-hover/card:-translate-y-0.5 group-hover/card:scale-[1.04] max-md:[&_svg]:h-[42px]">{icon}</div>
+        <header className="relative z-10 mb-5 flex items-start gap-3.5 px-1 pt-4 max-md:flex-col max-md:gap-3 md:pt-5">
+          <div className="shrink-0 pt-0.5 opacity-90 transition-transform duration-500 ease-premium group-hover/card:-translate-y-0.5 group-hover/card:scale-[1.04] [&_svg]:h-[42px] max-md:[&_svg]:h-[36px]">{icon}</div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-[1.15rem] font-medium tracking-[-0.01em]">{title}</h3>
+              <h3 className="text-[1.02rem] font-medium tracking-[-0.01em]">{title}</h3>
               <code className="rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-muted dark:border-white/10 dark:bg-white/[0.06] dark:text-white/70">{code}</code>
             </div>
-            <p className="mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-ink-muted dark:text-white/60">{text}</p>
+            <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-ink-muted dark:text-white/60">{text}</p>
           </div>
         </header>
         <div className="relative">{children}</div>
@@ -132,7 +134,7 @@ const FILTERS = [
   { name: "sepia", className: "backdrop-sepia" },
 ];
 /** Foto en filtervenster even groot, in vaste pixels (los van de lettergrootte). */
-const FOTO = 240;
+const FOTO = 196;
 
 function FiltersDemo() {
   const [ref, inView] = useInView<HTMLDivElement>();
@@ -175,7 +177,7 @@ function FiltersDemo() {
 
   return (
     <div ref={ref} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-      <Stage className="h-[400px]">
+      <Stage className="h-[320px]">
         <div ref={stageRef} className="absolute inset-0">
           <div className="absolute inset-0 grid place-items-center">
             <Image
@@ -302,7 +304,7 @@ function DarkModeDemo() {
           onPointerMove={(e) => (dragging.current || e.pointerType === "mouse") && fromX(e.clientX)}
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
-          className="relative mx-auto aspect-[375/448] w-full max-w-[340px] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-white/10 bg-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          className="relative mx-auto aspect-[375/448] w-full max-w-[268px] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-white/10 bg-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <Image src="/images/darkmodeimg.png" alt="Dezelfde app in donker thema" fill sizes="340px" className="pointer-events-none object-cover" />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}>
@@ -334,7 +336,7 @@ const TILES = [
 function GridDemo() {
   return (
     <Stage className="p-2">
-      <div className="group/grid relative grid h-[400px] grid-cols-2 gap-2 overflow-hidden rounded-xl sm:grid-cols-3">
+      <div className="group/grid relative grid h-[320px] grid-cols-2 gap-2 overflow-hidden rounded-xl sm:grid-cols-3">
         {TILES.map((t) => (
           <div
             key={t.label}
@@ -370,7 +372,7 @@ function EasingDemo() {
   const play = inView ? "running" : "paused";
   return (
     <div ref={ref}>
-      <Stage className="flex h-[400px] flex-col justify-between p-6">
+      <Stage className="flex h-[320px] flex-col justify-between p-6">
         {EASINGS.map(({ label, path, from, to, inkt }) => (
           <div key={label} className="relative z-30 flex items-center gap-4">
             <div className="flex w-40 shrink-0 items-center gap-3">
@@ -430,7 +432,7 @@ function GradientDemo() {
   }, [inView]);
   return (
     <div ref={ref}>
-      <Stage className="h-[400px] p-6">
+      <Stage className="h-[320px] p-6">
         <div className="relative z-30 space-y-[18px] text-[12.5px] font-medium">
           {BARS.map((b, i) => (
             <div key={b.label}>
@@ -470,7 +472,7 @@ function ResponsiveDemo() {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
     <div ref={ref}>
-      <Stage className="flex h-[400px] items-center justify-center p-5">
+      <Stage className="flex h-[320px] items-center justify-center p-5">
         <div className="relative z-30 flex h-full w-full items-center justify-center">
           <div
             className="@container overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_50px_-30px_rgba(15,20,40,0.45)] dark:border-white/10 dark:bg-[#0d0e13] dark:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)]"
@@ -514,7 +516,7 @@ function MicroDemo() {
   const regel =
     "flex w-full items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-left transition-[transform,border-color] duration-300 ease-premium hover:border-ink/20 active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20";
   return (
-    <Stage className="flex h-[400px] items-center justify-center p-6">
+    <Stage className="flex h-[320px] items-center justify-center p-6">
       <div className="relative z-30 w-full max-w-[290px] space-y-2.5">
         <div className={regel}>
           <span className="text-[13px] font-medium">Meldingen</span>
@@ -571,7 +573,7 @@ function VitalsDemo() {
   const omtrek = 2 * Math.PI * 27;
   return (
     <div ref={ref}>
-      <Stage className="flex h-[400px] flex-col items-center justify-center gap-7 p-6">
+      <Stage className="flex h-[320px] flex-col items-center justify-center gap-7 p-6">
         <div className="relative z-30 grid w-full max-w-[360px] grid-cols-3 gap-2">
           {VITALS.map((v, i) => (
             <div key={v.label} className="flex flex-col items-center text-center">
@@ -632,7 +634,7 @@ function NavDemo() {
 
   return (
     <div ref={ref}>
-      <Stage className="flex h-[400px] items-center justify-center p-5">
+      <Stage className="flex h-[320px] items-center justify-center p-5">
         <div className="relative z-30 w-full max-w-[400px] overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_50px_-30px_rgba(15,20,40,0.45)] dark:border-white/10 dark:bg-[#0d0e13]">
           <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 dark:border-white/10">
             <Wordmark className="text-[1rem]" />
@@ -680,7 +682,7 @@ const PLANS = [
 function PrijsDemo() {
   const [jaarlijks, setJaarlijks] = React.useState(true);
   return (
-    <Stage className="flex h-[400px] flex-col items-center justify-center gap-5 p-6">
+    <Stage className="flex h-[320px] flex-col items-center justify-center gap-5 p-6">
       <div className="relative z-30 inline-flex rounded-full border border-line bg-surface p-1 text-[11.5px] font-medium dark:border-white/10 dark:bg-white/[0.05]">
         {[
           { v: false, l: "Maandelijks" },
@@ -759,7 +761,7 @@ function LogoDemo() {
   );
   return (
     <div ref={ref}>
-      <Stage className="group/logos flex h-[400px] flex-col justify-center gap-4 p-4">
+      <Stage className="group/logos flex h-[320px] flex-col justify-center gap-4 p-4">
         <p className="relative z-30 text-center text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ink-subtle dark:text-white/40">Vertrouwd door groeiende merken</p>
         <div className="relative z-10">{rij(false)}</div>
         <div className="relative z-10">{rij(true)}</div>
@@ -776,7 +778,7 @@ function FormDemo() {
   const geldig = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   const fout = email.length > 3 && !geldig;
   return (
-    <Stage className="flex h-[400px] items-center justify-center p-6">
+    <Stage className="flex h-[320px] items-center justify-center p-6">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -840,7 +842,7 @@ function AchtergrondDemo() {
   }, [inView, vast]);
   return (
     <div ref={ref} onPointerEnter={() => setVast(true)} onPointerLeave={() => setVast(false)}>
-      <Stage className="h-[400px]">
+      <Stage className="h-[320px]">
         <div
           ref={vlak}
           className="absolute inset-0 overflow-hidden bg-[#0b0c12]"
@@ -911,7 +913,7 @@ function MeldingDemo() {
   const zichtbaar = [teller, teller - 1, teller - 2].map((t) => ({ t, m: MELDINGEN[t % MELDINGEN.length] }));
   return (
     <div ref={ref} onPointerEnter={() => setVast(true)} onPointerLeave={() => setVast(false)}>
-      <Stage className="flex h-[400px] items-start justify-center p-6 pt-10">
+      <Stage className="flex h-[320px] items-start justify-center p-6 pt-10">
         <ul className="relative z-30 w-full max-w-[320px] space-y-2.5">
           {zichtbaar.map(({ t, m }, i) => (
             <li
@@ -1299,7 +1301,7 @@ function Kaarten() {
           code="transform-3d"
           text="Soms zijn twee dimensies niet genoeg. Schaal, draai en verplaats elementen in 3D voor net dat beetje diepte."
         >
-          <Stage className="flex h-[400px] items-center justify-center p-2">
+          <Stage className="flex h-[320px] items-center justify-center p-2">
             <div className="relative z-30">
               <TiltImageCard image="/images/3d-transform.jpeg" />
             </div>

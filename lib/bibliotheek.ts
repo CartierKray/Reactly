@@ -9,7 +9,7 @@
  */
 
 export type Toegang = "gratis" | "all-access";
-export type CategorieSlug = "achtergronden" | "kaarten" | "tekst" | "knoppen" | "beweging" | "interface";
+export type CategorieSlug = "achtergronden" | "kaarten" | "tekst" | "knoppen" | "beweging" | "interface" | "formulieren" | "secties";
 
 export const CATEGORIEEN: { slug: CategorieSlug; titel: string; uitleg: string }[] = [
   { slug: "achtergronden", titel: "Achtergronden", uitleg: "Sfeer achter je content: licht, sterren en rasters die leven." },
@@ -18,6 +18,8 @@ export const CATEGORIEEN: { slug: CategorieSlug; titel: string; uitleg: string }
   { slug: "knoppen", titel: "Knoppen", uitleg: "Knoppen die uitnodigen om te klikken." },
   { slug: "beweging", titel: "Beweging", uitleg: "Banden, banen, docks en lijsten in beweging." },
   { slug: "interface", titel: "Interface", uitleg: "Tabs, menu's, schakelaars en tijdlijnen die soepel reageren." },
+  { slug: "formulieren", titel: "Formulieren", uitleg: "Velden, keuzes en uploads die prettig invullen." },
+  { slug: "secties", titel: "Secties", uitleg: "Complete blokken: hero, prijzen, kenmerken, CTA en footer." },
 ];
 
 export type PropRij = { naam: string; type: string; standaard?: string; uitleg: string };
@@ -50,6 +52,1382 @@ const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tail
 
 export const ONDERDELEN: Onderdeel[] = [
   {
+    slug: "vortex",
+    titel: "Vortex",
+    kort: "Deeltjes die in een draaikolk naar het midden spiralen.",
+    uitleg:
+      "Honderden deeltjes die naar het midden spiralen en zachte sporen achterlaten. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",
+    categorie: "achtergronden",
+    toegang: "all-access",
+    toon: "129 140 248",
+    nieuw: true,
+    bestand: "vortex.tsx",
+    client: true,
+    props: [
+      {
+        component: "Vortex",
+        rijen: [
+          { naam: "count", type: "number", standaard: "520", uitleg: "Aantal deeltjes." },
+          { naam: "baseHue", type: "number", standaard: "230", uitleg: "Basistint (0-360)." },
+          { naam: "hueRange", type: "number", standaard: "110", uitleg: "Hoe ver de tint uitwaaiert." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid." },
+          { naam: "background", type: "string", standaard: "\"#05060a\"", uitleg: "Achtergrondkleur (hex)." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["draaikolk", "deeltjes", "canvas", "hero", "ruimte"],
+  },
+  {
+    slug: "background-lines",
+    titel: "Background Lines",
+    kort: "Lichtpulsen die langs gebogen lijnen reizen.",
+    uitleg:
+      "Gebogen lijnen over de hele achtergrond met lichtpulsen die er rustig langs reizen. Eén SVG, puur CSS, scherp op elk scherm.",
+    categorie: "achtergronden",
+    toegang: "gratis",
+    toon: "129 140 248",
+    nieuw: true,
+    bestand: "background-lines.tsx",
+    css: "background-lines.css",
+    client: false,
+    props: [
+      {
+        component: "BackgroundLines",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur van de pulsen." },
+          { naam: "lines", type: "number", standaard: "9", uitleg: "Aantal lijnen." },
+          { naam: "duration", type: "number", standaard: "9", uitleg: "Seconden per puls." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["lijnen", "data", "svg", "hero", "stroom"],
+  },
+  {
+    slug: "particle-network",
+    titel: "Particle Network",
+    kort: "Een netwerk van punten dat naar je cursor reikt.",
+    uitleg:
+      "Punten die traag zweven en lijnen trekken naar hun buren, met je muis als extra knooppunt. Eén canvas, stopt buiten beeld.",
+    categorie: "achtergronden",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "particle-network.tsx",
+    client: true,
+    props: [
+      {
+        component: "ParticleNetwork",
+        rijen: [
+          { naam: "density", type: "number", standaard: "1", uitleg: "Dichtheid van de punten." },
+          { naam: "color", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur (hex)." },
+          { naam: "linkDistance", type: "number", standaard: "130", uitleg: "Maximale lijnafstand in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["netwerk", "deeltjes", "verbinding", "canvas", "tech"],
+  },
+  {
+    slug: "grid-pattern",
+    titel: "Grid Pattern",
+    kort: "Een raster waarin vakjes zacht oplichten.",
+    uitleg:
+      "Een fijn raster waarin steeds andere vakjes oplichten en weer doven, met vervaging naar de randen.",
+    categorie: "achtergronden",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "grid-pattern.tsx",
+    css: "grid-pattern.css",
+    client: true,
+    props: [
+      {
+        component: "GridPattern",
+        rijen: [
+          { naam: "size", type: "number", standaard: "44", uitleg: "Maat van een vakje in px." },
+          { naam: "squares", type: "number", standaard: "16", uitleg: "Hoeveel vakjes tegelijk oplichten." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de vakjes." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["raster", "vakjes", "patroon", "hero", "subtiel"],
+  },
+  {
+    slug: "ripple-background",
+    titel: "Ripple Background",
+    kort: "Ringen die als een sonar uitdijen.",
+    uitleg:
+      "Ringen die vanuit het midden rustig uitdijen, achter een logo, app-icoon of melding. Puur CSS.",
+    categorie: "achtergronden",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "ripple-background.tsx",
+    css: "ripple-background.css",
+    client: false,
+    props: [
+      {
+        component: "RippleBackground",
+        rijen: [
+          { naam: "rings", type: "number", standaard: "6", uitleg: "Aantal ringen." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de ringen." },
+          { naam: "maxSize", type: "number", standaard: "720", uitleg: "Grootste doorsnede in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["ringen", "sonar", "puls", "logo", "app"],
+  },
+  {
+    slug: "spotlight-beam",
+    titel: "Spotlight Beam",
+    kort: "Een lichtbundel die van boven binnenzwaait.",
+    uitleg:
+      "Een schuine lichtbundel die bij het laden binnenzwaait en op je kop blijft schijnen. Puur SVG en CSS, het mooist op donker.",
+    categorie: "achtergronden",
+    toegang: "all-access",
+    toon: "250 250 250",
+    nieuw: true,
+    bestand: "spotlight-beam.tsx",
+    css: "spotlight-beam.css",
+    client: false,
+    props: [
+      {
+        component: "SpotlightBeam",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur van het licht." },
+          { naam: "intensity", type: "number", standaard: "0.2", uitleg: "Hoe fel (0-1)." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["spotlight", "licht", "hero", "donker", "theater"],
+  },
+  {
+    slug: "hover-border-card",
+    titel: "Hover Border Card",
+    kort: "Een rand die oplicht precies waar je muis is.",
+    uitleg:
+      "Een zachte gloed die langs de rand meeglijdt met je muis, met een vleugje licht in de kaart zelf.",
+    categorie: "kaarten",
+    toegang: "gratis",
+    toon: "139 92 246",
+    nieuw: true,
+    bestand: "hover-border-card.tsx",
+    client: true,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "HoverBorderCard",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#8b5cf6\"", uitleg: "Kleur van de gloed." },
+          { naam: "radius", type: "number", standaard: "220", uitleg: "Straal van de gloed in px." },
+          { naam: "contentClassName", type: "string", uitleg: "Klassen voor het binnenvlak." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["rand", "gloed", "hover", "muis", "kaart"],
+  },
+  {
+    slug: "focus-cards",
+    titel: "Focus Cards",
+    kort: "Kaarten waarbij de rest vervaagt als je er één kiest.",
+    uitleg:
+      "Een raster van beeldkaarten: de kaart onder je muis komt naar voren, de andere vervagen. Voor portfolio's en cases.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "236 72 153",
+    nieuw: true,
+    bestand: "focus-cards.tsx",
+    client: true,
+    props: [
+      {
+        component: "FocusCards",
+        rijen: [
+          { naam: "cards", type: "FocusCard[]", uitleg: "Kaarten: title, src, gradient en meta." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["portfolio", "cases", "focus", "blur", "raster"],
+  },
+  {
+    slug: "depth-card",
+    titel: "Depth Card",
+    kort: "Lagen die op verschillende diepte meebewegen.",
+    uitleg:
+      "Een kaart met lagen die bij muisbeweging op verschillende diepte verschuiven: een echt 3D-gevoel zonder WebGL.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "244 63 94",
+    nieuw: true,
+    bestand: "depth-card.tsx",
+    client: true,
+    props: [
+      {
+        component: "DepthCard",
+        rijen: [
+          { naam: "layers", type: "DepthLayer[]", uitleg: "Lagen: content, depth en className." },
+          { naam: "strength", type: "number", standaard: "28", uitleg: "Maximale verschuiving in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["3d", "diepte", "parallax", "lagen", "hover"],
+  },
+  {
+    slug: "testimonial-card",
+    titel: "Testimonial Card",
+    kort: "Een zakelijke reviewkaart met sterren en naam.",
+    uitleg:
+      "Sterren, citaat, naam, functie en bedrijf, met initialen of een eigen foto. Ook als servercomponent.",
+    categorie: "kaarten",
+    toegang: "gratis",
+    toon: "245 158 11",
+    nieuw: true,
+    bestand: "testimonial-card.tsx",
+    client: false,
+    props: [
+      {
+        component: "TestimonialCard",
+        rijen: [
+          { naam: "quote", type: "string", uitleg: "Het citaat." },
+          { naam: "name", type: "string", uitleg: "Naam." },
+          { naam: "role", type: "string", uitleg: "Functie." },
+          { naam: "company", type: "string", uitleg: "Bedrijf." },
+          { naam: "rating", type: "number", standaard: "5", uitleg: "Aantal sterren." },
+          { naam: "image", type: "string", uitleg: "Foto (url)." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["review", "testimonial", "sterren", "citaat", "social proof"],
+  },
+  {
+    slug: "feature-card",
+    titel: "Feature Card",
+    kort: "Een kenmerk met een kleurverloop dat langs de rand glijdt.",
+    uitleg:
+      "Icoon, titel en tekst; bij hover glijdt er een kleurverloop langs de rand en licht het icoon op. Puur CSS, ook als link.",
+    categorie: "kaarten",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "feature-card.tsx",
+    client: false,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "FeatureCard",
+        rijen: [
+          { naam: "icon", type: "ReactNode", uitleg: "Icoon." },
+          { naam: "title", type: "ReactNode", uitleg: "Titel." },
+          { naam: "description", type: "ReactNode", uitleg: "Tekst." },
+          { naam: "href", type: "string", uitleg: "Maakt er een link van." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["kenmerk", "feature", "icoon", "hover", "rand"],
+  },
+  {
+    slug: "product-card",
+    titel: "Product Card",
+    kort: "Een webshopkaart met kleurkeuze en een slimme knop.",
+    uitleg:
+      "Tweede beeld bij hover, label, beoordeling, kleurkeuze en een knop die bevestigt met een vinkje.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "product-card.tsx",
+    client: true,
+    props: [
+      {
+        component: "ProductCard",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Productnaam." },
+          { naam: "price", type: "string", uitleg: "Prijs." },
+          { naam: "oldPrice", type: "string", uitleg: "Oude prijs." },
+          { naam: "images", type: "[string, string?]", uitleg: "Eerste en tweede beeld." },
+          { naam: "badge", type: "string", uitleg: "Label." },
+          { naam: "colors", type: "string[]", uitleg: "Kleuren om uit te kiezen." },
+          { naam: "onAdd", type: "(kleur?: string) => void", uitleg: "Bij toevoegen." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["webshop", "product", "e-commerce", "winkelwagen", "kaart"],
+  },
+  {
+    slug: "glass-card",
+    titel: "Glass Card",
+    kort: "Mat glas met een lichtreflectie die je muis volgt.",
+    uitleg:
+      "Een kaart van mat glas met een lichtreflectie die je muis volgt en een dunne lichtrand. Het mooist boven kleur.",
+    categorie: "kaarten",
+    toegang: "all-access",
+    toon: "14 165 233",
+    nieuw: true,
+    bestand: "glass-card.tsx",
+    client: true,
+    props: [
+      {
+        component: "GlassCard",
+        rijen: [
+          { naam: "blur", type: "number", standaard: "18", uitleg: "Vervaging in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["glas", "glassmorphism", "blur", "reflectie", "kaart"],
+  },
+  {
+    slug: "text-reveal-scroll",
+    titel: "Text Reveal Scroll",
+    kort: "Woorden die één voor één oplichten terwijl je scrolt.",
+    uitleg:
+      "Een alinea waarvan de woorden van gedempt naar volle kleur gaan terwijl je scrolt. Voor je missie of grote quote.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "text-reveal-scroll.tsx",
+    client: true,
+    props: [
+      {
+        component: "TextRevealScroll",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "dimClassName", type: "string", standaard: "\"opacity-20\"", uitleg: "Klassen voor nog niet opgelichte woorden." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["scroll", "reveal", "quote", "missie", "woorden"],
+  },
+  {
+    slug: "big-marquee",
+    titel: "Big Marquee",
+    kort: "Reuzentekst die in twee rijen voorbij schuift.",
+    uitleg:
+      "Twee rijen reuzentekst die tegen elkaar in schuiven, één gevuld en één als contour. Puur CSS, pauzeert bij hover.",
+    categorie: "tekst",
+    toegang: "gratis",
+    toon: "244 63 94",
+    nieuw: true,
+    bestand: "big-marquee.tsx",
+    css: "big-marquee.css",
+    client: false,
+    props: [
+      {
+        component: "BigMarquee",
+        rijen: [
+          { naam: "items", type: "string[]", uitleg: "De woorden." },
+          { naam: "duration", type: "number", standaard: "30", uitleg: "Seconden per ronde." },
+          { naam: "separator", type: "ReactNode", standaard: "\"✦\"", uitleg: "Teken ertussen." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["marquee", "groot", "statement", "band", "typografie"],
+  },
+  {
+    slug: "number-flow",
+    titel: "Number Flow",
+    kort: "Cijfers die als een gokautomaat naar hun waarde rollen.",
+    uitleg:
+      "Elke cijferkolom rolt soepel naar de nieuwe waarde. Voor wisselende prijzen, tellers en live statistieken.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "number-flow.tsx",
+    client: true,
+    props: [
+      {
+        component: "NumberFlow",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Het getal." },
+          { naam: "decimals", type: "number", standaard: "0", uitleg: "Aantal decimalen." },
+          { naam: "locale", type: "string", standaard: "\"nl-NL\"", uitleg: "Taal voor de opmaak." },
+          { naam: "prefix", type: "string", uitleg: "Tekst ervoor." },
+          { naam: "suffix", type: "string", uitleg: "Tekst erna." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["getal", "teller", "prijs", "animatie", "rollen"],
+  },
+  {
+    slug: "glitch-text",
+    titel: "Glitch Text",
+    kort: "Een kop die af en toe even hapert.",
+    uitleg:
+      "Twee kleurlagen die kort uit elkaar schieten en weer samenvallen. Voor tech, gaming en alles met een randje.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "34 211 238",
+    nieuw: true,
+    bestand: "glitch-text.tsx",
+    css: "glitch-text.css",
+    client: false,
+    props: [
+      {
+        component: "GlitchText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "colors", type: "[string, string]", standaard: "[\"#22d3ee\", \"#f43f5e\"]", uitleg: "Kleuren van de twee lagen." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["glitch", "tech", "gaming", "kop", "effect"],
+  },
+  {
+    slug: "wave-text",
+    titel: "Wave Text",
+    kort: "Letters die als een golf op en neer deinen.",
+    uitleg:
+      "Letters die om de beurt omhoog deinen. Speels voor een knop, label of laadscherm. Puur CSS.",
+    categorie: "tekst",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "wave-text.tsx",
+    css: "wave-text.css",
+    client: false,
+    props: [
+      {
+        component: "WaveText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "stagger", type: "number", standaard: "70", uitleg: "Tijd tussen letters in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["golf", "letters", "laden", "speels", "animatie"],
+  },
+  {
+    slug: "animated-underline",
+    titel: "Animated Underline",
+    kort: "Links met een onderstreping die binnenglijdt.",
+    uitleg:
+      "Van links, vanuit het midden, of als markering achter de tekst. Puur CSS, voor navigatie en lopende tekst.",
+    categorie: "tekst",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "animated-underline.tsx",
+    client: false,
+    props: [
+      {
+        component: "AnimatedUnderline",
+        rijen: [
+          { naam: "variant", type: "\"slide\" | \"center\" | \"highlight\"", standaard: "\"slide\"", uitleg: "Soort onderstreping." },
+          { naam: "color", type: "string", standaard: "\"currentColor\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["link", "onderstreping", "hover", "navigatie", "markering"],
+  },
+  {
+    slug: "split-hover-text",
+    titel: "Split Hover Text",
+    kort: "Letters die bij hover één voor één omhoog springen.",
+    uitleg:
+      "De letters springen bij hover omhoog en een tweede laag in accentkleur schuift erin. Voor menu's en grote links.",
+    categorie: "tekst",
+    toegang: "all-access",
+    toon: "236 72 153",
+    nieuw: true,
+    bestand: "split-hover-text.tsx",
+    client: false,
+    props: [
+      {
+        component: "SplitHoverText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de tweede laag." },
+          { naam: "stagger", type: "number", standaard: "25", uitleg: "Tijd tussen letters in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["hover", "letters", "menu", "link", "typografie"],
+  },
+  {
+    slug: "gradient-border-button",
+    titel: "Gradient Border Button",
+    kort: "Een knop met een rand van draaiend kleurlicht.",
+    uitleg:
+      "Een donkere knop met een kleurrand die rondjes draait en bij hover feller wordt. Puur CSS.",
+    categorie: "knoppen",
+    toegang: "gratis",
+    toon: "236 72 153",
+    nieuw: true,
+    bestand: "gradient-border-button.tsx",
+    css: "gradient-border-button.css",
+    client: false,
+    props: [
+      {
+        component: "GradientBorderButton",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#6366f1\", \"#ec4899\", \"#f59e0b\", \"#22d3ee\"]", uitleg: "Kleuren van de rand." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["knop", "rand", "gradient", "cta", "glow"],
+  },
+  {
+    slug: "fill-button",
+    titel: "Fill Button",
+    kort: "Een knop die vult vanaf de kant waar je binnenkomt.",
+    uitleg:
+      "De vulling groeit vanaf het punt waar je muis binnenkomt en loopt er ook zo weer uit.",
+    categorie: "knoppen",
+    toegang: "all-access",
+    toon: "10 10 10",
+    nieuw: true,
+    bestand: "fill-button.tsx",
+    client: true,
+    props: [
+      {
+        component: "FillButton",
+        rijen: [
+          { naam: "fill", type: "string", standaard: "\"#0a0a0a\"", uitleg: "Kleur van de vulling." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["knop", "hover", "vullen", "cta", "richting"],
+  },
+  {
+    slug: "loading-button",
+    titel: "Loading Button",
+    kort: "Klaar, bezig en gelukt in één knop.",
+    uitleg:
+      "Drie standen die soepel in elkaar overlopen: klaar, bezig met spinner en gelukt met vinkje. Mislukt het, dan schudt hij.",
+    categorie: "knoppen",
+    toegang: "gratis",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "loading-button.tsx",
+    client: true,
+    props: [
+      {
+        component: "LoadingButton",
+        rijen: [
+          { naam: "onClick", type: "() => Promise<unknown> | void", uitleg: "De actie." },
+          { naam: "successText", type: "string", standaard: "\"Gelukt\"", uitleg: "Tekst bij succes." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["laden", "spinner", "formulier", "status", "knop"],
+  },
+  {
+    slug: "confetti-button",
+    titel: "Confetti Button",
+    kort: "Een knop die confetti afvuurt bij een klik.",
+    uitleg:
+      "Een kleine explosie confetti vanuit de knop zelf, voor het moment van succes. Geen afhankelijkheden.",
+    categorie: "knoppen",
+    toegang: "all-access",
+    toon: "245 158 11",
+    nieuw: true,
+    bestand: "confetti-button.tsx",
+    client: true,
+    props: [
+      {
+        component: "ConfettiButton",
+        rijen: [
+          { naam: "colors", type: "string[]", uitleg: "Kleuren van de confetti." },
+          { naam: "pieces", type: "number", standaard: "28", uitleg: "Aantal snippers." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["confetti", "feest", "succes", "knop", "klik"],
+  },
+  {
+    slug: "glow-button",
+    titel: "Glow Button",
+    kort: "Een knop met een neongloed die opbloeit.",
+    uitleg:
+      "Een neongloed eronder die bij hover opbloeit, met een fijne lichtrand bovenaan. Puur CSS.",
+    categorie: "knoppen",
+    toegang: "gratis",
+    toon: "139 92 246",
+    nieuw: true,
+    bestand: "glow-button.tsx",
+    client: false,
+    props: [
+      {
+        component: "GlowButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#8b5cf6\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["neon", "gloed", "knop", "donker", "cta"],
+  },
+  {
+    slug: "split-button",
+    titel: "Split Button",
+    kort: "Eén hoofdactie met alternatieven in een menu.",
+    uitleg:
+      "Een hoofdactie met een pijltje voor de alternatieven, in een menu dat soepel openvouwt.",
+    categorie: "knoppen",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "split-button.tsx",
+    client: true,
+    props: [
+      {
+        component: "SplitButton",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Hoofdactie." },
+          { naam: "onClick", type: "() => void", uitleg: "Bij de hoofdactie." },
+          { naam: "options", type: "SplitButtonOptie[]", uitleg: "Alternatieven met label en onSelect." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["knop", "menu", "acties", "dropdown", "publiceren"],
+  },
+  {
+    slug: "icon-button",
+    titel: "Icon Button",
+    kort: "Ronde iconenknoppen met een tooltip.",
+    uitleg:
+      "Een ronde iconenknop met tooltip bij hover of focus en een ring die oplicht. Altijd met een toegankelijke naam.",
+    categorie: "knoppen",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "icon-button.tsx",
+    client: false,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "IconButton",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Naam en tooltip." },
+          { naam: "variant", type: "\"solid\" | \"outline\" | \"ghost\"", standaard: "\"outline\"", uitleg: "Stijl." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["icoon", "tooltip", "knop", "toolbar", "toegankelijk"],
+  },
+  {
+    slug: "infinite-cards",
+    titel: "Infinite Cards",
+    kort: "Een band met kaarten die eindeloos voorbij glijdt.",
+    uitleg:
+      "Reviews, citaten of cases die eindeloos voorbij glijden, met vervaging aan de randen. Pauzeert bij hover.",
+    categorie: "beweging",
+    toegang: "gratis",
+    toon: "245 158 11",
+    nieuw: true,
+    bestand: "infinite-cards.tsx",
+    css: "infinite-cards.css",
+    client: false,
+    props: [
+      {
+        component: "InfiniteCards",
+        rijen: [
+          { naam: "items", type: "InfiniteCardItem[]", uitleg: "Kaarten: quote, name en title." },
+          { naam: "direction", type: "\"left\" | \"right\"", standaard: "\"left\"", uitleg: "Richting." },
+          { naam: "duration", type: "number", standaard: "40", uitleg: "Seconden per ronde." },
+          { naam: "pauseOnHover", type: "boolean", standaard: "true", uitleg: "Pauzeren bij hover." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["reviews", "band", "marquee", "testimonials", "eindeloos"],
+  },
+  {
+    slug: "parallax-scroll",
+    titel: "Parallax Scroll",
+    kort: "Drie kolommen die op een eigen tempo scrollen.",
+    uitleg:
+      "Een raster waarvan de kolommen tijdens het scrollen elk op een eigen tempo bewegen. Voor portfolio's en moodboards.",
+    categorie: "beweging",
+    toegang: "all-access",
+    toon: "168 85 247",
+    nieuw: true,
+    bestand: "parallax-scroll.tsx",
+    client: true,
+    props: [
+      {
+        component: "ParallaxScroll",
+        rijen: [
+          { naam: "items", type: "ReactNode[]", uitleg: "De tegels." },
+          { naam: "strength", type: "number", standaard: "140", uitleg: "Maximale verschuiving in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["parallax", "scroll", "portfolio", "raster", "beweging"],
+  },
+  {
+    slug: "floating-icons",
+    titel: "Floating Icons",
+    kort: "Iconen die in een ring rond je content zweven.",
+    uitleg:
+      "Iconen of logo's die rond je content zweven, elk op een eigen ritme. Voor integraties en tech stacks. Puur CSS.",
+    categorie: "beweging",
+    toegang: "gratis",
+    toon: "14 165 233",
+    nieuw: true,
+    bestand: "floating-icons.tsx",
+    css: "floating-icons.css",
+    client: false,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "FloatingIcons",
+        rijen: [
+          { naam: "items", type: "ReactNode[]", uitleg: "De zwevende elementen." },
+          { naam: "radius", type: "number", standaard: "40", uitleg: "Straal van de ring in %." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["integraties", "iconen", "zweven", "logo's", "stack"],
+  },
+  {
+    slug: "scroll-velocity-text",
+    titel: "Scroll Velocity Text",
+    kort: "Tekst die versnelt naarmate je harder scrolt.",
+    uitleg:
+      "Twee rijen tekst die rustig schuiven en versnellen als je harder scrolt, en dan weer uitlopen.",
+    categorie: "beweging",
+    toegang: "all-access",
+    toon: "244 63 94",
+    nieuw: true,
+    bestand: "scroll-velocity-text.tsx",
+    client: true,
+    props: [
+      {
+        component: "ScrollVelocityText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "baseVelocity", type: "number", standaard: "60", uitleg: "Basissnelheid in px/s." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["scroll", "snelheid", "marquee", "energie", "typografie"],
+  },
+  {
+    slug: "stagger-grid",
+    titel: "Stagger Grid",
+    kort: "Kaarten die één voor één invliegen.",
+    uitleg:
+      "Een raster waarvan de kaarten na elkaar invliegen zodra het in beeld komt: zacht omhoog en uit de blur.",
+    categorie: "beweging",
+    toegang: "gratis",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "stagger-grid.tsx",
+    client: true,
+    props: [
+      {
+        component: "StaggerGrid",
+        rijen: [
+          { naam: "stagger", type: "number", standaard: "90", uitleg: "Tijd tussen kaarten in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["stagger", "raster", "in beeld", "animatie", "kaarten"],
+  },
+  {
+    slug: "hover-reveal-list",
+    titel: "Hover Reveal List",
+    kort: "Een lijst waarbij een voorbeeld je muis volgt.",
+    uitleg:
+      "Een redactionele lijst met cases of projecten; bij hover volgt een voorbeeldkaart je muis.",
+    categorie: "beweging",
+    toegang: "all-access",
+    toon: "236 72 153",
+    nieuw: true,
+    bestand: "hover-reveal-list.tsx",
+    client: true,
+    props: [
+      {
+        component: "HoverRevealList",
+        rijen: [
+          { naam: "items", type: "HoverRevealItem[]", uitleg: "Regels: title, meta, image, color en href." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["lijst", "cases", "hover", "portfolio", "redactioneel"],
+  },
+  {
+    slug: "floating-navbar",
+    titel: "Floating Navbar",
+    kort: "Een pil-navigatie die meebeweegt met je scroll.",
+    uitleg:
+      "Een zwevende navigatie die wegglijdt als je naar beneden scrolt en terugkomt als je omhoog scrolt.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "floating-navbar.tsx",
+    client: true,
+    props: [
+      {
+        component: "FloatingNavbar",
+        rijen: [
+          { naam: "items", type: "FloatingNavItem[]", uitleg: "Links met label en href." },
+          { naam: "cta", type: "{ label: string; href: string }", uitleg: "Knop rechts." },
+          { naam: "target", type: "RefObject<HTMLElement | null>", uitleg: "Eigen scrollvak." },
+          { naam: "logo", type: "ReactNode", uitleg: "Logo." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["navigatie", "navbar", "menu", "scroll", "header"],
+  },
+  {
+    slug: "dropdown-menu",
+    titel: "Dropdown Menu",
+    kort: "Een menu met iconen, sneltoetsen en groepen.",
+    uitleg:
+      "Een menu dat soepel openvouwt, met iconen, sneltoetsen, lijnen en een rode actie. Volledig met het toetsenbord.",
+    categorie: "interface",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "dropdown-menu.tsx",
+    client: true,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "DropdownMenu",
+        rijen: [
+          { naam: "trigger", type: "ReactNode", uitleg: "Inhoud van de knop." },
+          { naam: "groups", type: "DropdownItem[][]", uitleg: "Groepen met items." },
+          { naam: "align", type: "\"start\" | \"end\"", standaard: "\"start\"", uitleg: "Uitlijning." },
+        ],
+      },
+    ],
+    trefwoorden: ["menu", "dropdown", "acties", "toetsenbord", "toegankelijk"],
+  },
+  {
+    slug: "tooltip",
+    titel: "Tooltip",
+    kort: "Een tooltip die zacht invliegt, met pijltje.",
+    uitleg:
+      "Boven, onder, links of rechts, met een kleine vertraging. Werkt bij hover én focus.",
+    categorie: "interface",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "tooltip.tsx",
+    client: true,
+    props: [
+      {
+        component: "Tooltip",
+        rijen: [
+          { naam: "content", type: "ReactNode", uitleg: "Inhoud." },
+          { naam: "side", type: "\"top\" | \"bottom\" | \"left\" | \"right\"", standaard: "\"top\"", uitleg: "Kant." },
+          { naam: "delay", type: "number", standaard: "120", uitleg: "Vertraging in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["tooltip", "hulp", "hover", "focus", "toegankelijk"],
+  },
+  {
+    slug: "modal-dialog",
+    titel: "Modal Dialog",
+    kort: "Een venster dat zacht opent met vervaagde achtergrond.",
+    uitleg:
+      "Opent met een zachte zoom; Esc of een klik ernaast sluit, de focus gaat netjes heen en terug.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "modal-dialog.tsx",
+    client: true,
+    props: [
+      {
+        component: "ModalDialog",
+        rijen: [
+          { naam: "open", type: "boolean", uitleg: "Gecontroleerd open." },
+          { naam: "onOpenChange", type: "(open: boolean) => void", uitleg: "Bij openen en sluiten." },
+          { naam: "title", type: "ReactNode", uitleg: "Titel." },
+          { naam: "description", type: "ReactNode", uitleg: "Uitleg." },
+          { naam: "footer", type: "ReactNode", uitleg: "Knoppen onderaan." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["modal", "dialog", "venster", "popup", "bevestigen"],
+  },
+  {
+    slug: "toast-stack",
+    titel: "Toast Stack",
+    kort: "Meldingen als een stapel die uitwaaiert.",
+    uitleg:
+      "Meldingen die rechtsonder stapelen en bij hover uitwaaieren, met een aftelbalkje. Met de hook useToasts.",
+    categorie: "interface",
+    toegang: "all-access",
+    toon: "16 185 129",
+    nieuw: true,
+    bestand: "toast-stack.tsx",
+    client: true,
+    props: [
+      {
+        component: "ToastStack",
+        rijen: [
+          { naam: "toasts", type: "ToastItem[]", uitleg: "De meldingen (uit useToasts)." },
+          { naam: "onDismiss", type: "(id: number) => void", uitleg: "Sluiten." },
+          { naam: "duration", type: "number", standaard: "4500", uitleg: "Duur in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["toast", "melding", "notificatie", "stapel", "feedback"],
+  },
+  {
+    slug: "stepper",
+    titel: "Stepper",
+    kort: "Een voortgangsbalk in stappen met vinkjes.",
+    uitleg:
+      "Afgeronde stappen krijgen een vinkje, de lijn vult zich mee en de huidige stap licht op. Klikbaar als je wilt.",
+    categorie: "interface",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "stepper.tsx",
+    client: true,
+    props: [
+      {
+        component: "Stepper",
+        rijen: [
+          { naam: "steps", type: "string[]", uitleg: "Namen van de stappen." },
+          { naam: "current", type: "number", uitleg: "Huidige stap, vanaf 0." },
+          { naam: "onStepClick", type: "(index: number) => void", uitleg: "Klikbare stappen." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["stappen", "voortgang", "checkout", "onboarding", "formulier"],
+  },
+  {
+    slug: "rating",
+    titel: "Rating",
+    kort: "Een sterrenbeoordeling om in te vullen.",
+    uitleg:
+      "Sterren lichten op onder je muis, springen bij een klik en werken met pijltjestoetsen. Of alleen-lezen.",
+    categorie: "interface",
+    toegang: "gratis",
+    toon: "245 158 11",
+    nieuw: true,
+    bestand: "rating.tsx",
+    client: true,
+    props: [
+      {
+        component: "Rating",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Gecontroleerde waarde." },
+          { naam: "onChange", type: "(value: number) => void", uitleg: "Bij kiezen." },
+          { naam: "max", type: "number", standaard: "5", uitleg: "Aantal sterren." },
+          { naam: "readOnly", type: "boolean", standaard: "false", uitleg: "Alleen tonen." },
+          { naam: "size", type: "number", standaard: "28", uitleg: "Maat in px." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["sterren", "beoordeling", "review", "feedback", "formulier"],
+  },
+  {
+    slug: "otp-input",
+    titel: "OTP Input",
+    kort: "Vakjes voor een verificatiecode, plakken werkt.",
+    uitleg:
+      "Springt vanzelf door, plakken van de hele code werkt, Backspace gaat terug. Met code-aanvulling van je telefoon.",
+    categorie: "formulieren",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "otp-input.tsx",
+    client: true,
+    props: [
+      {
+        component: "OtpInput",
+        rijen: [
+          { naam: "length", type: "number", standaard: "6", uitleg: "Aantal vakjes." },
+          { naam: "onChange", type: "(code: string) => void", uitleg: "Bij elke wijziging." },
+          { naam: "onComplete", type: "(code: string) => void", uitleg: "Als alles is ingevuld." },
+          { naam: "numeric", type: "boolean", standaard: "true", uitleg: "Alleen cijfers." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["code", "verificatie", "2fa", "inloggen", "formulier"],
+  },
+  {
+    slug: "file-upload",
+    titel: "File Upload",
+    kort: "Een sleepvak met een nette bestandenlijst.",
+    uitleg:
+      "De rand gaat lopen als je iets eroverheen sleept; gekozen bestanden komen in een lijst met soort en grootte.",
+    categorie: "formulieren",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "file-upload.tsx",
+    client: true,
+    props: [
+      {
+        component: "FileUpload",
+        rijen: [
+          { naam: "onFiles", type: "(files: File[]) => void", uitleg: "Bij wijziging." },
+          { naam: "accept", type: "string", uitleg: "Toegestane soorten." },
+          { naam: "multiple", type: "boolean", standaard: "true", uitleg: "Meerdere bestanden." },
+          { naam: "maxSizeMb", type: "number", standaard: "10", uitleg: "Maximum per bestand." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["upload", "bestanden", "slepen", "drag and drop", "formulier"],
+  },
+  {
+    slug: "range-slider",
+    titel: "Range Slider",
+    kort: "Een schuifregelaar met waardeballon.",
+    uitleg:
+      "Gevulde baan, een greep die groeit en een ballon met de waarde. Op de echte range-input, dus toegankelijk.",
+    categorie: "formulieren",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "range-slider.tsx",
+    client: true,
+    props: [
+      {
+        component: "RangeSlider",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Toegankelijke naam." },
+          { naam: "value", type: "number", uitleg: "Gecontroleerde waarde." },
+          { naam: "onValueChange", type: "(value: number) => void", uitleg: "Bij wijziging." },
+          { naam: "min", type: "number", standaard: "0", uitleg: "Minimum." },
+          { naam: "max", type: "number", standaard: "100", uitleg: "Maximum." },
+          { naam: "format", type: "(value: number) => string", uitleg: "Opmaak van de waarde." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["slider", "bereik", "budget", "formulier", "schuif"],
+  },
+  {
+    slug: "search-bar",
+    titel: "Search Bar",
+    kort: "Een zoekveld met suggesties en markering.",
+    uitleg:
+      "Licht op bij focus, toont meteen suggesties met de gezochte letters vet. Pijltjes, Enter en Esc werken.",
+    categorie: "formulieren",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "search-bar.tsx",
+    client: true,
+    props: [
+      {
+        component: "SearchBar",
+        rijen: [
+          { naam: "suggestions", type: "string[]", uitleg: "Suggesties." },
+          { naam: "placeholder", type: "string", standaard: "\"Zoeken…\"", uitleg: "Plaatshouder." },
+          { naam: "onSelect", type: "(value: string) => void", uitleg: "Bij kiezen." },
+          { naam: "shortcut", type: "string", uitleg: "Sneltoets-hint." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["zoeken", "suggesties", "autocomplete", "formulier", "combobox"],
+  },
+  {
+    slug: "floating-input",
+    titel: "Floating Input",
+    kort: "Een veld waarvan het label naar boven schuift.",
+    uitleg:
+      "Het label begint in het veld en schuift bij focus of invoer naar boven. Met icoon, hulptekst en foutmelding.",
+    categorie: "formulieren",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "floating-input.tsx",
+    client: false,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "FloatingInput",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Label." },
+          { naam: "icon", type: "ReactNode", uitleg: "Icoon." },
+          { naam: "hint", type: "string", uitleg: "Hulptekst." },
+          { naam: "error", type: "string", uitleg: "Foutmelding." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["invoer", "label", "formulier", "veld", "validatie"],
+  },
+  {
+    slug: "choice-cards",
+    titel: "Choice Cards",
+    kort: "Keuzes als kaarten met een vinkje.",
+    uitleg:
+      "Keuzes met icoon, titel en uitleg in plaats van rondjes; één of meerdere tegelijk, toegankelijk.",
+    categorie: "formulieren",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "choice-cards.tsx",
+    client: true,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "ChoiceCards",
+        rijen: [
+          { naam: "options", type: "ChoiceOption[]", uitleg: "Keuzes: value, title, description en icon." },
+          { naam: "multiple", type: "boolean", standaard: "false", uitleg: "Meerdere tegelijk." },
+          { naam: "onChange", type: "(values: string[]) => void", uitleg: "Bij wijziging." },
+          { naam: "label", type: "string", uitleg: "Toegankelijke naam." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["keuze", "radio", "checkbox", "formulier", "kaarten"],
+  },
+  {
+    slug: "hero-section",
+    titel: "Hero Section",
+    kort: "Een complete hero met productvenster.",
+    uitleg:
+      "Label, kop met een woord in kleur, uitleg, twee knoppen, social proof en een productvenster van pure CSS.",
+    categorie: "secties",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "hero-section.tsx",
+    client: false,
+    props: [
+      {
+        component: "HeroSection",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "highlight", type: "string", uitleg: "Stuk in kleur." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "primary", type: "{ label: string; href: string }", uitleg: "Hoofdknop." },
+          { naam: "secondary", type: "{ label: string; href: string }", uitleg: "Tweede knop." },
+          { naam: "badge", type: "string", uitleg: "Label." },
+          { naam: "proof", type: "string", uitleg: "Social proof." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["hero", "landing", "kop", "sectie", "startpagina"],
+  },
+  {
+    slug: "pricing-table",
+    titel: "Pricing Table",
+    kort: "Een prijstabel met maand/jaar-schakelaar.",
+    uitleg:
+      "De bedragen wisselen soepel bij maand of jaar en één pakket is uitgelicht. Van één tot vier kolommen.",
+    categorie: "secties",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "pricing-table.tsx",
+    client: true,
+    props: [
+      {
+        component: "PricingTable",
+        rijen: [
+          { naam: "tiers", type: "PricingTier[]", uitleg: "Pakketten: name, monthly, yearly, features, cta." },
+          { naam: "currency", type: "string", standaard: "\"€\"", uitleg: "Valuta." },
+          { naam: "yearlyNote", type: "string", standaard: "\"2 maanden gratis\"", uitleg: "Label bij jaarlijks." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["prijzen", "pakketten", "abonnement", "sectie", "saas"],
+  },
+  {
+    slug: "feature-grid",
+    titel: "Feature Grid",
+    kort: "Een sectie met kenmerken, de eerste uitgelicht.",
+    uitleg:
+      "Kop en een raster van kenmerken met icoon, titel en tekst; de eerste groot uitgelicht.",
+    categorie: "secties",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "feature-grid.tsx",
+    client: false,
+    demoPakketten: ["lucide-react"],
+    props: [
+      {
+        component: "FeatureGrid",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "eyebrow", type: "string", uitleg: "Label erboven." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "features", type: "FeatureGridItem[]", uitleg: "Kenmerken." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["kenmerken", "features", "raster", "sectie", "bento"],
+  },
+  {
+    slug: "cta-section",
+    titel: "CTA Section",
+    kort: "De afsluiter met gloed, raster en twee knoppen.",
+    uitleg:
+      "Een diep vlak met een gloed van kleur, een raster, een stevige kop en twee knoppen.",
+    categorie: "secties",
+    toegang: "gratis",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "cta-section.tsx",
+    client: false,
+    props: [
+      {
+        component: "CtaSection",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "primary", type: "{ label: string; href: string }", uitleg: "Hoofdknop." },
+          { naam: "secondary", type: "{ label: string; href: string }", uitleg: "Tweede knop." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["cta", "afsluiter", "conversie", "sectie", "band"],
+  },
+  {
+    slug: "logo-cloud",
+    titel: "Logo Cloud",
+    kort: "Logo's die grijs staan en bij hover oplichten.",
+    uitleg:
+      "Een raster van klantlogo's, rustig grijs en in kleur bij hover. Afbeeldingen of tekst-woordmerken.",
+    categorie: "secties",
+    toegang: "gratis",
+    toon: "163 163 163",
+    nieuw: true,
+    bestand: "logo-cloud.tsx",
+    client: false,
+    props: [
+      {
+        component: "LogoCloud",
+        rijen: [
+          { naam: "logos", type: "LogoCloudItem[]", uitleg: "Logo's: name en src." },
+          { naam: "title", type: "string", standaard: "\"Vertrouwd door groeiende merken\"", uitleg: "Kop." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["logo's", "klanten", "social proof", "sectie", "merken"],
+  },
+  {
+    slug: "stats-section",
+    titel: "Stats Section",
+    kort: "Een band met kerncijfers en toelichting.",
+    uitleg:
+      "Groot getal, label en toelichting, gescheiden door fijne lijnen. Combineer met NumberTicker voor beweging.",
+    categorie: "secties",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "stats-section.tsx",
+    client: false,
+    props: [
+      {
+        component: "StatsSection",
+        rijen: [
+          { naam: "stats", type: "StatItem[]", uitleg: "Cijfers: value, label en note." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["cijfers", "statistieken", "resultaten", "sectie", "kpi"],
+  },
+  {
+    slug: "newsletter-section",
+    titel: "Newsletter Section",
+    kort: "Een aanmeldblok met veld en knop in één pil.",
+    uitleg:
+      "Veld en knop in één pil, een korte belofte en een nette bevestiging. Koppel je eigen mailtool.",
+    categorie: "secties",
+    toegang: "all-access",
+    toon: "99 102 241",
+    nieuw: true,
+    bestand: "newsletter-section.tsx",
+    client: true,
+    props: [
+      {
+        component: "NewsletterSection",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "onSubscribe", type: "(email: string) => Promise<unknown> | void", uitleg: "Aanmelden." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["nieuwsbrief", "aanmelden", "e-mail", "sectie", "leads"],
+  },
+  {
+    slug: "footer-section",
+    titel: "Footer Section",
+    kort: "Een complete footer met kolommen en onderbalk.",
+    uitleg:
+      "Merk en korte zin, kolommen met links en een onderbalk met copyright en juridische links.",
+    categorie: "secties",
+    toegang: "gratis",
+    toon: "163 163 163",
+    nieuw: true,
+    bestand: "footer-section.tsx",
+    client: false,
+    props: [
+      {
+        component: "FooterSection",
+        rijen: [
+          { naam: "brand", type: "ReactNode", uitleg: "Merk." },
+          { naam: "tagline", type: "string", uitleg: "Korte zin." },
+          { naam: "columns", type: "FooterColumn[]", uitleg: "Kolommen met links." },
+          { naam: "legal", type: "{ label: string; href: string }[]", uitleg: "Juridische links." },
+          { naam: "copyright", type: "string", uitleg: "Copyright-regel." },
+          KLASSE,
+        ],
+      },
+    ],
+    trefwoorden: ["footer", "navigatie", "links", "sectie", "onderkant"],
+  },
+  {
     slug: "mesh-gradient",
     titel: "Mesh Gradient",
     kort: "Kleurvlekken die traag door elkaar drijven, met filmkorrel.",
@@ -58,7 +1436,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "all-access",
     toon: "168 85 247",
-    nieuw: true,
     bestand: "mesh-gradient.tsx",
     css: "mesh-gradient.css",
     client: false,
@@ -84,7 +1461,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "interface",
     toegang: "all-access",
     toon: "148 163 184",
-    nieuw: true,
     bestand: "command-palette.tsx",
     client: true,
     demoPakketten: ["lucide-react"],
@@ -112,7 +1488,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "all-access",
     toon: "16 185 129",
-    nieuw: true,
     bestand: "stat-card.tsx",
     css: "stat-card.css",
     client: false,
@@ -141,7 +1516,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "all-access",
     toon: "129 140 248",
-    nieuw: true,
     bestand: "letter-pull-up.tsx",
     css: "letter-pull-up.css",
     client: true,
@@ -168,7 +1542,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "all-access",
     toon: "244 63 94",
-    nieuw: true,
     bestand: "reveal-card.tsx",
     client: true,
     props: [
@@ -193,7 +1566,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "all-access",
     toon: "99 102 241",
-    nieuw: true,
     bestand: "starfield.tsx",
     client: true,
     props: [
@@ -219,7 +1591,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "interface",
     toegang: "gratis",
     toon: "99 102 241",
-    nieuw: true,
     bestand: "animated-tabs.tsx",
     client: true,
     props: [
@@ -245,7 +1616,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "knoppen",
     toegang: "all-access",
     toon: "16 185 129",
-    nieuw: true,
     bestand: "toggle-switch.tsx",
     client: true,
     demoPakketten: ["lucide-react"],
@@ -275,7 +1645,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "all-access",
     toon: "239 68 68",
-    nieuw: true,
     bestand: "countdown.tsx",
     css: "countdown.css",
     client: true,
@@ -302,7 +1671,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "all-access",
     toon: "56 189 248",
-    nieuw: true,
     bestand: "wavy-background.tsx",
     client: true,
     props: [
@@ -329,7 +1697,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "gratis",
     toon: "14 165 233",
-    nieuw: true,
     bestand: "flip-card.tsx",
     client: true,
     props: [
@@ -355,7 +1722,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "interface",
     toegang: "all-access",
     toon: "168 85 247",
-    nieuw: true,
     bestand: "timeline.tsx",
     client: true,
     props: [
@@ -379,7 +1745,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "gratis",
     toon: "236 72 153",
-    nieuw: true,
     bestand: "gradient-text.tsx",
     css: "gradient-text.css",
     client: false,
@@ -405,7 +1770,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "knoppen",
     toegang: "all-access",
     toon: "249 115 22",
-    nieuw: true,
     bestand: "pulse-button.tsx",
     css: "pulse-button.css",
     client: false,
@@ -429,7 +1793,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "kaarten",
     toegang: "all-access",
     toon: "245 158 11",
-    nieuw: true,
     bestand: "team-card.tsx",
     client: false,
     demoPakketten: ["lucide-react"],
@@ -458,7 +1821,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "interface",
     toegang: "all-access",
     toon: "14 165 233",
-    nieuw: true,
     bestand: "accordion.tsx",
     client: true,
     props: [
@@ -483,7 +1845,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "achtergronden",
     toegang: "gratis",
     toon: "148 163 184",
-    nieuw: true,
     bestand: "dot-pattern.tsx",
     client: false,
     props: [
@@ -510,7 +1871,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "knoppen",
     toegang: "gratis",
     toon: "59 130 246",
-    nieuw: true,
     bestand: "arrow-button.tsx",
     client: false,
     props: [
@@ -534,7 +1894,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "tekst",
     toegang: "all-access",
     toon: "250 204 21",
-    nieuw: true,
     bestand: "spotlight-text.tsx",
     client: true,
     props: [
@@ -559,7 +1918,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "interface",
     toegang: "gratis",
     toon: "244 114 182",
-    nieuw: true,
     bestand: "avatar-stack.tsx",
     client: false,
     props: [
@@ -584,7 +1942,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "knoppen",
     toegang: "gratis",
     toon: "34 197 94",
-    nieuw: true,
     bestand: "copy-button.tsx",
     client: true,
     props: [
@@ -610,7 +1967,6 @@ export const ONDERDELEN: Onderdeel[] = [
     categorie: "interface",
     toegang: "all-access",
     toon: "56 189 248",
-    nieuw: true,
     bestand: "scroll-progress.tsx",
     client: true,
     props: [

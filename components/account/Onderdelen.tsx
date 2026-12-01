@@ -7,7 +7,7 @@
  */
 
 import Link from "next/link";
-import { AppWindow, ArrowUpRight, Layers, MousePointerClick, SquareStack, Type, Waves, type LucideIcon } from "lucide-react";
+import { AppWindow, ArrowUpRight, Layers, LayoutTemplate, MousePointerClick, SquareStack, TextCursorInput, Type, Waves, type LucideIcon } from "lucide-react";
 
 import type { CategorieSlug, Onderdeel } from "@/lib/bibliotheek";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,8 @@ export const CATEGORIE_ICOON: Record<CategorieSlug, LucideIcon> = {
   knoppen: MousePointerClick,
   beweging: Waves,
   interface: AppWindow,
+  formulieren: TextCursorInput,
+  secties: LayoutTemplate,
 };
 
 /** Wat de browser van een component nodig heeft (zonder props-tabellen). */

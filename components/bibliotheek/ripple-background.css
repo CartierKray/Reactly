@@ -1,0 +1,18 @@
+/* Ripple Background: ringen die als sonar uitdijen (Tailwind CSS v4). */
+@theme {
+  --animate-ripple-wave: ripple-wave 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+
+  @keyframes ripple-wave {
+    0% {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.55;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.6);
+      opacity: 0;
+    }
+  }
+}

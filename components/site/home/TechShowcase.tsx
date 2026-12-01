@@ -3,20 +3,30 @@
  *
  * "Gebouwd met de nieuwste technieken": eerst direct zichtbaar premium
  * webdesign (een schuin weglopende wand met echte ontwerpen, met zwevende
- * glazen labels), daarna het interactieve techniekraster (filters, dark
+ * glazen labels op verschillende diepte rond de plaquette), daarna het interactieve techniekraster (filters, dark
  * mode, 3D, easing, verlopen). De kaarten van dat raster zijn diepe vlakken:
  * nachtblauw in licht, bijna zwart in donker, dus ze passen in elk thema.
  * Het raster zelf laadt pas vlak voordat het in beeld komt (LazyShowcase).
  */
 
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { Accessibility, Code2, Gauge, Layers, PenTool, Search, Sparkles, type LucideIcon } from "lucide-react";
 
 import { Wordmark } from "../Brand";
 import { Container, Section, SectionHeading } from "../Layout";
 import Reveal from "../Reveal";
 import { RubikCube } from "../RubikCube";
 import LazyShowcase from "./LazyShowcase";
+
+/** Zwevende labels rond de plaquette: dichtbij (scherp en groot) of verder weg (kleiner, zachter). */
+const LABELS: { icon: LucideIcon; titel: string; sub: string; toon: string; plek: string; ver?: boolean; duur: string; vertraging: string }[] = [
+  { icon: PenTool, titel: "Pixel-perfect design", sub: "Van ontwerp tot code", toon: "99 102 241", plek: "left-2 top-[1%] origin-top-left sm:left-[9%] sm:top-[13%]", duur: "7s", vertraging: "0s" },
+  { icon: Gauge, titel: "Core Web Vitals", sub: "Gebouwd op snelheid", toon: "16 185 129", plek: "right-2 bottom-[1%] origin-bottom-right sm:bottom-auto sm:right-[10%] sm:top-[8%]", duur: "8s", vertraging: "-2.4s" },
+  { icon: Accessibility, titel: "Toegankelijk", sub: "WCAG-richtlijnen", toon: "14 165 233", plek: "hidden sm:flex sm:left-[14%] sm:bottom-[11%]", duur: "7.5s", vertraging: "-4.1s" },
+  { icon: Layers, titel: "Eigen design system", sub: "Consistent in elk detail", toon: "245 158 11", plek: "hidden sm:flex sm:right-[12%] sm:bottom-[17%]", duur: "8.5s", vertraging: "-1.3s" },
+  { icon: Search, titel: "SEO-proof", sub: "Techniek die Google snapt", toon: "236 72 153", plek: "hidden lg:flex lg:left-[2.5%] lg:top-[47%]", ver: true, duur: "9s", vertraging: "-3.2s" },
+  { icon: Code2, titel: "Next.js & Tailwind", sub: "Snel en schaalbaar", toon: "139 92 246", plek: "hidden lg:flex lg:right-[2.5%] lg:top-[52%]", ver: true, duur: "9.5s", vertraging: "-5.6s" },
+];
 
 export default function TechShowcase() {
   return (
@@ -64,6 +74,29 @@ export default function TechShowcase() {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[hsl(var(--page))]" />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-[14%] bg-gradient-to-l from-transparent to-[hsl(var(--page))]" />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-[14%] bg-gradient-to-r from-transparent to-[hsl(var(--page))]" />
+
+        {/* Zwevende glazen labels, op verschillende diepte rond de plaquette. */}
+        {LABELS.map(({ icon: Icon, titel, sub, toon, plek, ver, duur, vertraging }) => (
+          <div
+            key={titel}
+            aria-hidden
+            className={`absolute z-20 flex motion-safe:animate-float max-sm:scale-[0.82] ${plek} ${ver ? "scale-90 opacity-80 blur-[0.5px]" : ""}`}
+            style={{ animationDuration: duur, animationDelay: vertraging, ["--tone" as string]: toon }}
+          >
+            <div className="rounded-[1.15rem] bg-[linear-gradient(140deg,rgb(255_255_255/0.9),rgb(255_255_255/0.25)_45%,rgb(var(--tone)/0.45))] p-px shadow-[0_22px_50px_-20px_rgba(15,20,60,0.45)] dark:bg-[linear-gradient(140deg,rgb(255_255_255/0.28),rgb(255_255_255/0.05)_45%,rgb(var(--tone)/0.55))] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85),0_0_40px_-18px_rgb(var(--tone)/0.7)]">
+              <div className="flex items-center gap-3 rounded-[calc(1.15rem-1px)] bg-white/85 py-2.5 pl-2.5 pr-4 backdrop-blur-xl dark:bg-[#0a0b11]/80">
+                <span className="accent-ink relative grid h-9 w-9 shrink-0 place-items-center rounded-xl">
+                  <Icon className="h-4 w-4" strokeWidth={1.9} />
+                  <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[rgb(var(--tone))] shadow-[0_0_10px_rgb(var(--tone)/0.9)] dark:border-[#0a0b11]" />
+                </span>
+                <span className="text-left">
+                  <span className="block whitespace-nowrap text-[12px] font-semibold leading-tight text-neutral-900 dark:text-white">{titel}</span>
+                  <span className="mt-0.5 block whitespace-nowrap text-[10.5px] leading-tight text-neutral-500 dark:text-white/55">{sub}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
 
         {/* Middenstuk: een donkere glazen plaquette met een lichtrand die rondloopt,
             zilveren kop, kerncijfers en de kubus uit de hero. */}

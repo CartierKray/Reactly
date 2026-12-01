@@ -1,0 +1,16 @@
+/* Gradient Border Button: een kleurrand die rond de knop draait (Tailwind CSS v4). */
+@property --gb-hoek {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@theme {
+  --animate-gb-spin: gb-spin 3.5s linear infinite;
+
+  @keyframes gb-spin {
+    to {
+      --gb-hoek: 360deg;
+    }
+  }
+}

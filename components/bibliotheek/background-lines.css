@@ -1,0 +1,13 @@
+/* Background Lines: lichtpulsen die langs gebogen lijnen reizen (Tailwind CSS v4). */
+@theme {
+  --animate-lines-flow: lines-flow 9s linear infinite;
+
+  @keyframes lines-flow {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: -0.2;
+    }
+  }
+}

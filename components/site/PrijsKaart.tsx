@@ -123,7 +123,8 @@ export function PrijsKaart({ kaart: k, index }: { kaart: PrijsKaartData; index: 
 
       <span
         className={cn(
-          "mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-[11.5px] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-premium",
+          // relative + overflow-hidden: de glans van .btn-primary blijft zo binnen de knop (anders schoof hij over de buurkaart).
+          "relative isolate mt-5 inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl py-3 text-[11.5px] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-premium",
           k.uitgelicht
             ? "btn-primary shadow-[0_14px_32px_-12px_rgb(var(--btn-glow-rgb)/0.7)]"
             : "border border-line-strong text-ink group-hover:border-transparent group-hover:bg-ink group-hover:text-page group-hover:shadow-[0_14px_30px_-14px_rgb(var(--tone)/0.9)]",
