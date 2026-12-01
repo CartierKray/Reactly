@@ -7,22 +7,25 @@
  * Daar opende "Powered by Reactly" onder de footer een venster met het logo
  * "Reactly ALL ACCESS", als twee losse SVG's in wit en zwart
  * (public/svg/reactlyallaccess*.svg). Hier als tekst in `currentColor`, zodat
- * het thema vanzelf klopt:
+ * het thema vanzelf klopt. All Access is één abonnement (per maand of per
+ * jaar) op de broncode van de hele componentenbibliotheek.
  *
  *  - AllAccessLockup:  het woordmerk met ALL ACCESS eronder (of ernaast);
  *  - AllAccessPass:    een zwarte toegangspas die met de muis meekantelt, met
  *                      glans die het licht volgt en een rand die langzaam rondloopt;
- *  - AllAccessRibbon:  een smalle balk boven de bibliotheek die naar het aanbod wijst;
- *  - AllAccessSection: het aanbod zelf op de componentenpagina.
+ *  - AllAccessRibbon:  een smalle balk die naar het aanbod wijst;
+ *  - AllAccessSection: het aanbod zelf, met maandelijks of jaarlijks en afrekenen.
  */
 
 import * as React from "react";
-import { ArrowDown, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, Check, Loader2 } from "lucide-react";
 
 import { WOORDMERK_FONT } from "./Brand";
 import { ButtonLink } from "./Button";
 import { RubikCube } from "./RubikCube";
-import { CATALOG } from "@/lib/catalog";
+import { BESPARING, PER_MAAND, PLAN_NAAM, PRIJZEN, VOORDELEN, bedrag, type Plan } from "@/lib/all-access/aanbod";
+import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
 import { cn } from "@/lib/utils";
 
 /* ── Logo ───────────────────────────────────────────────────────────────── */
@@ -71,9 +74,11 @@ const RUST = { x: 6, y: -11, gx: 30, gy: 20 };
 /**
  * Zwarte toegangspas in de verhouding van een bankpas. Met de muis kantelt hij
  * zacht mee (één requestAnimationFrame-lus, geen React-render per frame); op
- * touch en bij "beperkte beweging" staat hij stil in zijn ruststand.
+ * touch en bij "beweging verminderen" staat hij stil in zijn ruststand.
+ * `compact` is de kleine versie voor smalle kolommen; `plan` zet er
+ * "Maandpas" of "Jaarpas" op.
  */
-export function AllAccessPass({ onderdelen, className }: { onderdelen: number; className?: string }) {
+export function AllAccessPass({ onderdelen, plan, compact = false, className }: { onderdelen: number; plan?: Plan; compact?: boolean; className?: string }) {
   const pas = React.useRef<HTMLDivElement>(null);
   const glans = React.useRef<HTMLDivElement>(null);
   const doel = React.useRef({ ...RUST });
@@ -116,44 +121,51 @@ export function AllAccessPass({ onderdelen, className }: { onderdelen: number; c
     start();
   };
 
+  const soort = plan === "jaar" ? "Jaarpas" : plan === "maand" ? "Maandpas" : "Toegangspas";
+
   return (
-    <div className={cn("group relative mx-auto w-full max-w-[420px]", className)} onPointerMove={beweeg} onPointerLeave={los}>
+    <div className={cn("group relative mx-auto w-full", compact ? "max-w-[260px]" : "max-w-[420px]", className)} onPointerMove={beweeg} onPointerLeave={los}>
       {/* Licht achter de pas, zodat hij loskomt van het donkere vlak; sterker bij hover. */}
       <div aria-hidden className="absolute -inset-x-6 -bottom-10 top-6 bg-[radial-gradient(closest-side,rgb(255_255_255/0.13),transparent)] opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
       <div aria-hidden className="absolute inset-x-10 -bottom-12 top-1/2 bg-[radial-gradient(closest-side,rgb(var(--glow-rgb)/0.35),transparent)]" />
       <div className="relative motion-safe:animate-float" style={{ perspective: "1200px" }}>
         <div
           ref={pas}
-          className="relative aspect-[1.586] w-full rounded-[1.4rem] [transform-style:preserve-3d] will-change-transform"
+          className={cn("relative aspect-[1.586] w-full [transform-style:preserve-3d] will-change-transform", compact ? "rounded-[1rem]" : "rounded-[1.4rem]")}
           style={{ transform: `rotateX(${RUST.x}deg) rotateY(${RUST.y}deg)` }}
         >
-          <div aria-hidden className="pass-rand absolute -inset-px rounded-[calc(1.4rem+1px)]" />
-          <div className="noise absolute inset-0 overflow-hidden rounded-[1.4rem] bg-[linear-gradient(150deg,#2a2e3a_0%,#14161d_42%,#0b0c11_70%,#1d2029_100%)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_44px_90px_-30px_rgba(0,0,0,0.9)]">
+          <div aria-hidden className={cn("pass-rand absolute -inset-px", compact ? "rounded-[calc(1rem+1px)]" : "rounded-[calc(1.4rem+1px)]")} />
+          <div
+            className={cn(
+              "noise absolute inset-0 overflow-hidden bg-[linear-gradient(150deg,#2a2e3a_0%,#14161d_42%,#0b0c11_70%,#1d2029_100%)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_44px_90px_-30px_rgba(0,0,0,0.9)]",
+              compact ? "rounded-[1rem]" : "rounded-[1.4rem]",
+            )}
+          >
             <div aria-hidden className="bg-dot-pattern absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_80%_10%,#000,transparent_65%)]" />
             <div aria-hidden className="absolute -right-16 -top-24 h-64 w-64 bg-[radial-gradient(closest-side,rgb(255_255_255/0.1),transparent)]" />
             <div aria-hidden className="absolute -bottom-28 -left-12 h-64 w-64 bg-[radial-gradient(closest-side,var(--deep-glow-b),transparent)]" />
             {/* Vaste schuine glans, zoals op een echte pas. */}
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,transparent_28%,rgb(255_255_255/0.07)_44%,transparent_58%)]" />
 
-            <div className="relative flex h-full flex-col justify-between p-4 sm:p-7">
+            <div className={cn("relative flex h-full flex-col justify-between", compact ? "p-3.5" : "p-4 sm:p-7")}>
               <div className="flex items-start justify-between gap-3">
-                <span className="pt-0.5 text-[9px] font-semibold uppercase tracking-[0.3em] text-white/55 sm:text-[9.5px]">Toegangspas</span>
-                <RubikCube size={28} pose="front" shadow={false} className="-mr-3 -mt-3 sm:-mr-2 sm:-mt-2" />
+                <span className={cn("pt-0.5 font-semibold uppercase tracking-[0.3em] text-white/55", compact ? "text-[7.5px]" : "text-[9px] sm:text-[9.5px]")}>{soort}</span>
+                <RubikCube size={compact ? 20 : 28} pose="front" shadow={false} className={compact ? "-mr-2 -mt-2" : "-mr-3 -mt-3 sm:-mr-2 sm:-mt-2"} />
               </div>
-              <AllAccessLockup className="items-start self-start text-[1.8rem] sm:text-[2.7rem]" />
+              <AllAccessLockup className={cn("items-start self-start", compact ? "text-[1.45rem]" : "text-[1.8rem] sm:text-[2.7rem]")} />
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-white/45">Inbegrepen</p>
-                  <p className="mt-1 text-[11px] font-medium text-white/85 sm:text-[11.5px]">De hele bibliotheek</p>
+                  <p className={cn("font-semibold uppercase tracking-[0.24em] text-white/45", compact ? "text-[7px]" : "text-[8.5px]")}>Inbegrepen</p>
+                  <p className={cn("mt-1 font-medium text-white/85", compact ? "text-[9.5px]" : "text-[11px] sm:text-[11.5px]")}>De hele bibliotheek</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-white/45">Onderdelen</p>
-                  <p className="mt-1 text-[11px] font-medium tabular-nums text-white/85 sm:text-[11.5px]">{onderdelen}+</p>
+                  <p className={cn("font-semibold uppercase tracking-[0.24em] text-white/45", compact ? "text-[7px]" : "text-[8.5px]")}>Componenten</p>
+                  <p className={cn("mt-1 font-medium tabular-nums text-white/85", compact ? "text-[9.5px]" : "text-[11px] sm:text-[11.5px]")}>{onderdelen}+</p>
                 </div>
               </div>
             </div>
           </div>
-          <div ref={glans} aria-hidden className="pointer-events-none absolute inset-0 rounded-[1.4rem] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <div ref={glans} aria-hidden className={cn("pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100", compact ? "rounded-[1rem]" : "rounded-[1.4rem]")} />
         </div>
       </div>
     </div>
@@ -164,7 +176,7 @@ export function AllAccessPass({ onderdelen, className }: { onderdelen: number; c
 
 const AANVRAAG = `/contact?pakket=${encodeURIComponent("Reactly All Access")}`;
 
-/** Smalle balk boven de bibliotheek: wie alles wil, ziet meteen dat het kan. */
+/** Smalle balk: wie alles wil, ziet meteen dat het kan. */
 export function AllAccessRibbon({ className }: { className?: string }) {
   return (
     <a
@@ -177,7 +189,7 @@ export function AllAccessRibbon({ className }: { className?: string }) {
       <span aria-hidden className="pointer-events-none absolute -left-10 -top-16 -z-10 h-40 w-64 bg-[radial-gradient(closest-side,var(--deep-glow-a),transparent)]" />
       <span className="flex min-w-0 items-center gap-4">
         <AllAccessLockup variant="inline" className="shrink-0 text-[1.1rem]" />
-        <span className="hidden truncate text-[12.5px] text-white/60 md:block">Alles in één keer, ook wat er nog bij komt.</span>
+        <span className="hidden truncate text-[12.5px] text-white/60 md:block">Alle code, één abonnement. Ook wat er nog bij komt.</span>
       </span>
       <span className="inline-flex shrink-0 items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors group-hover:text-white">
         Bekijk
@@ -187,18 +199,48 @@ export function AllAccessRibbon({ className }: { className?: string }) {
   );
 }
 
-const VOORDELEN = ["Alle templates en componentpakketten", "Nieuwe toevoegingen komen er vanzelf bij", "Gebouwd met Next.js en Tailwind CSS", "Strak, consistent en responsief"];
+/**
+ * Het aanbod: diep vlak met uitleg, cijfers uit de bibliotheek, maandelijks
+ * of jaarlijks, en de pas. `betalen` zegt of online afrekenen aanstaat
+ * (Stripe ingesteld); zo niet, dan gaat de knop naar het contactformulier.
+ */
+export function AllAccessSection({ betalen }: { betalen: boolean }) {
+  const [plan, setPlan] = React.useState<Plan>("jaar");
+  const [bezig, setBezig] = React.useState(false);
+  const [melding, setMelding] = React.useState<string | null>(null);
 
-/** Het aanbod: diep vlak met uitleg, cijfers uit de bibliotheek en de pas. */
-export function AllAccessSection() {
-  const templates = CATALOG.filter((c) => c.kind === "template").length;
-  const pakketten = CATALOG.filter((c) => c.kind === "pack").length;
-  const onderdelen = CATALOG.reduce((s, c) => s + c.items, 0);
+  React.useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("betaling") === "geannuleerd") {
+      setMelding("Afrekenen is afgebroken. Er is niets afgeschreven.");
+    }
+  }, []);
+
   const cijfers = [
-    { waarde: templates, label: "Templates" },
-    { waarde: pakketten, label: "Pakketten" },
-    { waarde: onderdelen, label: "Onderdelen" },
+    { waarde: String(BIBLIOTHEEK_CIJFERS.componenten), label: "Componenten" },
+    { waarde: String(BIBLIOTHEEK_CIJFERS.categorieen), label: "Categorieën" },
+    { waarde: "100%", label: "Broncode" },
   ];
+
+  const afrekenen = async () => {
+    setBezig(true);
+    setMelding(null);
+    try {
+      const r = await fetch("/api/all-access/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan }),
+      });
+      const d = await r.json().catch(() => null);
+      if (r.ok && d?.url) {
+        window.location.assign(d.url);
+        return;
+      }
+      setMelding(d?.message ?? "Afrekenen lukte even niet. Probeer het opnieuw.");
+    } catch {
+      setMelding("Geen verbinding. Probeer het opnieuw.");
+    }
+    setBezig(false);
+  };
 
   return (
     <div className="deep noise relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-page text-white">
@@ -219,7 +261,7 @@ export function AllAccessSection() {
             Eén pas voor de <span className="text-gradient">hele bibliotheek</span>
           </h2>
           <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-white/65 md:text-[15px]">
-            Geen losse templates of pakketten meer kiezen. Met All Access heb je alles in één keer, en ook wat er nog bij komt.
+            Geen losse componenten kopen. Met één abonnement heb je de broncode van alles, en ook van wat er nog bij komt.
           </p>
 
           <dl className="mt-8 grid max-w-md grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04]">
@@ -242,16 +284,79 @@ export function AllAccessSection() {
             ))}
           </ul>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            {/* shrink-0: naast het tekstje mag de knop niet krimpen (dan viel het pijltje weg). */}
-            <ButtonLink href={AANVRAAG} size="lg" arrow="right" className="shrink-0">
-              Vraag All Access aan
-            </ButtonLink>
-            <p className="text-[11.5px] text-white/50">Prijs op aanvraag. Je zit nergens aan vast.</p>
+          {/* Maandelijks of jaarlijks, prijs en afrekenen. */}
+          <div className="mt-9 max-w-xl rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div role="radiogroup" aria-label="Betaal per" className="inline-flex rounded-xl border border-white/10 bg-black/30 p-1">
+                {(["maand", "jaar"] as Plan[]).map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    role="radio"
+                    aria-checked={plan === p}
+                    onClick={() => setPlan(p)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-300",
+                      plan === p ? "bg-white text-neutral-950 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)]" : "text-white/65 hover:text-white",
+                    )}
+                  >
+                    {PLAN_NAAM[p]}
+                    {p === "jaar" && (
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-px text-[9.5px] font-bold",
+                          plan === p ? "bg-emerald-500/15 text-emerald-700" : "bg-emerald-400/15 text-emerald-300",
+                        )}
+                      >
+                        −{BESPARING}%
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-white/45">Prijzen inclusief btw</p>
+            </div>
+
+            <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div aria-live="polite">
+                <p className="flex items-baseline gap-1.5">
+                  <span key={plan} className="enter text-[2.6rem] font-semibold leading-none tracking-[-0.03em] tabular-nums" style={{ ["--in-y" as string]: "8px" }}>
+                    {bedrag(PRIJZEN[plan])}
+                  </span>
+                  <span className="text-[13px] text-white/55">per {plan}</span>
+                </p>
+                <p className="mt-2 text-[12px] text-white/50">
+                  {plan === "jaar" ? `Dat is ${bedrag(PER_MAAND.jaar)} per maand.` : `Jaarlijks betaal je ${bedrag(PER_MAAND.jaar)} per maand.`}
+                </p>
+              </div>
+              {betalen ? (
+                <button type="button" onClick={afrekenen} disabled={bezig} className="btn btn-primary btn-lg group shrink-0 disabled:opacity-70">
+                  {bezig ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
+                  Start All Access
+                  {!bezig && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />}
+                </button>
+              ) : (
+                // shrink-0: naast de prijs mag de knop niet krimpen (dan viel het pijltje weg).
+                <ButtonLink href={AANVRAAG} size="lg" arrow="right" className="shrink-0">
+                  Vraag All Access aan
+                </ButtonLink>
+              )}
+            </div>
+            {melding && (
+              <p role="alert" className="mt-3 text-[12px] text-amber-200/90">
+                {melding}
+              </p>
+            )}
           </div>
+          <p className="mt-4 text-[11.5px] text-white/50">
+            Je zit nergens aan vast: opzeggen kan altijd.{" "}
+            <Link href="/componenten/all-access#inloggen" className="text-white/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
+              Al lid? Log in
+            </Link>
+          </p>
         </div>
 
-        <AllAccessPass onderdelen={onderdelen} className="lg:justify-self-end" />
+        <AllAccessPass onderdelen={BIBLIOTHEEK_CIJFERS.componenten} plan={plan} className="lg:justify-self-end" />
       </div>
     </div>
   );

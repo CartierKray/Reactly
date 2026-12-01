@@ -1,0 +1,14 @@
+/* Typewriter: de knipperende cursor (Tailwind CSS v4). */
+@theme {
+  --animate-caret: caret 1.05s step-end infinite;
+
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}

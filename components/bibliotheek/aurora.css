@@ -1,0 +1,19 @@
+/* Aurora: de beweging van het noorderlicht (Tailwind CSS v4). */
+@theme {
+  --animate-aurora: aurora 20s ease-in-out infinite alternate;
+
+  @keyframes aurora {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    33% {
+      transform: translate3d(18%, 12%, 0) rotate(35deg) scale(1.15);
+    }
+    66% {
+      transform: translate3d(-14%, 20%, 0) rotate(-25deg) scale(0.9);
+    }
+    100% {
+      transform: translate3d(10%, -10%, 0) rotate(15deg) scale(1.08);
+    }
+  }
+}

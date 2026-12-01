@@ -1,0 +1,11 @@
+/* De animaties van alle bibliotheekcomponenten. Elk bestand is ook los te
+   kopiëren naar de globals.css van een eigen project. */
+@import "./aurora.css";
+@import "./meteors.css";
+@import "./border-beam.css";
+@import "./text-shimmer.css";
+@import "./typewriter.css";
+@import "./shimmer-button.css";
+@import "./marquee.css";
+@import "./orbit.css";
+@import "./animated-list.css";

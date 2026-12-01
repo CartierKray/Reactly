@@ -42,8 +42,8 @@ const TWEE: string[][] = [
   ["development", "advertising", "ai", "ecommerce", "cta", "ervaringen"],
 ];
 /** Hoe ver elke kolom aan het begin lager staat (px); onderaan staan ze gelijk. */
-const TEMPO_DRIE = [70, 170, 110];
-const TEMPO_TWEE = [60, 140];
+const TEMPO_DRIE = [90, 230, 150];
+const TEMPO_TWEE = [80, 190];
 /** Webdesign en AI krijgen een hoger beeld (browser met telefoon, gesprek). */
 const HOOG = new Set(["webdesign", "ai"]);
 

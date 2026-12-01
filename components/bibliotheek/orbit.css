@@ -1,0 +1,13 @@
+/* Orbit: één rondje in de baan, rechtop blijvend (Tailwind CSS v4). */
+@theme {
+  --animate-orbit: orbit 24s linear infinite;
+
+  @keyframes orbit {
+    from {
+      transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1)) rotate(calc(var(--orbit-angle) * -1));
+    }
+    to {
+      transform: rotate(calc(var(--orbit-angle) + 360deg)) translateY(calc(var(--orbit-radius) * -1)) rotate(calc((var(--orbit-angle) + 360deg) * -1));
+    }
+  }
+}

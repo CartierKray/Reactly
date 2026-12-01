@@ -1,0 +1,16 @@
+/* Border Beam: een hoek die de straal rond laat lopen (Tailwind CSS v4). */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@theme {
+  --animate-border-beam: border-beam 6s linear infinite;
+
+  @keyframes border-beam {
+    to {
+      --beam-angle: 360deg;
+    }
+  }
+}

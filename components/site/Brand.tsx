@@ -12,9 +12,18 @@ import { cn } from "@/lib/utils";
 /** Het lettertype van het logo, ook voor grote watermerken van het woordmerk. */
 export const WOORDMERK_FONT = { fontFamily: "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" } as const;
 
+/**
+ * Met een glans die af en toe door de letters trekt, en meteen als je over de
+ * link beweegt (.woordmerk in globals.css; niet bij "beweging verminderen").
+ */
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span translate="no" className={cn("select-none text-[1.6rem] font-bold italic leading-none tracking-[-0.01em]", className)} style={WOORDMERK_FONT}>
+    <span
+      translate="no"
+      data-tekst="Reactly"
+      className={cn("woordmerk select-none text-[1.6rem] font-bold italic leading-none tracking-[-0.01em]", className)}
+      style={WOORDMERK_FONT}
+    >
       Reactly
     </span>
   );

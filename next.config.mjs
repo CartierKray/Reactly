@@ -20,6 +20,11 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    // De code-route leest de broncode van de bibliotheek pas bij een verzoek
+    // (All Access): neem die bestanden mee in de serverless functie.
+    outputFileTracingIncludes: {
+      "/api/bibliotheek/**": ["./components/bibliotheek/**/*"],
+    },
   },
   async headers() {
     return [

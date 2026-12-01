@@ -70,3 +70,30 @@ export async function checkPassword(invoer: string): Promise<boolean> {
   const [a, b] = await Promise.all([hmac(invoer, "reactly-dashboard"), hmac(pw, "reactly-dashboard")]);
   return gelijk(a, b);
 }
+
+/* ── Inloglink voor beheerders (zie lib/beheer.ts) ──────────────────────── */
+
+/** Een inloglink voor het dashboard, een kwartier geldig, alleen voor beheerders. */
+export async function createLoginToken(email: string): Promise<string> {
+  const key = geheim();
+  if (!key) throw new Error("DASHBOARD_PASSWORD ontbreekt");
+  const exp = Math.floor(Date.now() / 1000) + 15 * 60;
+  const wie = b64url(enc.encode(email.trim().toLowerCase()));
+  const payload = `l1.${wie}.${exp}`;
+  return `${payload}.${await hmac(payload, key)}`;
+}
+
+/** Het e-mailadres uit een geldige inloglink, of null. */
+export async function verifyLoginToken(token?: string | null): Promise<string | null> {
+  const key = geheim();
+  if (!token || !key) return null;
+  const [v, wie, exp, sig] = token.split(".");
+  if (v !== "l1" || !wie || !exp || !sig || Number(exp) < Date.now() / 1000) return null;
+  if (!gelijk(sig, await hmac(`${v}.${wie}.${exp}`, key))) return null;
+  try {
+    const b64 = wie.replace(/-/g, "+").replace(/_/g, "/");
+    return new TextDecoder().decode(Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0)));
+  } catch {
+    return null;
+  }
+}

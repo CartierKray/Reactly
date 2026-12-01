@@ -8,6 +8,7 @@
 
 import { NextResponse } from "next/server";
 
+import { LID_COOKIE } from "@/lib/all-access/aanbod";
 import { SESSION_COOKIE, SESSION_MAX_AGE, checkPassword, createSession, dashboardIngesteld } from "@/lib/dashboard/auth";
 import { clientIp, rateLimit } from "@/lib/leads/rateLimit";
 
@@ -44,6 +45,10 @@ export async function POST(request: Request) {
     path: "/",
     maxAge: SESSION_MAX_AGE,
   });
+  // Ingelogd op het dashboard = beheerder = ook All Access. Dit open cookie
+  // vertelt de bibliotheek alleen dat hij de code mag ophalen; de server
+  // controleert de sessie zelf.
+  res.cookies.set(LID_COOKIE, "1", { secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE });
   return res;
 }
 

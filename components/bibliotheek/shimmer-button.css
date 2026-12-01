@@ -1,0 +1,14 @@
+/* Shimmer Button: de lichtflits over de knop (Tailwind CSS v4). */
+@theme {
+  --animate-shimmer-sweep: shimmer-sweep 3s ease-in-out infinite;
+
+  @keyframes shimmer-sweep {
+    0% {
+      transform: translateX(-130%) skewX(-20deg);
+    }
+    55%,
+    100% {
+      transform: translateX(330%) skewX(-20deg);
+    }
+  }
+}

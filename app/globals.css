@@ -24,6 +24,8 @@
    ongebruikte componenten leveren zo geen CSS meer op. */
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+/* De animaties van de componentenbibliotheek (ook los te kopiëren per component). */
+@import "../components/bibliotheek/bibliotheek.css";
 
 @source "./";
 @source "../components/site";
@@ -33,6 +35,7 @@
 @source "../components/CodeShowCase";
 @source "../components/TiltShineCard";
 @source "../components/Stars";
+@source "../components/bibliotheek";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -1045,5 +1048,721 @@ h2 {
     flex: 0 0 var(--swipe-w, 84%);
     min-width: 0;
     scroll-snap-align: start;
+  }
+}
+
+/* ── Codeblokken van de componentenbibliotheek ──────────────────────────────
+   Shiki levert de kleuren (thema Vesper); hier de achtergrond, de maat en de
+   regelnummers. */
+.code-blok pre.shiki {
+  margin: 0;
+  padding: 1rem 1.25rem 1.1rem 0;
+  background: transparent !important;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+  counter-reset: regel;
+  tab-size: 2;
+  width: max-content;
+  min-width: 100%;
+}
+.code-blok pre.shiki:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.3);
+  outline-offset: -2px;
+}
+.code-blok pre.shiki code {
+  display: block;
+}
+.code-blok pre.shiki .line::before {
+  counter-increment: regel;
+  content: counter(regel);
+  display: inline-block;
+  width: 3.25rem;
+  padding-right: 1.25rem;
+  text-align: right;
+  color: rgb(255 255 255 / 0.2);
+  user-select: none;
+}
+
+/* ── "Wat we doen": de dienstkaarten in beweging ────────────────────────────
+   Alles op transform/opacity (de GPU), en niets bij "beweging verminderen":
+     .dienst-diepte   het beeld schuift binnen de kaart mee met het scrollen
+                      (scroll-driven; browsers zonder ondersteuning slaan het over);
+     .dienst-adem     het beeld zoomt en schuift heel langzaam (Ken Burns);
+     .dienst-zweef    de glazen labels zweven, elk op hun eigen tempo (--i);
+     .dienst-glint    af en toe trekt er een glinstering over het beeld;
+     .dienst-straal   de lichtstraal rond de kaart loopt alleen bij hover;
+     .dienst-chat-*   AI: typen, antwoord, reactie, en opnieuw;
+     .dienst-scroll   webdesign: de telefoon scrolt door de site;
+     .dienst-cursor   webdesign: een cursor die op "Bekijk aanbod" klikt. */
+.dienst-straal * {
+  animation-play-state: paused;
+}
+.group:hover > .dienst-straal *,
+.group:focus-visible > .dienst-straal * {
+  animation-play-state: running;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dienst-diepte {
+      animation: dienst-diepte linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+  .dienst-adem {
+    animation: dienst-adem 18s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -2.3s);
+  }
+  .dienst-zweef {
+    animation: dienst-zweef 6.5s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.9s);
+  }
+  .dienst-glint {
+    animation: dienst-glint 8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.9s + 1.5s);
+  }
+  .dienst-chat-typen {
+    animation: dienst-chat-typen 9s ease-in-out infinite;
+  }
+  .dienst-chat-a {
+    animation: dienst-chat-a 9s var(--ease-premium) infinite;
+  }
+  .dienst-chat-b {
+    animation: dienst-chat-b 9s var(--ease-premium) infinite;
+  }
+  .dienst-stip {
+    animation: dienst-stip 1s ease-in-out infinite;
+  }
+  .dienst-scroll {
+    animation: dienst-scroll 11s ease-in-out infinite alternate;
+  }
+  .dienst-cursor {
+    animation: dienst-cursor 7s var(--ease-premium) infinite;
+  }
+  .dienst-klik {
+    animation: dienst-klik 7s var(--ease-premium) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dienst-chat-typen,
+  .dienst-cursor {
+    display: none;
+  }
+}
+@keyframes dienst-diepte {
+  from {
+    transform: translate3d(0, -6%, 0);
+  }
+  to {
+    transform: translate3d(0, 6%, 0);
+  }
+}
+@keyframes dienst-adem {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.11) translate3d(-1.6%, -1.2%, 0);
+  }
+}
+@keyframes dienst-zweef {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+@keyframes dienst-glint {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(330%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(330%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+@keyframes dienst-chat-typen {
+  0%,
+  2% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  6%,
+  15% {
+    opacity: 1;
+    transform: none;
+  }
+  19%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+}
+@keyframes dienst-chat-a {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  22%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dienst-chat-b {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  46%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dienst-stip {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  35% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@keyframes dienst-scroll {
+  from {
+    object-position: 50% 0%;
+  }
+  to {
+    object-position: 50% 100%;
+  }
+}
+@keyframes dienst-cursor {
+  0% {
+    transform: translate3d(150px, 80px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  44% {
+    transform: translate3d(0, 0, 0) scale(0.82);
+  }
+  50%,
+  72% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate3d(70px, -40px, 0);
+    opacity: 0;
+  }
+}
+@keyframes dienst-klik {
+  0%,
+  42% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0);
+  }
+  46% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.6);
+  }
+  60% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgb(255 255 255 / 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0);
+  }
+}
+
+/* ── Het woordmerk: af en toe een glans door de letters, en meteen bij hover ── */
+:root {
+  --woordmerk-glans: 150 168 205;
+}
+.dark {
+  --woordmerk-glans: 232 214 176;
+}
+.woordmerk {
+  position: relative;
+  display: inline-block;
+}
+.woordmerk::after {
+  content: attr(data-tekst);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(105deg, transparent 38%, rgb(var(--woordmerk-glans) / 0.95) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .woordmerk::after {
+    animation: woordmerk-glans 9s ease-in-out 1.2s infinite;
+  }
+  a:hover > .woordmerk::after,
+  a:focus-visible > .woordmerk::after {
+    animation: woordmerk-glans-snel 1.1s ease-in-out;
+  }
+}
+@keyframes woordmerk-glans {
+  0% {
+    background-position: 130% 0;
+  }
+  14%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+@keyframes woordmerk-glans-snel {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+/* ── "Wat we doen": de visuals in code (components/site/home/DienstVisuals) ──
+   Elke dienst heeft een eigen interface die leeft. Zonder animatie (beweging
+   verminderen) staat alles in de eindstand: #1 in Google, volle staven,
+   de bestelling binnen. */
+@media (prefers-reduced-motion: no-preference) {
+  .dienst-selectie {
+    animation: dienst-selectie 6s var(--ease-premium) infinite;
+  }
+  .dienst-telefoon {
+    animation: dienst-telefoon 10s ease-in-out infinite alternate;
+  }
+  .dienst-typen {
+    animation: dienst-typen 6s steps(32, end) infinite;
+  }
+  .dienst-regel-1 {
+    animation: dienst-regel-1 6s ease infinite;
+  }
+  .dienst-regel-2 {
+    animation: dienst-regel-2 6s ease infinite;
+  }
+  .dienst-ring {
+    animation: dienst-ring 7s var(--ease-premium) infinite;
+  }
+  .dienst-rank-eigen {
+    animation: dienst-rank-eigen 9s var(--ease-premium) infinite;
+  }
+  .dienst-rank-een,
+  .dienst-rank-twee {
+    animation: dienst-rank-ander 9s var(--ease-premium) infinite;
+  }
+  .dienst-lijn {
+    animation: dienst-lijn 6s var(--ease-soft) infinite;
+  }
+  .dienst-staaf {
+    animation: dienst-staaf 6s var(--ease-premium) infinite backwards;
+  }
+  .dienst-tip {
+    animation: dienst-tip 6s var(--ease-premium) infinite;
+  }
+  .dienst-swatch {
+    animation: dienst-swatch 4.2s ease-in-out infinite;
+  }
+  .dienst-kaartje {
+    animation: dienst-kaartje 7s ease-in-out infinite alternate;
+  }
+  .dienst-vink {
+    animation: dienst-vink 3.6s var(--ease-premium) infinite;
+  }
+  .dienst-stroom {
+    animation: dienst-stroom 1.8s ease-in infinite backwards;
+  }
+  .dienst-hart {
+    animation: dienst-hart 3.2s var(--ease-premium) infinite;
+  }
+  .dienst-breedte {
+    animation: dienst-breedte 6s var(--ease-premium) infinite backwards;
+  }
+  .dienst-melding {
+    animation: dienst-melding 6.5s var(--ease-premium) infinite;
+  }
+  .dienst-teller-oud {
+    animation: dienst-teller-oud 7s ease infinite;
+  }
+  .dienst-teller-nieuw {
+    animation: dienst-teller-nieuw 7s ease infinite;
+  }
+  .dienst-toast {
+    animation: dienst-toast 7s var(--ease-premium) infinite;
+  }
+  .dienst-winnaar {
+    animation: dienst-winnaar 6s var(--ease-premium) infinite;
+  }
+  .dienst-hitte {
+    animation: dienst-hitte 3.2s ease-in-out infinite backwards;
+  }
+}
+@keyframes dienst-selectie {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  12%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes dienst-telefoon {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-38%);
+  }
+}
+@keyframes dienst-typen {
+  0%,
+  6% {
+    width: 0;
+  }
+  45%,
+  90% {
+    width: 32ch;
+  }
+  100% {
+    width: 0;
+  }
+}
+@keyframes dienst-regel-1 {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  36%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dienst-regel-2 {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  58%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dienst-ring {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  35%,
+  86% {
+    stroke-dashoffset: 2;
+  }
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes dienst-rank-eigen {
+  0%,
+  18% {
+    transform: translateY(200%);
+  }
+  30%,
+  84% {
+    transform: translateY(0);
+  }
+  96%,
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes dienst-rank-ander {
+  0%,
+  18% {
+    transform: translateY(-100%);
+  }
+  30%,
+  84% {
+    transform: translateY(0);
+  }
+  96%,
+  100% {
+    transform: translateY(-100%);
+  }
+}
+@keyframes dienst-lijn {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  45%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  96% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+@keyframes dienst-staaf {
+  0% {
+    transform: scaleY(0.12);
+  }
+  30%,
+  86% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes dienst-tip {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  42%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dienst-swatch {
+  0%,
+  100% {
+    flex-grow: 1;
+  }
+  50% {
+    flex-grow: 2.3;
+  }
+}
+@keyframes dienst-kaartje {
+  from {
+    transform: rotateY(-22deg) rotateX(8deg) rotate(-6deg);
+  }
+  to {
+    transform: rotateY(16deg) rotateX(-4deg) rotate(-2deg);
+  }
+}
+@keyframes dienst-vink {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  72%,
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes dienst-stroom {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+@keyframes dienst-hart {
+  0%,
+  8% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.45);
+  }
+  24%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes dienst-breedte {
+  0% {
+    transform: scaleX(0.04);
+  }
+  35%,
+  86% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.04);
+  }
+}
+@keyframes dienst-melding {
+  0%,
+  14% {
+    opacity: 0;
+    transform: translateX(14px) scale(0.96);
+  }
+  22%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dienst-teller-oud {
+  0%,
+  44% {
+    opacity: 1;
+    transform: none;
+  }
+  48%,
+  92% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dienst-teller-nieuw {
+  0%,
+  44% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  50%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dienst-toast {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  56%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dienst-winnaar {
+  0%,
+  36% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  44% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  50%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes dienst-hitte {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
   }
 }

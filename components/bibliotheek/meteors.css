@@ -1,0 +1,21 @@
+/* Meteors: de val van een meteoor (Tailwind CSS v4). */
+@theme {
+  --animate-meteor: meteor 5s linear infinite backwards;
+
+  @keyframes meteor {
+    0% {
+      transform: rotate(var(--meteor-angle, 145deg)) translateX(0);
+      opacity: 0;
+    }
+    6% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(var(--meteor-angle, 145deg)) translateX(var(--meteor-distance, 760px));
+      opacity: 0;
+    }
+  }
+}
