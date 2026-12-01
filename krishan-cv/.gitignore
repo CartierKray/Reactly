@@ -1,9 +1,0 @@
-node_modules
-.next
-out
-.vercel
-*.tsbuildinfo
-next-env.d.ts
-.env*.local
-# Tussenbestanden van het PDF-script (de PDF zelf staat in public/downloads)
-.cv-build

@@ -37,7 +37,6 @@
     "dist/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "krishan-cv"
+    "node_modules"
   ]
 }
