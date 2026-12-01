@@ -1,0 +1,13 @@
+/* Light Beams: een straal die langs de lijn naar beneden valt (Tailwind CSS v4). */
+@theme {
+  --animate-beam-fall: beam-fall 6s linear infinite;
+
+  @keyframes beam-fall {
+    from {
+      background-position: 0 -40%;
+    }
+    to {
+      background-position: 0 140%;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* Glow Card: de hoek waarmee het licht rond de kaart draait (Tailwind CSS v4). */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@theme {
+  --animate-glow-spin: glow-spin 6s linear infinite;
+
+  @keyframes glow-spin {
+    to {
+      --glow-angle: 360deg;
+    }
+  }
+}

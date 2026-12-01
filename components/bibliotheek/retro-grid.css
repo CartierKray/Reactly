@@ -1,0 +1,13 @@
+/* Retro Grid: de vloer die naar je toe rolt (Tailwind CSS v4). */
+@theme {
+  --animate-retro-grid: retro-grid 1.4s linear infinite;
+
+  @keyframes retro-grid {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 var(--retro-cell, 56px);
+    }
+  }
+}

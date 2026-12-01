@@ -1,0 +1,16 @@
+/* Halo Button: de hoek van de draaiende lichtrand (Tailwind CSS v4). */
+@property --halo-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@theme {
+  --animate-halo-spin: halo-spin 3s linear infinite;
+
+  @keyframes halo-spin {
+    to {
+      --halo-angle: 360deg;
+    }
+  }
+}
