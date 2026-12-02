@@ -1790,3 +1790,13 @@ h2 {
     opacity: 1;
   }
 }
+
+/* Animaties stil in blokken buiten beeld (components/site/StilBuitenBeeld.tsx).
+   Elke lopende animatie is een eigen laag; op een telefoon liepen er ruim
+   honderd tegelijk en sloot Safari de pagina af. In- en uitkomende animaties
+   blijven ongemoeid, zodat er niets opnieuw invliegt. */
+[data-stil] :not(.enter, .reveal, .reveal-item, .page-enter, .word-in, .word-out),
+[data-stil] :not(.enter, .reveal, .reveal-item, .page-enter, .word-in, .word-out)::before,
+[data-stil] :not(.enter, .reveal, .reveal-item, .page-enter, .word-in, .word-out)::after {
+  animation-name: none !important;
+}

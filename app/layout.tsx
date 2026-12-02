@@ -22,6 +22,7 @@ import OfferteProvider from "@/components/site/offerte/OfferteProvider";
 import RouteProgress from "@/components/site/RouteProgress";
 import SiteOnly from "@/components/site/SiteOnly";
 import Spotlight from "@/components/site/Spotlight";
+import StilBuitenBeeld from "@/components/site/StilBuitenBeeld";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { poppins } from "@/lib/fonts";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SiteOnly>
               <Footer />
               <Chat />
+              <StilBuitenBeeld />
               <ConsentBanner />
               <Analytics />
             </SiteOnly>

@@ -27,7 +27,7 @@ export default function CtaBand({
   text?: string;
 }) {
   return (
-    <section className="py-12 md:py-16">
+    <section data-stil-buiten-beeld="" className="py-12 md:py-16">
       <Container>
         <Reveal className="noise deep relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-page px-6 py-16 text-white sm:px-12 md:py-20 lg:px-16">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">

@@ -54,6 +54,19 @@ export default function ServiceGallery() {
   const blokRef = React.useRef<HTMLDivElement>(null);
   const drieRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const tweeRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const rijRef = React.useRef<HTMLDivElement>(null);
+
+  // Telefoon: alleen de tegels die in beeld zijn animeren. In de veegrij liepen
+  // alle twaalf tegels tegelijk (ruim honderd animaties), ook die je niet ziet.
+  React.useEffect(() => {
+    const rij = rijRef.current;
+    if (!rij || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((items) => {
+      for (const e of items) (e.target as HTMLElement).toggleAttribute("data-stil", !e.isIntersecting);
+    });
+    Array.from(rij.children).forEach((tegel) => io.observe(tegel));
+    return () => io.disconnect();
+  }, []);
 
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -137,7 +150,7 @@ export default function ServiceGallery() {
       </div>
 
       {/* Telefoon: een rij om door te vegen. */}
-      <div className="swipe-row md:hidden" style={{ ["--swipe-w" as string]: "84%" }}>
+      <div ref={rijRef} className="swipe-row md:hidden" style={{ ["--swipe-w" as string]: "84%" }}>
         {MOBIEL.map((id, i) => tegel(id, i))}
       </div>
       <SwipeDots />

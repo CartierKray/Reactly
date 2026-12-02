@@ -20,9 +20,9 @@
 import * as React from "react";
 
 import { RubikCube } from "./RubikCube";
+import { magZware3D } from "@/lib/apparaat";
 import { cn } from "@/lib/utils";
 
-type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 type SplineApp = { dispose: () => void; stop: () => void; play: () => void; setZoom: (z: number) => void; load: (url: string) => Promise<void> };
 
 export function CubeStage({
@@ -44,11 +44,9 @@ export function CubeStage({
   const [geladen, setGeladen] = React.useState(false);
 
   React.useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const c = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-    if (c?.saveData) return;
-    if (c?.effectiveType && /^(slow-)?2g$|^3g$/.test(c.effectiveType)) return;
-    setToegestaan(true);
+    // Alleen op een groot scherm met muis: op telefoons en tablets kost de
+    // 3D-scène te veel geheugen (Safari sloot de pagina). Daar blijft de render.
+    if (magZware3D()) setToegestaan(true);
   }, []);
 
   // Laden als het kader bijna in beeld komt, opruimen als het ver weg is.

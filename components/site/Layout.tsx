@@ -19,7 +19,7 @@ export function Container({ className, children, ...rest }: React.HTMLAttributes
 
 export function Section({ className, children, ...rest }: React.HTMLAttributes<HTMLElement>) {
   return (
-    <section className={cn("relative py-20 md:py-28", className)} {...rest}>
+    <section data-stil-buiten-beeld="" className={cn("relative py-20 md:py-28", className)} {...rest}>
       {children}
     </section>
   );

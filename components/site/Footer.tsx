@@ -39,7 +39,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="deep relative isolate overflow-hidden bg-page text-white">
+    <footer data-stil-buiten-beeld="" className="deep relative isolate overflow-hidden bg-page text-white">
       {/* Gloed: grijs, nooit een harde rand; daaroverheen een vleug rook. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,var(--deep-glow-a),transparent)]" />

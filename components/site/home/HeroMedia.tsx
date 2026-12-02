@@ -11,17 +11,19 @@
  *    bestand van 13,5 MB mét audiospoor. Geen video bij reduced motion,
  *    Save-Data of een trage verbinding.
  *
- *  - HeroCube: donker thema. De interactieve Spline-kubus op elk scherm, pas
- *    geladen als de browser even niets te doen heeft (de kop en knoppen zijn
- *    dan al interactief); tot dan dezelfde kubus als render (geen sprong in beeld). Buiten beeld pauzeert hij;
- *    bij Save-Data, een trage verbinding of "beweging verminderen" blijft de
- *    render van de kubus staan.
+ *  - HeroCube: donker thema. Op een groot scherm met muis de interactieve
+ *    Spline-kubus, pas geladen als de browser even niets te doen heeft (de kop
+ *    en knoppen zijn dan al interactief); tot dan dezelfde kubus als render
+ *    (geen sprong in beeld). Buiten beeld pauzeert hij. Op telefoons en
+ *    tablets, bij Save-Data, een trage verbinding of "beweging verminderen"
+ *    blijft de render staan: de 3D-scène liet Safari op de iPhone crashen.
  */
 
 import * as React from "react";
 import { useTheme } from "next-themes";
 
 import { RubikCube } from "../RubikCube";
+import { magZware3D } from "@/lib/apparaat";
 import { cn } from "@/lib/utils";
 
 /**
@@ -150,23 +152,21 @@ export function HeroCube() {
   const [loaded, setLoaded] = React.useState(false);
 
   React.useEffect(() => {
-    // Geen 3D bij "beweging verminderen", Save-Data of een trage verbinding:
-    // dan blijft de render van de kubus staan.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const c = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-    if (c?.saveData) return;
-    if (c?.effectiveType && /^(slow-)?2g$|^3g$/.test(c.effectiveType)) return;
+    // De 3D-scène alleen op een groot scherm met muis. Op telefoons en tablets
+    // kostte hij zoveel geheugen dat Safari de pagina afsloot; daar blijft de
+    // render van dezelfde kubus staan (zacht zwevend). Ook geen 3D bij
+    // "beweging verminderen", Save-Data of een trage verbinding.
+    if (!magZware3D()) return;
 
-    // Pas laden als de browser even niets te doen heeft; op telefoon en tablet
-    // iets later, zodat de kop en knoppen eerst interactief zijn.
-    const small = !window.matchMedia("(min-width: 1024px)").matches;
+    // Pas laden als de browser even niets te doen heeft, zodat de kop en
+    // knoppen eerst interactief zijn.
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     let id: number;
-    if (w.requestIdleCallback) id = w.requestIdleCallback(() => setReady(true), { timeout: small ? 2600 : 1800 });
-    else id = window.setTimeout(() => setReady(true), small ? 1200 : 700);
+    if (w.requestIdleCallback) id = w.requestIdleCallback(() => setReady(true), { timeout: 1800 });
+    else id = window.setTimeout(() => setReady(true), 700);
     return () => {
       if (w.cancelIdleCallback) w.cancelIdleCallback(id);
       else window.clearTimeout(id);

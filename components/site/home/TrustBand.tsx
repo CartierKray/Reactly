@@ -17,7 +17,7 @@ import { CLIENT_LOGOS } from "@/lib/content";
 
 export default function TrustBand() {
   return (
-    <section id="start" aria-labelledby="trust-title" className="relative overflow-hidden pb-16 pt-20 md:pb-20 md:pt-28">
+    <section data-stil-buiten-beeld="" id="start" aria-labelledby="trust-title" className="relative overflow-hidden pb-16 pt-20 md:pb-20 md:pt-28">
       <Container>
         <Reveal group className="flex flex-col items-center text-center">
           <div className="reveal-item flex items-center justify-center gap-3 sm:gap-6">
