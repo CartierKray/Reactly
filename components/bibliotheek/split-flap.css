@@ -1,0 +1,11 @@
+/* Split Flap: elke letter klapt om (Tailwind CSS v4). */
+@theme {
+  --animate-flap: flap 0.12s ease-out both;
+
+  @keyframes flap {
+    from {
+      opacity: 0.4;
+      transform: rotateX(-75deg);
+    }
+  }
+}

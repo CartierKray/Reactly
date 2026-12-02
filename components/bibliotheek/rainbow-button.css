@@ -1,0 +1,10 @@
+/* Rainbow Button: de regenboog loopt rond (Tailwind CSS v4). */
+@theme {
+  --animate-rainbow: rainbow 3.2s linear infinite;
+
+  @keyframes rainbow {
+    to {
+      background-position: 200% 0;
+    }
+  }
+}

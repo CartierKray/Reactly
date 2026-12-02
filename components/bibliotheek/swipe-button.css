@@ -1,0 +1,13 @@
+/* Swipe Button: een glans loopt over de uitleg (Tailwind CSS v4). */
+@theme {
+  --animate-swipe-shine: swipe-shine 2.4s linear infinite;
+
+  @keyframes swipe-shine {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -150% 0;
+    }
+  }
+}

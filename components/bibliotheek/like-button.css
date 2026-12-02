@@ -1,0 +1,47 @@
+/* Like Button: het hartje veert op, met een ring en vonkjes (Tailwind CSS v4). */
+@theme {
+  --animate-like-pop: like-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  --animate-like-ring: like-ring 0.5s ease-out both;
+  --animate-like-spark: like-spark 0.6s ease-out both;
+  --animate-like-count: like-count 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes like-pop {
+    0% {
+      transform: scale(0.6);
+    }
+    50% {
+      transform: scale(1.25);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes like-ring {
+    from {
+      transform: scale(0.3);
+      border-width: 6px;
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.8);
+      border-width: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes like-spark {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(var(--hoek)) translateY(-6px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(var(--hoek)) translateY(-20px) scale(0);
+    }
+  }
+  @keyframes like-count {
+    from {
+      opacity: 0;
+      transform: translateY(60%);
+    }
+  }
+}

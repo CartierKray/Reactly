@@ -18,6 +18,293 @@ export type OnderdeelDocs = {
 const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tailwind-klassen." };
 
 export const DOCS: Record<string, OnderdeelDocs> = {
+  "morphing-text": {
+    uitleg:
+      "Woorden die in elkaar overvloeien: het oude woord vervaagt terwijl het nieuwe scherp wordt, en een SVG-filter maakt van de overgang één vloeiende vorm. Bij beweging verminderen wisselen de woorden zonder overgang.",
+    props: [
+      {
+        component: "MorphingText",
+        rijen: [
+          { naam: "texts", type: "string[]", uitleg: "De woorden (verplicht)." },
+          { naam: "morphTime", type: "number", standaard: "1.2", uitleg: "Duur van een overgang in seconden." },
+          { naam: "cooldown", type: "number", standaard: "1.8", uitleg: "Pauze per woord in seconden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "circular-text": {
+    uitleg:
+      "Tekst in een cirkel die langzaam ronddraait, met ruimte in het midden voor een icoon of logo. De letters worden precies over de omtrek verdeeld; puur CSS, ook als servercomponent.",
+    props: [
+      {
+        component: "CircularText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst rondom (verplicht)." },
+          { naam: "size", type: "number", standaard: "160", uitleg: "Doorsnede in px." },
+          { naam: "duration", type: "number", standaard: "18", uitleg: "Seconden per rondje." },
+          { naam: "reverse", type: "boolean", standaard: "false", uitleg: "Tegen de klok in." },
+          { naam: "children", type: "ReactNode", uitleg: "Inhoud in het midden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "stroke-text": {
+    uitleg:
+      "Grote, alleen omlijnde letters die bij hover van links naar rechts vollopen met kleur. Puur CSS met text-stroke en background-clip; de lijn neemt je tekstkleur over.",
+    props: [
+      {
+        component: "StrokeText",
+        rijen: [
+          { naam: "as", type: "\"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\"", standaard: "\"h2\"", uitleg: "Het element." },
+          { naam: "strokeWidth", type: "number", standaard: "1.5", uitleg: "Dikte van de lijn in px." },
+          { naam: "fillColor", type: "string", uitleg: "Kleur van de vulling; standaard de tekstkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "line-reveal": {
+    uitleg:
+      "Een kop waarvan elke regel van onderen uit een masker omhoog schuift, één voor één, zodra hij in beeld komt. Schermlezers lezen de hele zin; bij beweging verminderen staat alles meteen goed.",
+    props: [
+      {
+        component: "LineReveal",
+        rijen: [
+          { naam: "lines", type: "string[]", uitleg: "De regels (verplicht)." },
+          { naam: "as", type: "\"h1\" | \"h2\" | \"h3\" | \"p\"", standaard: "\"h2\"", uitleg: "Het element." },
+          { naam: "stagger", type: "number", standaard: "120", uitleg: "Tijd tussen twee regels in ms." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Wachttijd voor de eerste regel in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "sparkles-text": {
+    uitleg:
+      "Kleine sterretjes die op willekeurige plekken rond een woord opflonkeren, draaien en weer verdwijnen. Twee kleuren en een instelbaar aantal; staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "SparklesText",
+        rijen: [
+          { naam: "colors", type: "[string, string]", standaard: "[\"#a78bfa\", \"#f472b6\"]", uitleg: "De twee kleuren." },
+          { naam: "count", type: "number", standaard: "10", uitleg: "Aantal sterretjes tegelijk." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "text-3d": {
+    uitleg:
+      "Een woord met echte diepte: lagen achter elkaar vormen een blok dat naar je cursor kantelt. De voorkant neemt je tekstkleur, de zijkant kies je zelf en schaduwt vanzelf af.",
+    props: [
+      {
+        component: "Text3D",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "Het woord (verplicht)." },
+          { naam: "layers", type: "number", standaard: "14", uitleg: "Aantal lagen." },
+          { naam: "depth", type: "number", standaard: "1.6", uitleg: "Afstand tussen lagen in px." },
+          { naam: "sideColor", type: "string", standaard: "\"#4f46e5\"", uitleg: "Kleur van de zijkanten." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "split-flap": {
+    uitleg:
+      "Een klapbord zoals op het station: elke letter bladert door het alfabet tot hij op zijn plek valt, daarna volgt het volgende woord. Ondersteunt hoofdletters, cijfers en een paar leestekens.",
+    props: [
+      {
+        component: "SplitFlap",
+        rijen: [
+          { naam: "words", type: "string[]", uitleg: "De woorden (verplicht)." },
+          { naam: "length", type: "number", uitleg: "Aantal vakjes; standaard het langste woord." },
+          { naam: "interval", type: "number", standaard: "2600", uitleg: "Pauze per woord in ms." },
+          { naam: "speed", type: "number", standaard: "55", uitleg: "Milliseconden per klap." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "draw-text": {
+    uitleg:
+      "Een woord dat zichzelf schrijft: eerst tekent de omtrek van elke letter zich, daarna loopt de vulling in. Een SVG die zich aan de tekst aanpast, met elk lettertype en je tekstkleur.",
+    props: [
+      {
+        component: "DrawText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "Het woord (verplicht)." },
+          { naam: "duration", type: "number", standaard: "2.6", uitleg: "Duur van het tekenen in seconden." },
+          { naam: "strokeWidth", type: "number", standaard: "1.2", uitleg: "Dikte van de lijn." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "proximity-text": {
+    uitleg:
+      "Letters die reageren op je cursor: hoe dichterbij, hoe hoger en groter ze worden, in een vloeiende golf met optioneel een accentkleur. Posities worden één keer gemeten, dus het blijft licht.",
+    props: [
+      {
+        component: "ProximityText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst (verplicht)." },
+          { naam: "radius", type: "number", standaard: "120", uitleg: "Bereik van de cursor in px." },
+          { naam: "strength", type: "number", standaard: "0.45", uitleg: "Hoeveel een letter groeit." },
+          { naam: "accent", type: "string", uitleg: "Kleur van letters dicht bij de cursor." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "fit-text": {
+    uitleg:
+      "Tekst die precies de breedte van zijn vak vult, op elk scherm. Meet zich opnieuw als het vak verandert of het lettertype laadt, met een minimum en maximum lettergrootte.",
+    props: [
+      {
+        component: "FitText",
+        rijen: [
+          { naam: "min", type: "number", standaard: "12", uitleg: "Kleinste lettergrootte in px." },
+          { naam: "max", type: "number", standaard: "480", uitleg: "Grootste lettergrootte in px." },
+          { naam: "children", type: "ReactNode", uitleg: "De tekst, op één regel." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "rainbow-button": {
+    uitleg:
+      "Een zwarte knop met een rand van regenboogkleuren die rustig rondloopt en dezelfde kleuren als zachte gloed eronder. Puur CSS met twee achtergrondlagen, ook als servercomponent.",
+    props: [
+      {
+        component: "RainbowButton",
+        rijen: [
+          { naam: "colors", type: "string[]", uitleg: "De kleuren; houd de eerste en laatste gelijk." },
+          { naam: "...props", type: "ButtonHTMLAttributes", uitleg: "Alle attributen van een knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "push-button": {
+    uitleg:
+      "Een knop met een echte onderkant: hij komt iets omhoog als je erover gaat en zakt in als je klikt, met een schaduw die meeveert. Geef één kleur mee; de rand wordt er donkerder van gemengd.",
+    props: [
+      {
+        component: "PushButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#4f46e5\"", uitleg: "Kleur van de voorkant." },
+          { naam: "...props", type: "ButtonHTMLAttributes", uitleg: "Alle attributen van een knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "like-button": {
+    uitleg:
+      "Een hartje dat bij een klik opveert met een ring en acht vonkjes eromheen, terwijl de teller omhoog rolt. Nog een klik haalt de like weer weg; gestuurd of ongestuurd te gebruiken.",
+    props: [
+      {
+        component: "LikeButton",
+        rijen: [
+          { naam: "liked / defaultLiked", type: "boolean", standaard: "false", uitleg: "Of je het leuk vindt, gestuurd of ongestuurd." },
+          { naam: "count", type: "number", standaard: "0", uitleg: "Aantal likes zonder die van jou." },
+          { naam: "onChange", type: "(liked: boolean) => void", uitleg: "Na elke klik." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "send-button": {
+    uitleg:
+      "Een verstuurknop met drie standen: het papieren vliegtuigje vliegt weg, de knop toont even Bezig en kleurt daarna groen met een vinkje. onSend mag async zijn; bij een fout valt de knop terug.",
+    props: [
+      {
+        component: "SendButton",
+        rijen: [
+          { naam: "onSend", type: "() => void | Promise<void>", uitleg: "Wat er bij versturen gebeurt." },
+          { naam: "label", type: "string", standaard: "\"Versturen\"", uitleg: "Tekst op de knop." },
+          { naam: "sentLabel", type: "string", standaard: "\"Verzonden\"", uitleg: "Tekst na versturen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hold-button": {
+    uitleg:
+      "Voor acties die je niet per ongeluk wilt doen: houd de knop vast en hij vult zich, laat je eerder los dan loopt hij terug. De tekst kleurt mee met de vulling. Werkt met muis, touch en Spatie of Enter.",
+    props: [
+      {
+        component: "HoldButton",
+        rijen: [
+          { naam: "onConfirm", type: "() => void", uitleg: "Als de knop vol is." },
+          { naam: "duration", type: "number", standaard: "1400", uitleg: "Hoe lang vasthouden, in ms." },
+          { naam: "label", type: "string", standaard: "\"Houd vast om te verwijderen\"", uitleg: "Tekst op de knop." },
+          { naam: "doneLabel", type: "string", standaard: "\"Verwijderd\"", uitleg: "Tekst na bevestigen." },
+          { naam: "tone", type: "\"danger\" | \"neutral\"", standaard: "\"danger\"", uitleg: "Rood of zwart-wit." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "swipe-button": {
+    uitleg:
+      "Schuif de knop naar rechts om te bevestigen, zoals bij betalen in een app. Kom je niet ver genoeg, dan veert hij terug; over de streep kleurt de baan groen. Met het toetsenbord bevestig je met Enter of Spatie.",
+    props: [
+      {
+        component: "SwipeButton",
+        rijen: [
+          { naam: "onConfirm", type: "() => void", uitleg: "Na het schuiven." },
+          { naam: "label", type: "string", standaard: "\"Schuif om te bevestigen\"", uitleg: "Uitleg in de baan." },
+          { naam: "doneLabel", type: "string", standaard: "\"Bevestigd\"", uitleg: "Tekst na bevestigen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "theme-toggle": {
+    uitleg:
+      "Een schakelaar voor licht en donker waarin de zon met een draai verandert in een maan: de stralen trekken in en een schaduw schuift over de bol. Koppel onChange aan je eigen themalogica, bijvoorbeeld next-themes.",
+    props: [
+      {
+        component: "ThemeToggle",
+        rijen: [
+          { naam: "dark / defaultDark", type: "boolean", standaard: "false", uitleg: "Donker of licht, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(dark: boolean) => void", uitleg: "Na elke klik." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "expand-button": {
+    uitleg:
+      "Een rond icoonknopje dat bij hover of focus soepel uitschuift tot een knop met tekst. Handig in werkbalken waar ruimte schaars is; puur CSS met een grid-truc, dus ook als servercomponent.",
+    props: [
+      {
+        component: "ExpandButton",
+        rijen: [
+          { naam: "icon", type: "ReactNode", uitleg: "Het icoon (verplicht)." },
+          { naam: "label", type: "string", uitleg: "De tekst die uitschuift en het label voor schermlezers (verplicht)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "trace-button": {
+    uitleg:
+      "Een rustige omlijnde knop waar bij hover of focus een gekleurde lijn helemaal omheen trekt. Twee SVG-rechthoeken met pathLength, puur CSS.",
+    props: [
+      {
+        component: "TraceButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de lijn." },
+          { naam: "...props", type: "ButtonHTMLAttributes", uitleg: "Alle attributen van een knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
   "terminal": {
     uitleg:
       "Een terminalvenster dat commando's teken voor teken typt, met uitvoer en geslaagde stappen eronder. Begint als het in beeld komt, loopt desgewenst opnieuw en toont alles meteen bij beweging verminderen. Schermlezers krijgen het hele verloop als tekst.",
