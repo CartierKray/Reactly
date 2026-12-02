@@ -48,7 +48,7 @@ export function Miniatuur({ slug }: { slug: string }) {
         </div>
       ) : (
         <div className="absolute inset-0 grid place-items-center">
-          <span className="h-2 w-16 animate-pulse rounded-full bg-ink/10" />
+          <span className="h-2 w-16 rounded-full bg-ink/10" />
         </div>
       )}
     </div>
