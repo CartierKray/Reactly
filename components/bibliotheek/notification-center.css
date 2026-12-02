@@ -1,0 +1,24 @@
+/* Notification Center: het belletje schudt zo nu en dan (Tailwind CSS v4). */
+@theme {
+  --animate-bell-ring: bell-ring 3.2s ease-in-out infinite;
+
+  @keyframes bell-ring {
+    0%,
+    70%,
+    100% {
+      transform: rotate(0);
+    }
+    74% {
+      transform: rotate(14deg);
+    }
+    80% {
+      transform: rotate(-12deg);
+    }
+    86% {
+      transform: rotate(8deg);
+    }
+    92% {
+      transform: rotate(-4deg);
+    }
+  }
+}

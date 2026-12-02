@@ -1,0 +1,13 @@
+/* Circuit Lines: lichtpulsen reizen over de banen (Tailwind CSS v4). */
+@theme {
+  --animate-circuit-pulse: circuit-pulse 4s linear infinite;
+
+  @keyframes circuit-pulse {
+    from {
+      stroke-dashoffset: 0.12;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+}

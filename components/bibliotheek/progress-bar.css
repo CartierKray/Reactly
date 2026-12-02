@@ -1,0 +1,19 @@
+/* Progress Bar: onbepaald heen en weer, en bewegende strepen (Tailwind CSS v4). */
+@theme {
+  --animate-progress-onbepaald: progress-onbepaald 1.4s ease-in-out infinite;
+  --animate-progress-strepen: progress-strepen 0.8s linear infinite;
+
+  @keyframes progress-onbepaald {
+    from {
+      left: -40%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+  @keyframes progress-strepen {
+    to {
+      background-position: 16px 0;
+    }
+  }
+}

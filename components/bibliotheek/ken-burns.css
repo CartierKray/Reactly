@@ -1,0 +1,13 @@
+/* Ken Burns: het beeld zoomt langzaam in (Tailwind CSS v4). */
+@theme {
+  --animate-ken-burns: ken-burns 7.6s ease-out both;
+
+  @keyframes ken-burns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.16);
+    }
+  }
+}

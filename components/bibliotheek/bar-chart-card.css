@@ -1,0 +1,10 @@
+/* Bar Chart Card: de staven groeien één voor één omhoog (Tailwind CSS v4). */
+@theme {
+  --animate-bar-grow: bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}

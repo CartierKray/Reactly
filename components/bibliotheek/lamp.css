@@ -1,0 +1,11 @@
+/* Lamp: de lichtbundel vouwt zich open (Tailwind CSS v4). */
+@theme {
+  --animate-lamp-open: lamp-open 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+
+  @keyframes lamp-open {
+    from {
+      opacity: 0.4;
+      width: 10rem;
+    }
+  }
+}

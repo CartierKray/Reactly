@@ -1,0 +1,13 @@
+/* Topography: de hoogtelijnen schuiven heel traag (Tailwind CSS v4). */
+@theme {
+  --animate-topo-drift: topo-drift 40s ease-in-out infinite alternate;
+
+  @keyframes topo-drift {
+    from {
+      transform: translate(-2%, 0) scale(1.04);
+    }
+    to {
+      transform: translate(2%, -2%) scale(1.08);
+    }
+  }
+}

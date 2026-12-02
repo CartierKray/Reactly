@@ -1,0 +1,10 @@
+/* Moving Stripes: de strepen schuiven precies één tegel op, dus de lus is naadloos (Tailwind CSS v4). */
+@theme {
+  --animate-stripes-move: stripes-move 1.2s linear infinite;
+
+  @keyframes stripes-move {
+    to {
+      background-position: var(--stripe-tegel, 20px) 0;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+/* Form Wizard: stappen schuiven in vanuit de richting waarin je gaat (Tailwind CSS v4). */
+@theme {
+  --animate-wizard-next: wizard-next 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-wizard-prev: wizard-prev 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes wizard-next {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+  }
+  @keyframes wizard-prev {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+  }
+}

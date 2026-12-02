@@ -1,0 +1,13 @@
+/* Marquee 3D: elke kolom schuift een halve lengte op en begint naadloos opnieuw (Tailwind CSS v4). */
+@theme {
+  --animate-marquee3d: marquee3d 30s linear infinite;
+
+  @keyframes marquee3d {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-50% - 0.5rem));
+    }
+  }
+}

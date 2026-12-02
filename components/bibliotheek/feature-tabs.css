@@ -1,0 +1,13 @@
+/* Feature Tabs: het balkje loopt vol tot het volgende kenmerk (Tailwind CSS v4). */
+@theme {
+  --animate-feature-progress: feature-progress 6s linear both;
+
+  @keyframes feature-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

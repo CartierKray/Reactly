@@ -1,0 +1,11 @@
+/* Lightbox: het scherm en elk beeld vloeien zacht in (Tailwind CSS v4). */
+@theme {
+  --animate-lightbox-in: lightbox-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}

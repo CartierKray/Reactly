@@ -1,0 +1,16 @@
+/* Bokeh: lichtvlekken zweven traag rond (Tailwind CSS v4). */
+@theme {
+  --animate-bokeh-drift: bokeh-drift 18s ease-in-out infinite alternate;
+
+  @keyframes bokeh-drift {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(24px, -30px) scale(1.12);
+    }
+    100% {
+      transform: translate(-20px, 18px) scale(0.92);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/* Hero Split: het badge zweeft rustig (Tailwind CSS v4). */
+@theme {
+  --animate-hero-float: hero-float 4s ease-in-out infinite alternate;
+
+  @keyframes hero-float {
+    from {
+      transform: translateY(-4px);
+    }
+    to {
+      transform: translateY(4px);
+    }
+  }
+}

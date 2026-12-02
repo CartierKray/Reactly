@@ -1,0 +1,11 @@
+/* Tabs Vertical: de inhoud vloeit zacht in (Tailwind CSS v4). */
+@theme {
+  --animate-tabs-in: tabs-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes tabs-in {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+  }
+}

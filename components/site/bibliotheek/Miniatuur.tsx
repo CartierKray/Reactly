@@ -5,8 +5,9 @@
  *
  * Het live voorbeeld van een component, verkleind tot een kaart: het
  * voorbeeld draait op vaste maat (880×550) en schaalt mee met de kaart. Het
- * laadt pas als de kaart bijna in beeld is, en is niet klikbaar of
- * focusbaar (inert): de hele kaart is de link.
+ * draait alleen als de kaart bijna in beeld is (daarbuiten wordt het
+ * opgeruimd), en is niet klikbaar of focusbaar (inert): de hele kaart is de
+ * link.
  */
 
 import * as React from "react";
@@ -28,14 +29,10 @@ export function Miniatuur({ slug }: { slug: string }) {
     el.setAttribute("inert", "");
     const ro = new ResizeObserver(([e]) => setSchaal(e.contentRect.width / BREED));
     ro.observe(el);
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        setZichtbaar(true);
-        io.disconnect();
-      },
-      { rootMargin: "300px 0px" },
-    );
+    // Alleen draaien als de kaart (bijna) in beeld is. Kaarten die je voorbij
+    // bent, ruimen hun voorbeeld op: anders liepen op een telefoon na wat
+    // scrollen tientallen canvassen en animaties tegelijk en sloot Safari af.
+    const io = new IntersectionObserver(([e]) => setZichtbaar(e.isIntersecting), { rootMargin: "400px 0px" });
     io.observe(el);
     return () => {
       ro.disconnect();

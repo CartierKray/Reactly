@@ -18,6 +18,731 @@ export type OnderdeelDocs = {
 const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tailwind-klassen." };
 
 export const DOCS: Record<string, OnderdeelDocs> = {
+  "phone-input": {
+    uitleg:
+      "Een telefoonveld met landkeuze (vlag en landcode) dat het nummer opmaakt terwijl je typt en een vinkje toont als het klopt. Nederland en België staan bovenaan; je krijgt het volledige nummer terug, zoals +31612345678.",
+    props: [
+      {
+        component: "PhoneInput",
+        rijen: [
+          { naam: "label", type: "string", standaard: "\"Telefoonnummer\"", uitleg: "Label boven het veld." },
+          { naam: "defaultCountry", type: "string", standaard: "\"NL\"", uitleg: "Landcode die eerst gekozen is." },
+          { naam: "onChange", type: "(full: string, valid: boolean) => void", uitleg: "Het volledige nummer en of het klopt." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "signature-pad": {
+    uitleg:
+      "Een vak om met muis, vinger of stylus een handtekening te zetten, met vloeiende lijnen die dikker worden bij langzaam schrijven. Wissen en ongedaan maken; onChange geeft de handtekening als PNG.",
+    props: [
+      {
+        component: "SignaturePad",
+        rijen: [
+          { naam: "label", type: "string", standaard: "\"Handtekening\"", uitleg: "Label boven het vak." },
+          { naam: "color", type: "string", standaard: "\"#111827\"", uitleg: "Kleur van de inkt." },
+          { naam: "onChange", type: "(dataUrl: string | null) => void", uitleg: "De handtekening als PNG, of null als het vak leeg is." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "multi-select": {
+    uitleg:
+      "Een keuzelijst waarin je meerdere opties aanvinkt: gekozen opties staan als labels in het veld, de lijst heeft een zoekveld en de knoppen Alles en Niets. Pijltjes, Enter en Escape werken.",
+    props: [
+      {
+        component: "MultiSelect",
+        rijen: [
+          { naam: "options", type: "string[]", uitleg: "De opties (verplicht)." },
+          { naam: "value / defaultValue", type: "string[]", standaard: "[]", uitleg: "De keuzes, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(value: string[]) => void", uitleg: "Na elke wijziging." },
+          { naam: "label / placeholder", type: "string", uitleg: "Label en tekst zonder keuze." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "form-wizard": {
+    uitleg:
+      "Een formulier in stappen met genummerde stappen en een voortgangslijn. Volgende gaat pas als de stap klopt (geef per stap een controle mee), stappen schuiven zacht in en aan het eind krijg je alle antwoorden.",
+    props: [
+      {
+        component: "FormWizard",
+        rijen: [
+          { naam: "steps", type: "{ title, content, validate? }[]", uitleg: "De stappen; velden met name-attributen (verplicht)." },
+          { naam: "onComplete", type: "(data: Record<string, string>) => void", uitleg: "Alle antwoorden aan het eind." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "input-group": {
+    uitleg:
+      "Een invoerveld met iets ervoor of erachter: een euroteken, https://, .nl, een icoon of een knop. Eén rand en één focusring, zodat het als één veld voelt. Puur CSS.",
+    props: [
+      {
+        component: "InputGroup",
+        rijen: [
+          { naam: "prefix / suffix", type: "ReactNode", uitleg: "Wat ervoor en erachter staat." },
+          { naam: "label / hint", type: "string", uitleg: "Label boven en hint onder het veld." },
+          { naam: "...props", type: "InputHTMLAttributes", uitleg: "Alle attributen van een input." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "toggle-chips": {
+    uitleg:
+      "Filters als ronde labels die je aan- en uitzet: een gekozen label wordt donker met een vinkje dat inschuift. Eén of meerdere tegelijk, met een teller en een wisknop.",
+    props: [
+      {
+        component: "ToggleChips",
+        rijen: [
+          { naam: "options", type: "string[]", uitleg: "De labels (verplicht)." },
+          { naam: "value / defaultValue", type: "string[]", standaard: "[]", uitleg: "De keuzes." },
+          { naam: "onChange", type: "(value: string[]) => void", uitleg: "Na elke wijziging." },
+          { naam: "single", type: "boolean", standaard: "false", uitleg: "Maar één tegelijk." },
+          { naam: "label", type: "string", standaard: "\"Filters\"", uitleg: "Kop boven de labels." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hero-split": {
+    uitleg:
+      "Een hero in twee delen: links label, grote kop, uitleg, twee knoppen en een rij cijfers; rechts je beeld met een zachte gloed en een zwevend badge. Op telefoons staat het beeld onder de tekst.",
+    props: [
+      {
+        component: "HeroSplit",
+        rijen: [
+          { naam: "title", type: "ReactNode", uitleg: "De kop (verplicht)." },
+          { naam: "badge / text", type: "string", uitleg: "Label en uitleg." },
+          { naam: "primary / secondary", type: "{ label, href }", uitleg: "De knoppen." },
+          { naam: "stats", type: "{ value, label }[]", standaard: "[]", uitleg: "Cijfers onder de knoppen." },
+          { naam: "visual", type: "ReactNode", uitleg: "Het beeld (verplicht)." },
+          { naam: "floating", type: "ReactNode", uitleg: "Zwevend badge op het beeld." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "feature-tabs": {
+    uitleg:
+      "Een kenmerkensectie: links de kenmerken als knoppen met icoon en uitleg, rechts het beeld bij het gekozen kenmerk. Met autoplay schuift het vanzelf door en loopt er een balkje vol.",
+    props: [
+      {
+        component: "FeatureTabs",
+        rijen: [
+          { naam: "features", type: "{ title, text, icon?, visual }[]", uitleg: "De kenmerken (verplicht)." },
+          { naam: "eyebrow / title", type: "string", uitleg: "Label en kop." },
+          { naam: "autoplay", type: "number", standaard: "6000", uitleg: "Doorschuiven in ms; 0 is uit." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "gallery-section": {
+    uitleg:
+      "Een portfolio in metselwerk: beelden van verschillende hoogtes in kolommen, met bij hover een donkere vervaging en de titel en categorie die omhoog schuiven.",
+    props: [
+      {
+        component: "GallerySection",
+        rijen: [
+          { naam: "items", type: "{ title, category?, href?, src?, content?, ratio? }[]", uitleg: "Het werk (verplicht)." },
+          { naam: "title", type: "string", standaard: "\"Recent werk\"", uitleg: "Kop." },
+          { naam: "allHref", type: "string", uitleg: "Link naar alles." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "case-study-section": {
+    uitleg:
+      "Eén klantverhaal groot gebracht: klant en branche, de uitdaging, wat er is gedaan, drie resultaten in grote cijfers, een quote en het beeld van het werk.",
+    props: [
+      {
+        component: "CaseStudySection",
+        rijen: [
+          { naam: "client / title / challenge / solution", type: "string", uitleg: "Het verhaal (verplicht)." },
+          { naam: "results", type: "{ value, label }[]", uitleg: "Drie resultaten (verplicht)." },
+          { naam: "quote", type: "{ text, name, role? }", uitleg: "Een quote." },
+          { naam: "visual", type: "ReactNode", uitleg: "Het beeld (verplicht)." },
+          { naam: "href / color / industry", type: "string", uitleg: "Link, kleur en branche." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "header-nav": {
+    uitleg:
+      "Een complete kopbalk: logo, links met een zacht blokje dat meeschuift naar waar je met je muis bent, en een knop. Bij scrollen wordt hij een glazen balk; op telefoons een hamburger met een menu dat openklapt.",
+    props: [
+      {
+        component: "HeaderNav",
+        rijen: [
+          { naam: "logo", type: "ReactNode", uitleg: "Je logo (verplicht)." },
+          { naam: "links", type: "{ label, href }[]", uitleg: "De links (verplicht)." },
+          { naam: "cta", type: "{ label, href }", uitleg: "De knop rechts." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "values-section": {
+    uitleg:
+      "De kernwaarden van een bedrijf: een kop met intro en daaronder genummerde blokken met icoon, titel en uitleg. Bij hover licht het nummer op in de eigen kleur van het blok.",
+    props: [
+      {
+        component: "ValuesSection",
+        rijen: [
+          { naam: "values", type: "{ title, text, icon?, color? }[]", uitleg: "De waarden (verplicht)." },
+          { naam: "eyebrow / title / intro", type: "string", uitleg: "Label, kop en intro." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "scroll-stack": {
+    uitleg:
+      "Kaarten die bij het scrollen op elkaar stapelen: elke kaart blijft plakken en de volgende schuift eroverheen, terwijl de kaarten eronder iets krimpen en donkerder worden. Werkt in de pagina en in een scrollvak.",
+    props: [
+      {
+        component: "ScrollStack",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "De kaarten (verplicht)." },
+          { naam: "top", type: "number", standaard: "24", uitleg: "Plakafstand tot de bovenkant in px." },
+          { naam: "offset", type: "number", standaard: "14", uitleg: "Verschuiving per kaart in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "marquee-3d": {
+    uitleg:
+      "Een schuin gekantelde wand van kaarten in kolommen die om en om omhoog en omlaag schuiven, met perspectief. Puur CSS, pauzeert bij hover.",
+    props: [
+      {
+        component: "Marquee3D",
+        rijen: [
+          { naam: "items", type: "ReactNode[]", uitleg: "De kaarten (verplicht)." },
+          { naam: "columns", type: "number", standaard: "4", uitleg: "Aantal kolommen." },
+          { naam: "duration", type: "number", standaard: "30", uitleg: "Seconden per rondgang." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "parallax-layers": {
+    uitleg:
+      "Een scène van lagen die met je muis meebewegen, elk op een eigen diepte: dichtbij veel, ver weg weinig. Twee CSS-variabelen, geen rerenders; op touch blijft het stil.",
+    props: [
+      {
+        component: "ParallaxLayers",
+        rijen: [
+          { naam: "layers", type: "{ content, depth, className? }[]", uitleg: "De lagen; depth 0 is stil, 1 beweegt het meest (verplicht)." },
+          { naam: "strength", type: "number", standaard: "36", uitleg: "Maximale verschuiving in px." },
+          { naam: "children", type: "ReactNode", uitleg: "Inhoud bovenop de lagen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "ken-burns": {
+    uitleg:
+      "Een diavoorstelling zoals in een documentaire: elk beeld zoomt langzaam en vloeit over in het volgende. Met afbeeldingen (url) of eigen elementen; pauzeert bij hover.",
+    props: [
+      {
+        component: "KenBurns",
+        rijen: [
+          { naam: "slides", type: "ReactNode[]", uitleg: "De beelden (url's of elementen, verplicht)." },
+          { naam: "interval", type: "number", standaard: "6000", uitleg: "Tijd per beeld in ms." },
+          { naam: "children", type: "ReactNode", uitleg: "Inhoud bovenop de beelden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "sticky-reveal": {
+    uitleg:
+      "Links lees je de stappen onder elkaar, rechts blijft een paneel staan dat steeds het beeld bij de actieve stap toont, met een zachte overgang. Op telefoons staat het beeld bij elke stap.",
+    props: [
+      {
+        component: "StickyReveal",
+        rijen: [
+          { naam: "steps", type: "{ title, text, visual }[]", uitleg: "De stappen (verplicht)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "context-menu": {
+    uitleg:
+      "Een eigen rechtermuisknopmenu voor een vlak: opent bij je cursor en blijft binnen beeld, met iconen, sneltoetsen, scheidingslijnen en rode acties. Op touch na lang drukken; pijltjes, Enter en Escape werken.",
+    props: [
+      {
+        component: "ContextMenu",
+        rijen: [
+          { naam: "items", type: "({ label, icon?, shortcut?, danger?, onSelect? } | \"separator\")[]", uitleg: "De menu-items (verplicht)." },
+          { naam: "children", type: "ReactNode", uitleg: "Het vlak waarin het menu werkt." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "popover": {
+    uitleg:
+      "Een klein paneel dat bij een klik naast een knop opent, met een pijltje ernaartoe. Sluit met Escape of door ernaast te klikken en zet de focus terug op de knop.",
+    props: [
+      {
+        component: "Popover",
+        rijen: [
+          { naam: "trigger", type: "ReactNode", uitleg: "Inhoud van de knop (verplicht)." },
+          { naam: "children", type: "ReactNode", uitleg: "Inhoud van het paneel." },
+          { naam: "side", type: "\"top\" | \"bottom\"", standaard: "\"bottom\"", uitleg: "Boven of onder." },
+          { naam: "align", type: "\"start\" | \"center\" | \"end\"", standaard: "\"center\"", uitleg: "Uitlijning." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "notification-center": {
+    uitleg:
+      "Een belletje met teller dat een lijst meldingen openklapt: ongelezen meldingen hebben een stipje, een klik markeert er één als gelezen en Alles gelezen ruimt de teller op. Het belletje schudt bij ongelezen meldingen.",
+    props: [
+      {
+        component: "NotificationCenter",
+        rijen: [
+          { naam: "items", type: "{ id, title, text?, time?, read? }[]", uitleg: "De meldingen (verplicht)." },
+          { naam: "onRead", type: "(ids: string[]) => void", uitleg: "Als meldingen gelezen zijn." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "tabs-vertical": {
+    uitleg:
+      "Tabbladen onder elkaar met een balkje dat naar het actieve tabblad glijdt en inhoud die zacht invloeit. Pijltjes omhoog en omlaag werken; op telefoons staan de tabbladen boven de inhoud.",
+    props: [
+      {
+        component: "TabsVertical",
+        rijen: [
+          { naam: "tabs", type: "{ label, description?, content }[]", uitleg: "De tabbladen (verplicht)." },
+          { naam: "defaultIndex", type: "number", standaard: "0", uitleg: "Het tabblad dat eerst openstaat." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "kanban-board": {
+    uitleg:
+      "Een takenbord met kolommen: sleep kaarten naar een andere kolom of gebruik de pijltjes op een kaart (ook met het toetsenbord). De kolom waar je boven hangt licht op en de tellers lopen mee.",
+    props: [
+      {
+        component: "KanbanBoard",
+        rijen: [
+          { naam: "columns", type: "{ id, title, cards: { id, title, tag?, color? }[] }[]", uitleg: "De kolommen met kaarten (verplicht)." },
+          { naam: "onChange", type: "(columns) => void", uitleg: "Na elke verplaatsing." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "lightbox": {
+    uitleg:
+      "Een galerij van miniaturen die bij een klik schermvullend opent, met pijlen, teller en onderschrift. Blader met de pijltjestoetsen of door te vegen; Escape of het kruisje sluit en zet de focus terug.",
+    props: [
+      {
+        component: "Lightbox",
+        rijen: [
+          { naam: "items", type: "{ src?, content?, caption? }[]", uitleg: "De beelden: url of eigen inhoud (verplicht)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "progress-bar": {
+    uitleg:
+      "Een voortgangsbalk met label en percentage die zich soepel vult. Zonder waarde loopt er een balkje heen en weer, met striped bewegen er schuine strepen over. Met de juiste ARIA.",
+    props: [
+      {
+        component: "ProgressBar",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Van 0 tot 100; leeg is onbepaald." },
+          { naam: "label", type: "string", uitleg: "Label boven de balk." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur." },
+          { naam: "striped", type: "boolean", standaard: "false", uitleg: "Bewegende strepen." },
+          { naam: "size", type: "\"sm\" | \"md\"", standaard: "\"md\"", uitleg: "Dikte." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "empty-state": {
+    uitleg:
+      "Wat je laat zien als er nog niets is: een icoon in een zwevend, gestippeld rondje met zachte ringen, een vriendelijke kop, uitleg en knoppen naar de volgende stap.",
+    props: [
+      {
+        component: "EmptyState",
+        rijen: [
+          { naam: "icon", type: "ReactNode", uitleg: "Het icoon (verplicht)." },
+          { naam: "title", type: "string", uitleg: "Kop (verplicht)." },
+          { naam: "text", type: "string", uitleg: "Uitleg." },
+          { naam: "actions", type: "ReactNode", uitleg: "Knoppen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "shuffle-text": {
+    uitleg:
+      "De letters liggen eerst door elkaar en schuiven, zodra de kop in beeld komt, één voor één naar hun plek. Schermlezers lezen gewoon de tekst; staat meteen goed bij beweging verminderen.",
+    props: [
+      {
+        component: "ShuffleText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst (verplicht)." },
+          { naam: "as", type: "\"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\"", standaard: "\"h2\"", uitleg: "Het element." },
+          { naam: "stagger", type: "number", standaard: "45", uitleg: "Tijd tussen twee letters in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "text-path-scroll": {
+    uitleg:
+      "Tekst die over een golvende lijn glijdt terwijl je scrolt: omlaag schuift hij naar links, omhoog terug. Eén SVG-tekstpad, werkt in de pagina en in een scrollvak.",
+    props: [
+      {
+        component: "TextPathScroll",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst (verplicht); wordt herhaald langs de lijn." },
+          { naam: "distance", type: "number", standaard: "0.5", uitleg: "Hoe ver de tekst schuift." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "cut-text": {
+    uitleg:
+      "Een kop die bij hover doormidden gaat: de bovenste helft schuift naar links, de onderste naar rechts, met een gekleurde snede ertussen. Twee kopieën met clip-path, puur CSS.",
+    props: [
+      {
+        component: "CutText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst (verplicht)." },
+          { naam: "color", type: "string", standaard: "\"#f43f5e\"", uitleg: "Kleur van de snede." },
+          { naam: "shift", type: "number", standaard: "0.12", uitleg: "Hoe ver de helften schuiven, in em." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "scribble-highlight": {
+    uitleg:
+      "Een handgetekende streep onder, of cirkel om, een woord, die zichzelf tekent zodra hij in beeld komt. Past zich aan elke woordlengte aan.",
+    props: [
+      {
+        component: "ScribbleHighlight",
+        rijen: [
+          { naam: "type", type: "\"underline\" | \"circle\"", standaard: "\"underline\"", uitleg: "Streep of cirkel." },
+          { naam: "color", type: "string", standaard: "\"#f59e0b\"", uitleg: "Kleur van de lijn." },
+          { naam: "delay", type: "number", standaard: "300", uitleg: "Wachttijd voor het tekenen in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "download-button": {
+    uitleg:
+      "Een downloadknop die tijdens het downloaden een ring met percentage laat vollopen en daarna groen wordt met een vinkje. Geef progress mee voor echte voortgang, of laat hem zelf vollopen.",
+    props: [
+      {
+        component: "DownloadButton",
+        rijen: [
+          { naam: "label", type: "string", standaard: "\"Download PDF\"", uitleg: "Tekst op de knop." },
+          { naam: "progress", type: "number", uitleg: "Echte voortgang van 0 tot 100." },
+          { naam: "onDownload", type: "() => void", uitleg: "Bij de klik." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "neon-button": {
+    uitleg:
+      "Een knop als een neonbord: dunne gloeiende rand en tekst die bij hover oplicht en kort flikkert alsof de buis aanspringt. Voor donkere vlakken; puur CSS.",
+    props: [
+      {
+        component: "NeonButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#22d3ee\"", uitleg: "Kleur van het neon." },
+          { naam: "...props", type: "ButtonHTMLAttributes", uitleg: "Alle attributen van een knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "spotlight-button": {
+    uitleg:
+      "Een donkere knop waarin een zacht licht je cursor volgt en de rand oplicht waar je bent. Twee CSS-variabelen die meeschuiven, zonder rerenders.",
+    props: [
+      {
+        component: "SpotlightButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#a5b4fc\"", uitleg: "Kleur van het licht." },
+          { naam: "...props", type: "ButtonHTMLAttributes", uitleg: "Alle attributen van een knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "glass-button": {
+    uitleg:
+      "Een knop van mat glas voor op foto's, video en kleurrijke vlakken: zachte vervaging, een lichte bovenrand en een glans die bij hover voorbij trekt. Puur CSS.",
+    props: [
+      {
+        component: "GlassButton",
+        rijen: [
+          { naam: "...props", type: "ButtonHTMLAttributes", uitleg: "Alle attributen van een knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "cart-button": {
+    uitleg:
+      "In winkelmand dat na een klik verandert in een aantalkiezer met een groen vinkje; bij nul klapt hij terug naar de knop. Geef onChange mee om je winkelmand bij te werken.",
+    props: [
+      {
+        component: "CartButton",
+        rijen: [
+          { naam: "quantity / defaultQuantity", type: "number", standaard: "0", uitleg: "Het aantal, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(quantity: number) => void", uitleg: "Na elke wijziging." },
+          { naam: "max", type: "number", standaard: "9", uitleg: "Hoogste aantal." },
+          { naam: "label", type: "string", standaard: "\"In winkelmand\"", uitleg: "Tekst op de knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "menu-toggle": {
+    uitleg:
+      "Een hamburgerknop waarvan de drie streepjes in een kruisje veranderen: de middelste verdwijnt, de andere draaien. Met aria-expanded voor schermlezers.",
+    props: [
+      {
+        component: "MenuToggle",
+        rijen: [
+          { naam: "open / defaultOpen", type: "boolean", standaard: "false", uitleg: "Open of dicht." },
+          { naam: "onChange", type: "(open: boolean) => void", uitleg: "Na elke klik." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "ripple-dots": {
+    uitleg:
+      "Een stippenraster waar golven als rimpelingen in water doorheen trekken, vanuit het midden of vanaf waar je klikt. Eén canvas, stopt buiten beeld en staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "RippleDots",
+        rijen: [
+          { naam: "spacing", type: "number", standaard: "20", uitleg: "Afstand tussen stippen in px." },
+          { naam: "color", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur (hex)." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid van de golven." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "lamp": {
+    uitleg:
+      "Een lamp boven je kop: een gloeiende lijn met een lichtbundel die zich bij het laden openvouwt en naar beneden uitwaaiert over de tekst. Twee conische verlopen en een gloed, puur CSS.",
+    props: [
+      {
+        component: "Lamp",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#22d3ee\"", uitleg: "Kleur van het licht." },
+          { naam: "children", type: "ReactNode", uitleg: "Je kop of inhoud onder de lamp." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "bokeh": {
+    uitleg:
+      "Zachte, onscherpe lichtvlekken in een paar kleuren die traag rondzweven, zoals bij een foto met open diafragma. Radiale verlopen in plaats van blur-filters, dus licht voor elk toestel.",
+    props: [
+      {
+        component: "Bokeh",
+        rijen: [
+          { naam: "colors", type: "string[]", uitleg: "De kleuren van de vlekken." },
+          { naam: "count", type: "number", standaard: "16", uitleg: "Aantal vlekken." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "topography": {
+    uitleg:
+      "Hoogtelijnen zoals op een wandelkaart: rond een paar toppen golven de lijnen in onregelmatige ringen, en het geheel schuift heel traag. Op de server berekend, puur SVG en CSS.",
+    props: [
+      {
+        component: "Topography",
+        rijen: [
+          { naam: "seed", type: "number", standaard: "7", uitleg: "Kies een ander getal voor een andere vorm." },
+          { naam: "rings", type: "number", standaard: "9", uitleg: "Aantal ringen per top." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "moving-stripes": {
+    uitleg:
+      "Schuine strepen die rustig voorbij schuiven, vervaagd naar de randen. Een herhalend verloop dat precies één tegel opschuift, dus naadloos en scherp op elk scherm.",
+    props: [
+      {
+        component: "MovingStripes",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"rgba(99,102,241,0.18)\"", uitleg: "Kleur van de strepen." },
+          { naam: "gap", type: "number", standaard: "14", uitleg: "Afstand tussen strepen in px." },
+          { naam: "duration", type: "number", standaard: "1.2", uitleg: "Seconden per verschuiving." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "circuit-lines": {
+    uitleg:
+      "Een printplaat als achtergrond: banen met rechte hoeken, knooppunten aan de uiteinden en lichtpulsen die over de banen reizen. Vaste vorm per zaad, op de server berekend; puur SVG en CSS.",
+    props: [
+      {
+        component: "CircuitLines",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#22d3ee\"", uitleg: "Kleur van de pulsen." },
+          { naam: "traces", type: "number", standaard: "18", uitleg: "Aantal banen." },
+          { naam: "seed", type: "number", standaard: "3", uitleg: "Andere vorm." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "pricing-card": {
+    uitleg:
+      "Eén prijskaart: naam, uitleg, een grote prijs met periode, een lijst met vinkjes en een knop. Met featured wordt hij donker met een gloeiende rand en het label Populair.",
+    props: [
+      {
+        component: "PricingCard",
+        rijen: [
+          { naam: "name / price", type: "string", uitleg: "Naam en prijs (verplicht)." },
+          { naam: "period", type: "string", standaard: "\"per maand\"", uitleg: "Periode na de prijs." },
+          { naam: "description", type: "string", uitleg: "Korte uitleg." },
+          { naam: "features", type: "string[]", uitleg: "De vinkjes (verplicht)." },
+          { naam: "cta / href", type: "string", standaard: "\"Kies dit pakket\"", uitleg: "Knop en link." },
+          { naam: "featured", type: "boolean", standaard: "false", uitleg: "Uitgelicht en donker." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "notification-card": {
+    uitleg:
+      "Een melding zoals op je telefoon: glazen kaart met app-icoon, naam, tijd, titel en tekst die van boven inschuift. Stapel er een paar met een vertraging voor een levendige hero.",
+    props: [
+      {
+        component: "NotificationCard",
+        rijen: [
+          { naam: "app / title / text", type: "string", uitleg: "App, titel en tekst (verplicht)." },
+          { naam: "icon", type: "ReactNode", uitleg: "Het app-icoon (verplicht)." },
+          { naam: "color", type: "string", standaard: "\"#22c55e\"", uitleg: "Kleur van het icoon." },
+          { naam: "time", type: "string", standaard: "\"nu\"", uitleg: "Tijd rechtsboven." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Vertraging van het inschuiven in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "quote-card": {
+    uitleg:
+      "Eén sterke uitspraak, groot gezet: een gekleurd aanhalingsteken, de quote als rustige kop en daaronder wie het zei. Voor tussen twee secties of naast een case.",
+    props: [
+      {
+        component: "QuoteCard",
+        rijen: [
+          { naam: "quote / name", type: "string", uitleg: "De uitspraak en de naam (verplicht)." },
+          { naam: "role", type: "string", uitleg: "Functie of bedrijf." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van het teken en de gloed." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "event-card": {
+    uitleg:
+      "Een evenementkaart met een gekleurd datumblok, titel, tijd, plaats, het aantal aanmeldingen en een knop. Voor agenda's, webinars en workshops.",
+    props: [
+      {
+        component: "EventCard",
+        rijen: [
+          { naam: "day / month / title", type: "string", uitleg: "Datum en titel (verplicht)." },
+          { naam: "time / location / tag", type: "string", uitleg: "Tijd, plaats en label." },
+          { naam: "attendees", type: "number", uitleg: "Aantal aanmeldingen." },
+          { naam: "cta / href", type: "string", standaard: "\"Aanmelden\"", uitleg: "Knop en link." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van het datumblok." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "bar-chart-card": {
+    uitleg:
+      "Een KPI-kaart met een staafdiagram dat bij het laden omhoog groeit, staaf na staaf. De hoogste staaf licht op met het getal erboven; schermlezers krijgen een tabel.",
+    props: [
+      {
+        component: "BarChartCard",
+        rijen: [
+          { naam: "title / value", type: "string", uitleg: "Titel en hoofdgetal (verplicht)." },
+          { naam: "delta", type: "number", uitleg: "Verschil in procent." },
+          { naam: "data", type: "{ label, value }[]", uitleg: "De staven (verplicht)." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "job-card": {
+    uitleg:
+      "Een vacaturekaart: bedrijf en functie, plaats, uren en salaris als labels, een korte omschrijving en een knop die bij hover een pijltje laat zien.",
+    props: [
+      {
+        component: "JobCard",
+        rijen: [
+          { naam: "company / title", type: "string", uitleg: "Bedrijf en functie (verplicht)." },
+          { naam: "location / hours / salary", type: "string", uitleg: "De labels." },
+          { naam: "description / posted", type: "string", uitleg: "Omschrijving en plaatsingsdatum." },
+          { naam: "href", type: "string", standaard: "\"#\"", uitleg: "Link naar de vacature." },
+          { naam: "color", type: "string", standaard: "\"#0ea5e9\"", uitleg: "Kleur van het logo-vak." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "review-card": {
+    uitleg:
+      "Een review zoals op een reviewplatform: sterren in vakjes, een kop, de tekst, naam en datum. Geen foto's of handles; zakelijk en rustig.",
+    props: [
+      {
+        component: "ReviewCard",
+        rijen: [
+          { naam: "rating", type: "number", standaard: "5", uitleg: "Aantal sterren." },
+          { naam: "title / text / name", type: "string", uitleg: "Kop, tekst en naam (verplicht)." },
+          { naam: "date", type: "string", uitleg: "Datum." },
+          { naam: "color", type: "string", standaard: "\"#00b67a\"", uitleg: "Kleur van de vakjes." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
   "faq-section": {
     uitleg:
       "Een complete FAQ-sectie: links de kop, uitleg en een knop naar contact, rechts de vragen die openklappen met een plusje dat een kruisje wordt. Gebouwd op details en summary, dus zonder JavaScript en goed voor SEO.",

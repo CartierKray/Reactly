@@ -1,0 +1,11 @@
+/* Context Menu: het menu springt zacht open (Tailwind CSS v4). */
+@theme {
+  --animate-ctx-in: ctx-in 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+
+  @keyframes ctx-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
