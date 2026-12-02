@@ -89,7 +89,7 @@ export default function ComponentenPage() {
       <Section id="all-access" aria-labelledby="all-access-title" className="scroll-mt-20 pt-4 md:pt-8">
         <Container>
           <Reveal>
-            <AllAccessSection betalen={betalen} />
+            <AllAccessSection betalen={betalen} aantallen={BIBLIOTHEEK_CIJFERS} />
           </Reveal>
         </Container>
       </Section>

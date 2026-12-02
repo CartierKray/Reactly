@@ -1,0 +1,1659 @@
+/**
+ * lib/bibliotheek-docs.ts  (alleen server)
+ *
+ * De uitleg en de props-tabellen per component, voor de eigen pagina van een
+ * component. Bewust apart van lib/bibliotheek.ts: die lijst gaat naar de
+ * browser (overzicht, zoeken, zijbalk) en blijft zo klein, ook bij honderden
+ * componenten. Voeg bij een nieuw component hier zijn uitleg en props toe.
+ */
+
+import type { PropRij } from "./bibliotheek";
+
+export type OnderdeelDocs = {
+  /** Uitleg bovenaan de pagina van het component. */
+  uitleg: string;
+  props: { component: string; rijen: PropRij[] }[];
+};
+
+const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tailwind-klassen." };
+
+export const DOCS: Record<string, OnderdeelDocs> = {
+  "vortex": {
+    uitleg:
+      "Honderden deeltjes die naar het midden spiralen en zachte sporen achterlaten. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "Vortex",
+        rijen: [
+          { naam: "count", type: "number", standaard: "520", uitleg: "Aantal deeltjes." },
+          { naam: "baseHue", type: "number", standaard: "230", uitleg: "Basistint (0-360)." },
+          { naam: "hueRange", type: "number", standaard: "110", uitleg: "Hoe ver de tint uitwaaiert." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid." },
+          { naam: "background", type: "string", standaard: "\"#05060a\"", uitleg: "Achtergrondkleur (hex)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "background-lines": {
+    uitleg:
+      "Gebogen lijnen over de hele achtergrond met lichtpulsen die er rustig langs reizen. Eén SVG, puur CSS, scherp op elk scherm.",
+    props: [
+      {
+        component: "BackgroundLines",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur van de pulsen." },
+          { naam: "lines", type: "number", standaard: "9", uitleg: "Aantal lijnen." },
+          { naam: "duration", type: "number", standaard: "9", uitleg: "Seconden per puls." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "particle-network": {
+    uitleg:
+      "Punten die traag zweven en lijnen trekken naar hun buren, met je muis als extra knooppunt. Eén canvas, stopt buiten beeld.",
+    props: [
+      {
+        component: "ParticleNetwork",
+        rijen: [
+          { naam: "density", type: "number", standaard: "1", uitleg: "Dichtheid van de punten." },
+          { naam: "color", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur (hex)." },
+          { naam: "linkDistance", type: "number", standaard: "130", uitleg: "Maximale lijnafstand in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "grid-pattern": {
+    uitleg:
+      "Een fijn raster waarin steeds andere vakjes oplichten en weer doven, met vervaging naar de randen.",
+    props: [
+      {
+        component: "GridPattern",
+        rijen: [
+          { naam: "size", type: "number", standaard: "44", uitleg: "Maat van een vakje in px." },
+          { naam: "squares", type: "number", standaard: "16", uitleg: "Hoeveel vakjes tegelijk oplichten." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de vakjes." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "ripple-background": {
+    uitleg:
+      "Ringen die vanuit het midden rustig uitdijen, achter een logo, app-icoon of melding. Puur CSS.",
+    props: [
+      {
+        component: "RippleBackground",
+        rijen: [
+          { naam: "rings", type: "number", standaard: "6", uitleg: "Aantal ringen." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de ringen." },
+          { naam: "maxSize", type: "number", standaard: "720", uitleg: "Grootste doorsnede in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "spotlight-beam": {
+    uitleg:
+      "Een schuine lichtbundel die bij het laden binnenzwaait en op je kop blijft schijnen. Puur SVG en CSS, het mooist op donker.",
+    props: [
+      {
+        component: "SpotlightBeam",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur van het licht." },
+          { naam: "intensity", type: "number", standaard: "0.2", uitleg: "Hoe fel (0-1)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hover-border-card": {
+    uitleg:
+      "Een zachte gloed die langs de rand meeglijdt met je muis, met een vleugje licht in de kaart zelf.",
+    props: [
+      {
+        component: "HoverBorderCard",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#8b5cf6\"", uitleg: "Kleur van de gloed." },
+          { naam: "radius", type: "number", standaard: "220", uitleg: "Straal van de gloed in px." },
+          { naam: "contentClassName", type: "string", uitleg: "Klassen voor het binnenvlak." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "focus-cards": {
+    uitleg:
+      "Een raster van beeldkaarten: de kaart onder je muis komt naar voren, de andere vervagen. Voor portfolio's en cases.",
+    props: [
+      {
+        component: "FocusCards",
+        rijen: [
+          { naam: "cards", type: "FocusCard[]", uitleg: "Kaarten: title, src, gradient en meta." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "depth-card": {
+    uitleg:
+      "Een kaart met lagen die bij muisbeweging op verschillende diepte verschuiven: een echt 3D-gevoel zonder WebGL.",
+    props: [
+      {
+        component: "DepthCard",
+        rijen: [
+          { naam: "layers", type: "DepthLayer[]", uitleg: "Lagen: content, depth en className." },
+          { naam: "strength", type: "number", standaard: "28", uitleg: "Maximale verschuiving in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "testimonial-card": {
+    uitleg:
+      "Sterren, citaat, naam, functie en bedrijf, met initialen of een eigen foto. Ook als servercomponent.",
+    props: [
+      {
+        component: "TestimonialCard",
+        rijen: [
+          { naam: "quote", type: "string", uitleg: "Het citaat." },
+          { naam: "name", type: "string", uitleg: "Naam." },
+          { naam: "role", type: "string", uitleg: "Functie." },
+          { naam: "company", type: "string", uitleg: "Bedrijf." },
+          { naam: "rating", type: "number", standaard: "5", uitleg: "Aantal sterren." },
+          { naam: "image", type: "string", uitleg: "Foto (url)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "feature-card": {
+    uitleg:
+      "Icoon, titel en tekst; bij hover glijdt er een kleurverloop langs de rand en licht het icoon op. Puur CSS, ook als link.",
+    props: [
+      {
+        component: "FeatureCard",
+        rijen: [
+          { naam: "icon", type: "ReactNode", uitleg: "Icoon." },
+          { naam: "title", type: "ReactNode", uitleg: "Titel." },
+          { naam: "description", type: "ReactNode", uitleg: "Tekst." },
+          { naam: "href", type: "string", uitleg: "Maakt er een link van." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "product-card": {
+    uitleg:
+      "Tweede beeld bij hover, label, beoordeling, kleurkeuze en een knop die bevestigt met een vinkje.",
+    props: [
+      {
+        component: "ProductCard",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Productnaam." },
+          { naam: "price", type: "string", uitleg: "Prijs." },
+          { naam: "oldPrice", type: "string", uitleg: "Oude prijs." },
+          { naam: "images", type: "[string, string?]", uitleg: "Eerste en tweede beeld." },
+          { naam: "badge", type: "string", uitleg: "Label." },
+          { naam: "colors", type: "string[]", uitleg: "Kleuren om uit te kiezen." },
+          { naam: "onAdd", type: "(kleur?: string) => void", uitleg: "Bij toevoegen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "glass-card": {
+    uitleg:
+      "Een kaart van mat glas met een lichtreflectie die je muis volgt en een dunne lichtrand. Het mooist boven kleur.",
+    props: [
+      {
+        component: "GlassCard",
+        rijen: [
+          { naam: "blur", type: "number", standaard: "18", uitleg: "Vervaging in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "text-reveal-scroll": {
+    uitleg:
+      "Een alinea waarvan de woorden van gedempt naar volle kleur gaan terwijl je scrolt. Voor je missie of grote quote.",
+    props: [
+      {
+        component: "TextRevealScroll",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "dimClassName", type: "string", standaard: "\"opacity-20\"", uitleg: "Klassen voor nog niet opgelichte woorden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "big-marquee": {
+    uitleg:
+      "Twee rijen reuzentekst die tegen elkaar in schuiven, één gevuld en één als contour. Puur CSS, pauzeert bij hover.",
+    props: [
+      {
+        component: "BigMarquee",
+        rijen: [
+          { naam: "items", type: "string[]", uitleg: "De woorden." },
+          { naam: "duration", type: "number", standaard: "30", uitleg: "Seconden per ronde." },
+          { naam: "separator", type: "ReactNode", standaard: "\"✦\"", uitleg: "Teken ertussen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "number-flow": {
+    uitleg:
+      "Elke cijferkolom rolt soepel naar de nieuwe waarde. Voor wisselende prijzen, tellers en live statistieken.",
+    props: [
+      {
+        component: "NumberFlow",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Het getal." },
+          { naam: "decimals", type: "number", standaard: "0", uitleg: "Aantal decimalen." },
+          { naam: "locale", type: "string", standaard: "\"nl-NL\"", uitleg: "Taal voor de opmaak." },
+          { naam: "prefix", type: "string", uitleg: "Tekst ervoor." },
+          { naam: "suffix", type: "string", uitleg: "Tekst erna." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "glitch-text": {
+    uitleg:
+      "Twee kleurlagen die kort uit elkaar schieten en weer samenvallen. Voor tech, gaming en alles met een randje.",
+    props: [
+      {
+        component: "GlitchText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "colors", type: "[string, string]", standaard: "[\"#22d3ee\", \"#f43f5e\"]", uitleg: "Kleuren van de twee lagen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "wave-text": {
+    uitleg:
+      "Letters die om de beurt omhoog deinen. Speels voor een knop, label of laadscherm. Puur CSS.",
+    props: [
+      {
+        component: "WaveText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "stagger", type: "number", standaard: "70", uitleg: "Tijd tussen letters in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "animated-underline": {
+    uitleg:
+      "Van links, vanuit het midden, of als markering achter de tekst. Puur CSS, voor navigatie en lopende tekst.",
+    props: [
+      {
+        component: "AnimatedUnderline",
+        rijen: [
+          { naam: "variant", type: "\"slide\" | \"center\" | \"highlight\"", standaard: "\"slide\"", uitleg: "Soort onderstreping." },
+          { naam: "color", type: "string", standaard: "\"currentColor\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "split-hover-text": {
+    uitleg:
+      "De letters springen bij hover omhoog en een tweede laag in accentkleur schuift erin. Voor menu's en grote links.",
+    props: [
+      {
+        component: "SplitHoverText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de tweede laag." },
+          { naam: "stagger", type: "number", standaard: "25", uitleg: "Tijd tussen letters in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "gradient-border-button": {
+    uitleg:
+      "Een donkere knop met een kleurrand die rondjes draait en bij hover feller wordt. Puur CSS.",
+    props: [
+      {
+        component: "GradientBorderButton",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#6366f1\", \"#ec4899\", \"#f59e0b\", \"#22d3ee\"]", uitleg: "Kleuren van de rand." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "fill-button": {
+    uitleg:
+      "De vulling groeit vanaf het punt waar je muis binnenkomt en loopt er ook zo weer uit.",
+    props: [
+      {
+        component: "FillButton",
+        rijen: [
+          { naam: "fill", type: "string", standaard: "\"#0a0a0a\"", uitleg: "Kleur van de vulling." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "loading-button": {
+    uitleg:
+      "Drie standen die soepel in elkaar overlopen: klaar, bezig met spinner en gelukt met vinkje. Mislukt het, dan schudt hij.",
+    props: [
+      {
+        component: "LoadingButton",
+        rijen: [
+          { naam: "onClick", type: "() => Promise<unknown> | void", uitleg: "De actie." },
+          { naam: "successText", type: "string", standaard: "\"Gelukt\"", uitleg: "Tekst bij succes." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "confetti-button": {
+    uitleg:
+      "Een kleine explosie confetti vanuit de knop zelf, voor het moment van succes. Geen afhankelijkheden.",
+    props: [
+      {
+        component: "ConfettiButton",
+        rijen: [
+          { naam: "colors", type: "string[]", uitleg: "Kleuren van de confetti." },
+          { naam: "pieces", type: "number", standaard: "28", uitleg: "Aantal snippers." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "glow-button": {
+    uitleg:
+      "Een neongloed eronder die bij hover opbloeit, met een fijne lichtrand bovenaan. Puur CSS.",
+    props: [
+      {
+        component: "GlowButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#8b5cf6\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "split-button": {
+    uitleg:
+      "Een hoofdactie met een pijltje voor de alternatieven, in een menu dat soepel openvouwt.",
+    props: [
+      {
+        component: "SplitButton",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Hoofdactie." },
+          { naam: "onClick", type: "() => void", uitleg: "Bij de hoofdactie." },
+          { naam: "options", type: "SplitButtonOptie[]", uitleg: "Alternatieven met label en onSelect." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "icon-button": {
+    uitleg:
+      "Een ronde iconenknop met tooltip bij hover of focus en een ring die oplicht. Altijd met een toegankelijke naam.",
+    props: [
+      {
+        component: "IconButton",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Naam en tooltip." },
+          { naam: "variant", type: "\"solid\" | \"outline\" | \"ghost\"", standaard: "\"outline\"", uitleg: "Stijl." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "infinite-cards": {
+    uitleg:
+      "Reviews, citaten of cases die eindeloos voorbij glijden, met vervaging aan de randen. Pauzeert bij hover.",
+    props: [
+      {
+        component: "InfiniteCards",
+        rijen: [
+          { naam: "items", type: "InfiniteCardItem[]", uitleg: "Kaarten: quote, name en title." },
+          { naam: "direction", type: "\"left\" | \"right\"", standaard: "\"left\"", uitleg: "Richting." },
+          { naam: "duration", type: "number", standaard: "40", uitleg: "Seconden per ronde." },
+          { naam: "pauseOnHover", type: "boolean", standaard: "true", uitleg: "Pauzeren bij hover." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "parallax-scroll": {
+    uitleg:
+      "Een raster waarvan de kolommen tijdens het scrollen elk op een eigen tempo bewegen. Voor portfolio's en moodboards.",
+    props: [
+      {
+        component: "ParallaxScroll",
+        rijen: [
+          { naam: "items", type: "ReactNode[]", uitleg: "De tegels." },
+          { naam: "strength", type: "number", standaard: "140", uitleg: "Maximale verschuiving in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "floating-icons": {
+    uitleg:
+      "Iconen of logo's die rond je content zweven, elk op een eigen ritme. Voor integraties en tech stacks. Puur CSS.",
+    props: [
+      {
+        component: "FloatingIcons",
+        rijen: [
+          { naam: "items", type: "ReactNode[]", uitleg: "De zwevende elementen." },
+          { naam: "radius", type: "number", standaard: "40", uitleg: "Straal van de ring in %." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "scroll-velocity-text": {
+    uitleg:
+      "Twee rijen tekst die rustig schuiven en versnellen als je harder scrolt, en dan weer uitlopen.",
+    props: [
+      {
+        component: "ScrollVelocityText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "baseVelocity", type: "number", standaard: "60", uitleg: "Basissnelheid in px/s." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "stagger-grid": {
+    uitleg:
+      "Een raster waarvan de kaarten na elkaar invliegen zodra het in beeld komt: zacht omhoog en uit de blur.",
+    props: [
+      {
+        component: "StaggerGrid",
+        rijen: [
+          { naam: "stagger", type: "number", standaard: "90", uitleg: "Tijd tussen kaarten in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hover-reveal-list": {
+    uitleg:
+      "Een redactionele lijst met cases of projecten; bij hover volgt een voorbeeldkaart je muis.",
+    props: [
+      {
+        component: "HoverRevealList",
+        rijen: [
+          { naam: "items", type: "HoverRevealItem[]", uitleg: "Regels: title, meta, image, color en href." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "floating-navbar": {
+    uitleg:
+      "Een zwevende navigatie die wegglijdt als je naar beneden scrolt en terugkomt als je omhoog scrolt.",
+    props: [
+      {
+        component: "FloatingNavbar",
+        rijen: [
+          { naam: "items", type: "FloatingNavItem[]", uitleg: "Links met label en href." },
+          { naam: "cta", type: "{ label: string; href: string }", uitleg: "Knop rechts." },
+          { naam: "target", type: "RefObject<HTMLElement | null>", uitleg: "Eigen scrollvak." },
+          { naam: "logo", type: "ReactNode", uitleg: "Logo." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "dropdown-menu": {
+    uitleg:
+      "Een menu dat soepel openvouwt, met iconen, sneltoetsen, lijnen en een rode actie. Volledig met het toetsenbord.",
+    props: [
+      {
+        component: "DropdownMenu",
+        rijen: [
+          { naam: "trigger", type: "ReactNode", uitleg: "Inhoud van de knop." },
+          { naam: "groups", type: "DropdownItem[][]", uitleg: "Groepen met items." },
+          { naam: "align", type: "\"start\" | \"end\"", standaard: "\"start\"", uitleg: "Uitlijning." },
+        ],
+      },
+    ],
+  },
+  "tooltip": {
+    uitleg:
+      "Boven, onder, links of rechts, met een kleine vertraging. Werkt bij hover én focus.",
+    props: [
+      {
+        component: "Tooltip",
+        rijen: [
+          { naam: "content", type: "ReactNode", uitleg: "Inhoud." },
+          { naam: "side", type: "\"top\" | \"bottom\" | \"left\" | \"right\"", standaard: "\"top\"", uitleg: "Kant." },
+          { naam: "delay", type: "number", standaard: "120", uitleg: "Vertraging in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "modal-dialog": {
+    uitleg:
+      "Opent met een zachte zoom; Esc of een klik ernaast sluit, de focus gaat netjes heen en terug.",
+    props: [
+      {
+        component: "ModalDialog",
+        rijen: [
+          { naam: "open", type: "boolean", uitleg: "Gecontroleerd open." },
+          { naam: "onOpenChange", type: "(open: boolean) => void", uitleg: "Bij openen en sluiten." },
+          { naam: "title", type: "ReactNode", uitleg: "Titel." },
+          { naam: "description", type: "ReactNode", uitleg: "Uitleg." },
+          { naam: "footer", type: "ReactNode", uitleg: "Knoppen onderaan." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "toast-stack": {
+    uitleg:
+      "Meldingen die rechtsonder stapelen en bij hover uitwaaieren, met een aftelbalkje. Met de hook useToasts.",
+    props: [
+      {
+        component: "ToastStack",
+        rijen: [
+          { naam: "toasts", type: "ToastItem[]", uitleg: "De meldingen (uit useToasts)." },
+          { naam: "onDismiss", type: "(id: number) => void", uitleg: "Sluiten." },
+          { naam: "duration", type: "number", standaard: "4500", uitleg: "Duur in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "stepper": {
+    uitleg:
+      "Afgeronde stappen krijgen een vinkje, de lijn vult zich mee en de huidige stap licht op. Klikbaar als je wilt.",
+    props: [
+      {
+        component: "Stepper",
+        rijen: [
+          { naam: "steps", type: "string[]", uitleg: "Namen van de stappen." },
+          { naam: "current", type: "number", uitleg: "Huidige stap, vanaf 0." },
+          { naam: "onStepClick", type: "(index: number) => void", uitleg: "Klikbare stappen." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "rating": {
+    uitleg:
+      "Sterren lichten op onder je muis, springen bij een klik en werken met pijltjestoetsen. Of alleen-lezen.",
+    props: [
+      {
+        component: "Rating",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Gecontroleerde waarde." },
+          { naam: "onChange", type: "(value: number) => void", uitleg: "Bij kiezen." },
+          { naam: "max", type: "number", standaard: "5", uitleg: "Aantal sterren." },
+          { naam: "readOnly", type: "boolean", standaard: "false", uitleg: "Alleen tonen." },
+          { naam: "size", type: "number", standaard: "28", uitleg: "Maat in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "otp-input": {
+    uitleg:
+      "Springt vanzelf door, plakken van de hele code werkt, Backspace gaat terug. Met code-aanvulling van je telefoon.",
+    props: [
+      {
+        component: "OtpInput",
+        rijen: [
+          { naam: "length", type: "number", standaard: "6", uitleg: "Aantal vakjes." },
+          { naam: "onChange", type: "(code: string) => void", uitleg: "Bij elke wijziging." },
+          { naam: "onComplete", type: "(code: string) => void", uitleg: "Als alles is ingevuld." },
+          { naam: "numeric", type: "boolean", standaard: "true", uitleg: "Alleen cijfers." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "file-upload": {
+    uitleg:
+      "De rand gaat lopen als je iets eroverheen sleept; gekozen bestanden komen in een lijst met soort en grootte.",
+    props: [
+      {
+        component: "FileUpload",
+        rijen: [
+          { naam: "onFiles", type: "(files: File[]) => void", uitleg: "Bij wijziging." },
+          { naam: "accept", type: "string", uitleg: "Toegestane soorten." },
+          { naam: "multiple", type: "boolean", standaard: "true", uitleg: "Meerdere bestanden." },
+          { naam: "maxSizeMb", type: "number", standaard: "10", uitleg: "Maximum per bestand." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "range-slider": {
+    uitleg:
+      "Gevulde baan, een greep die groeit en een ballon met de waarde. Op de echte range-input, dus toegankelijk.",
+    props: [
+      {
+        component: "RangeSlider",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Toegankelijke naam." },
+          { naam: "value", type: "number", uitleg: "Gecontroleerde waarde." },
+          { naam: "onValueChange", type: "(value: number) => void", uitleg: "Bij wijziging." },
+          { naam: "min", type: "number", standaard: "0", uitleg: "Minimum." },
+          { naam: "max", type: "number", standaard: "100", uitleg: "Maximum." },
+          { naam: "format", type: "(value: number) => string", uitleg: "Opmaak van de waarde." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "search-bar": {
+    uitleg:
+      "Licht op bij focus, toont meteen suggesties met de gezochte letters vet. Pijltjes, Enter en Esc werken.",
+    props: [
+      {
+        component: "SearchBar",
+        rijen: [
+          { naam: "suggestions", type: "string[]", uitleg: "Suggesties." },
+          { naam: "placeholder", type: "string", standaard: "\"Zoeken…\"", uitleg: "Plaatshouder." },
+          { naam: "onSelect", type: "(value: string) => void", uitleg: "Bij kiezen." },
+          { naam: "shortcut", type: "string", uitleg: "Sneltoets-hint." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "floating-input": {
+    uitleg:
+      "Het label begint in het veld en schuift bij focus of invoer naar boven. Met icoon, hulptekst en foutmelding.",
+    props: [
+      {
+        component: "FloatingInput",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Label." },
+          { naam: "icon", type: "ReactNode", uitleg: "Icoon." },
+          { naam: "hint", type: "string", uitleg: "Hulptekst." },
+          { naam: "error", type: "string", uitleg: "Foutmelding." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "choice-cards": {
+    uitleg:
+      "Keuzes met icoon, titel en uitleg in plaats van rondjes; één of meerdere tegelijk, toegankelijk.",
+    props: [
+      {
+        component: "ChoiceCards",
+        rijen: [
+          { naam: "options", type: "ChoiceOption[]", uitleg: "Keuzes: value, title, description en icon." },
+          { naam: "multiple", type: "boolean", standaard: "false", uitleg: "Meerdere tegelijk." },
+          { naam: "onChange", type: "(values: string[]) => void", uitleg: "Bij wijziging." },
+          { naam: "label", type: "string", uitleg: "Toegankelijke naam." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hero-section": {
+    uitleg:
+      "Label, kop met een woord in kleur, uitleg, twee knoppen, social proof en een productvenster van pure CSS.",
+    props: [
+      {
+        component: "HeroSection",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "highlight", type: "string", uitleg: "Stuk in kleur." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "primary", type: "{ label: string; href: string }", uitleg: "Hoofdknop." },
+          { naam: "secondary", type: "{ label: string; href: string }", uitleg: "Tweede knop." },
+          { naam: "badge", type: "string", uitleg: "Label." },
+          { naam: "proof", type: "string", uitleg: "Social proof." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "pricing-table": {
+    uitleg:
+      "De bedragen wisselen soepel bij maand of jaar en één pakket is uitgelicht. Van één tot vier kolommen.",
+    props: [
+      {
+        component: "PricingTable",
+        rijen: [
+          { naam: "tiers", type: "PricingTier[]", uitleg: "Pakketten: name, monthly, yearly, features, cta." },
+          { naam: "currency", type: "string", standaard: "\"€\"", uitleg: "Valuta." },
+          { naam: "yearlyNote", type: "string", standaard: "\"2 maanden gratis\"", uitleg: "Label bij jaarlijks." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "feature-grid": {
+    uitleg:
+      "Kop en een raster van kenmerken met icoon, titel en tekst; de eerste groot uitgelicht.",
+    props: [
+      {
+        component: "FeatureGrid",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "eyebrow", type: "string", uitleg: "Label erboven." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "features", type: "FeatureGridItem[]", uitleg: "Kenmerken." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "cta-section": {
+    uitleg:
+      "Een diep vlak met een gloed van kleur, een raster, een stevige kop en twee knoppen.",
+    props: [
+      {
+        component: "CtaSection",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "primary", type: "{ label: string; href: string }", uitleg: "Hoofdknop." },
+          { naam: "secondary", type: "{ label: string; href: string }", uitleg: "Tweede knop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "logo-cloud": {
+    uitleg:
+      "Een raster van klantlogo's, rustig grijs en in kleur bij hover. Afbeeldingen of tekst-woordmerken.",
+    props: [
+      {
+        component: "LogoCloud",
+        rijen: [
+          { naam: "logos", type: "LogoCloudItem[]", uitleg: "Logo's: name en src." },
+          { naam: "title", type: "string", standaard: "\"Vertrouwd door groeiende merken\"", uitleg: "Kop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "stats-section": {
+    uitleg:
+      "Groot getal, label en toelichting, gescheiden door fijne lijnen. Combineer met NumberTicker voor beweging.",
+    props: [
+      {
+        component: "StatsSection",
+        rijen: [
+          { naam: "stats", type: "StatItem[]", uitleg: "Cijfers: value, label en note." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "newsletter-section": {
+    uitleg:
+      "Veld en knop in één pil, een korte belofte en een nette bevestiging. Koppel je eigen mailtool.",
+    props: [
+      {
+        component: "NewsletterSection",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Kop." },
+          { naam: "subtitle", type: "string", uitleg: "Uitleg." },
+          { naam: "onSubscribe", type: "(email: string) => Promise<unknown> | void", uitleg: "Aanmelden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "footer-section": {
+    uitleg:
+      "Merk en korte zin, kolommen met links en een onderbalk met copyright en juridische links.",
+    props: [
+      {
+        component: "FooterSection",
+        rijen: [
+          { naam: "brand", type: "ReactNode", uitleg: "Merk." },
+          { naam: "tagline", type: "string", uitleg: "Korte zin." },
+          { naam: "columns", type: "FooterColumn[]", uitleg: "Kolommen met links." },
+          { naam: "legal", type: "{ label: string; href: string }[]", uitleg: "Juridische links." },
+          { naam: "copyright", type: "string", uitleg: "Copyright-regel." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "mesh-gradient": {
+    uitleg:
+      "Vier zachte kleurvlekken die traag door elkaar drijven, met een vleugje filmkorrel erover: de rijke, levende achtergrond van moderne productsites. Puur CSS, staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "MeshGradient",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#6366f1\", \"#ec4899\", \"#22d3ee\", \"#f59e0b\"]", uitleg: "Tot vier kleuren voor de vlekken." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid: 2 is twee keer zo snel." },
+          { naam: "grain", type: "boolean", standaard: "true", uitleg: "Filmkorrel over het verloop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "command-palette": {
+    uitleg:
+      "Zoeken in groepen opdrachten, kiezen met de pijltjes, Enter om uit te voeren en Esc om te sluiten. Opent met ⌘K of Ctrl+K, of staat vast in de pagina met inline. Toegankelijk als combobox met listbox.",
+    props: [
+      {
+        component: "CommandPalette",
+        rijen: [
+          { naam: "groups", type: "CommandGroup[]", uitleg: "Groepen met opdrachten (label, icon, shortcut, onSelect)." },
+          { naam: "open", type: "boolean", uitleg: "Gecontroleerd open of dicht." },
+          { naam: "onOpenChange", type: "(open: boolean) => void", uitleg: "Bij openen of sluiten." },
+          { naam: "inline", type: "boolean", standaard: "false", uitleg: "Altijd zichtbaar, zonder overlay." },
+          { naam: "placeholder", type: "string", standaard: "\"Zoek een opdracht…\"", uitleg: "Tekst in het zoekveld." },
+          { naam: "className", type: "string", uitleg: "Extra klassen voor het paneel." },
+        ],
+      },
+    ],
+  },
+  "stat-card": {
+    uitleg:
+      "Label, getal, verschil in groen of rood en een vloeiende sparkline die zichzelf tekent. Geef een reeks getallen mee; de lijn schaalt mee. Puur SVG en CSS, ook als servercomponent.",
+    props: [
+      {
+        component: "StatCard",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Wat het getal is." },
+          { naam: "value", type: "ReactNode", uitleg: "Het getal, al opgemaakt (of een NumberTicker)." },
+          { naam: "delta", type: "number", uitleg: "Verschil in procent, bijvoorbeeld 12.4 of -3." },
+          { naam: "deltaLabel", type: "string", standaard: "\"t.o.v. vorige periode\"", uitleg: "Tekst onder het verschil." },
+          { naam: "data", type: "number[]", uitleg: "De reeks voor de sparkline." },
+          { naam: "color", type: "string", standaard: "\"#10b981\"", uitleg: "Kleur van de lijn." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "letter-pull-up": {
+    uitleg:
+      "Elke letter schuift van onder een rand omhoog zodra de kop in beeld komt. Woorden breken netjes af en schermlezers horen de hele zin in één keer. Bij beweging verminderen staat de tekst er meteen.",
+    props: [
+      {
+        component: "LetterPullUp",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "stagger", type: "number", standaard: "28", uitleg: "Tijd tussen twee letters in ms." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Wachttijd in ms na in beeld komen." },
+          { naam: "as", type: "\"h1\" | \"h2\" | \"h3\" | \"p\"", standaard: "\"h1\"", uitleg: "Het element." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "reveal-card": {
+    uitleg:
+      "Een kaart met een tweede laag die als een cirkel openvouwt vanaf de plek waar je muis binnenkomt. Voor een voor en na, een prijs achter een teaser of extra uitleg. Werkt ook met het toetsenbord.",
+    props: [
+      {
+        component: "RevealCard",
+        rijen: [
+          { naam: "base", type: "ReactNode", uitleg: "De laag die je eerst ziet." },
+          { naam: "reveal", type: "ReactNode", uitleg: "De laag die openvouwt." },
+          { naam: "duration", type: "number", standaard: "700", uitleg: "Duur van het openvouwen in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "starfield": {
+    uitleg:
+      "Sterren die vanuit het midden op je af komen, alsof je door de ruimte reist; bij hover gaat het even op warpsnelheid. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "Starfield",
+        rijen: [
+          { naam: "count", type: "number", standaard: "420", uitleg: "Aantal sterren." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Basissnelheid." },
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur van de sterren." },
+          { naam: "warpOnHover", type: "boolean", standaard: "true", uitleg: "Versnel bij hover." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "animated-tabs": {
+    uitleg:
+      "Een pil die soepel naar de gekozen tab glijdt en panelen die zacht invloeien. Volledig toegankelijk: pijltjestoetsen, Home en End en de juiste ARIA-rollen.",
+    props: [
+      {
+        component: "AnimatedTabs",
+        rijen: [
+          { naam: "tabs", type: "AnimatedTab[]", uitleg: "De tabs: id, label en content." },
+          { naam: "defaultTab", type: "string", uitleg: "De tab die eerst open staat." },
+          { naam: "onChange", type: "(id: string) => void", uitleg: "Bij het wisselen van tab." },
+          { naam: "listClassName", type: "string", uitleg: "Klassen voor de rij met tabs." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "toggle-switch": {
+    uitleg:
+      "Een knop die verend overschiet, een kleur die meeloopt en optioneel iconen in de knop. Toegankelijk als role=\"switch\", met of zonder eigen state.",
+    props: [
+      {
+        component: "ToggleSwitch",
+        rijen: [
+          { naam: "checked", type: "boolean", uitleg: "Gecontroleerde stand." },
+          { naam: "defaultChecked", type: "boolean", standaard: "false", uitleg: "Beginstand zonder eigen state." },
+          { naam: "onCheckedChange", type: "(checked: boolean) => void", uitleg: "Bij omzetten." },
+          { naam: "label", type: "string", uitleg: "Toegankelijke naam." },
+          { naam: "size", type: "\"sm\" | \"md\" | \"lg\"", standaard: "\"md\"", uitleg: "Maat." },
+          { naam: "color", type: "string", standaard: "\"#10b981\"", uitleg: "Kleur als hij aan staat." },
+          { naam: "icons", type: "[ReactNode, ReactNode]", uitleg: "Inhoud van de knop: uit en aan." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "countdown": {
+    uitleg:
+      "Vier tegels (dagen, uren, minuten, seconden) waarin elk nieuw cijfer zacht op zijn plek valt. Voor lanceringen, acties en webinars; roept onComplete aan als de tijd om is.",
+    props: [
+      {
+        component: "Countdown",
+        rijen: [
+          { naam: "target", type: "Date | string | number", uitleg: "Het moment waar naartoe wordt geteld." },
+          { naam: "labels", type: "[string, string, string, string]", standaard: "[\"dagen\", \"uren\", \"minuten\", \"seconden\"]", uitleg: "De vier labels." },
+          { naam: "onComplete", type: "() => void", uitleg: "Eén keer aangeroepen als de tijd om is." },
+          { naam: "tileClassName", type: "string", uitleg: "Klassen per tegel." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "wavy-background": {
+    uitleg:
+      "Lagen zachte golven die traag over elkaar heen deinen, getekend op één canvas. Scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen. Zet je content er gewoon in.",
+    props: [
+      {
+        component: "WavyBackground",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#38bdf8\", \"#818cf8\", \"#c084fc\", \"#e879f9\", \"#22d3ee\"]", uitleg: "Kleur per golf." },
+          { naam: "waveWidth", type: "number", standaard: "50", uitleg: "Dikte van een golf in px." },
+          { naam: "blur", type: "number", standaard: "10", uitleg: "Vervaging in px." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid." },
+          { naam: "waveOpacity", type: "number", standaard: "0.5", uitleg: "Doorzichtigheid, van 0 tot 1." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "flip-card": {
+    uitleg:
+      "Draait in 3D om: bij hover met de muis, met een tik op telefoon en met Enter of spatie op het toetsenbord. Geef de kaart een vaste maat via className.",
+    props: [
+      {
+        component: "FlipCard",
+        rijen: [
+          { naam: "front", type: "ReactNode", uitleg: "De voorkant." },
+          { naam: "back", type: "ReactNode", uitleg: "De achterkant." },
+          { naam: "flipOnHover", type: "boolean", standaard: "true", uitleg: "Draai bij hover met de muis." },
+          { naam: "direction", type: "\"horizontal\" | \"vertical\"", standaard: "\"horizontal\"", uitleg: "Om welke as hij draait." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "timeline": {
+    uitleg:
+      "De lijn vult zich terwijl je scrolt en elk punt licht op zodra je erlangs komt. Werkt in de pagina én in een eigen scrollvak. Voor roadmaps, werkwijzen en ons verhaal.",
+    props: [
+      {
+        component: "Timeline",
+        rijen: [
+          { naam: "items", type: "TimelineItem[]", uitleg: "De stappen: date, title en text." },
+          { naam: "color", type: "string", standaard: "\"#a855f7\"", uitleg: "Kleur van de lijn en de punten." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "gradient-text": {
+    uitleg:
+      "Tekst met een kleurverloop dat traag door de letters stroomt. Werkt op elk element en blijft gewone, selecteerbare tekst. Staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "GradientText",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: "[\"#6366f1\", \"#ec4899\", \"#f59e0b\", \"#22d3ee\"]", uitleg: "De kleuren van het verloop." },
+          { naam: "duration", type: "number", standaard: "6", uitleg: "Seconden per golf." },
+          { naam: "as", type: "\"span\" | \"h1\" | \"h2\" | \"h3\" | \"p\"", standaard: "\"span\"", uitleg: "Het element." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "pulse-button": {
+    uitleg:
+      "Twee ringen die rustig uitdijen en een zachte gloed eronder: je belangrijkste knop valt op zonder te knipperen. Kleur instelbaar, puur CSS en stil bij beweging verminderen.",
+    props: [
+      {
+        component: "PulseButton",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#f97316\"", uitleg: "Kleur van de knop en de ringen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "team-card": {
+    uitleg:
+      "Avatar met een ring van kleurlicht die bij hover gaat draaien, naam, rol, korte bio en links. Zonder foto worden het initialen. Voor teams, sprekers en over-ons-pagina's.",
+    props: [
+      {
+        component: "TeamCard",
+        rijen: [
+          { naam: "name", type: "string", uitleg: "Naam." },
+          { naam: "role", type: "string", uitleg: "Rol of functie." },
+          { naam: "bio", type: "string", uitleg: "Korte bio." },
+          { naam: "image", type: "string", uitleg: "Foto (url); anders initialen." },
+          { naam: "color", type: "string", standaard: "\"#f59e0b\"", uitleg: "Kleur van de ring en de gloed." },
+          { naam: "links", type: "TeamCardLink[]", standaard: "[]", uitleg: "Links met label, href en icon." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "accordion": {
+    uitleg:
+      "Openvouwen tot precies de hoogte van de inhoud, zonder vaste maxima, met een plus die een min wordt. Eén tegelijk open of meerdere; toegankelijk met de juiste ARIA en het toetsenbord.",
+    props: [
+      {
+        component: "Accordion",
+        rijen: [
+          { naam: "items", type: "AccordionItem[]", uitleg: "De items: id, title en content." },
+          { naam: "type", type: "\"single\" | \"multiple\"", standaard: "\"single\"", uitleg: "Eén of meerdere tegelijk open." },
+          { naam: "defaultOpen", type: "string[]", standaard: "[]", uitleg: "Welke items eerst open staan." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "dot-pattern": {
+    uitleg:
+      "Een SVG-patroon van stippen dat naar de randen vervaagt, met optioneel een zachte gloed in het midden. Scherp op elk scherm, zonder JavaScript en zonder plaatjes.",
+    props: [
+      {
+        component: "DotPattern",
+        rijen: [
+          { naam: "gap", type: "number", standaard: "18", uitleg: "Afstand tussen de stippen in px." },
+          { naam: "radius", type: "number", standaard: "1", uitleg: "Straal van een stip in px." },
+          { naam: "fade", type: "boolean", standaard: "true", uitleg: "Vervaag naar de randen." },
+          { naam: "glow", type: "string", uitleg: "Kleur van de gloed in het midden." },
+          { naam: "dotClassName", type: "string", uitleg: "Klassen voor de stippen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "arrow-button": {
+    uitleg:
+      "Een rond pijlvlak dat bij hover uitgroeit tot de hele knop, terwijl de tekst van kleur wisselt en de pijl doorschiet. Puur CSS; als <button>, of als link met href.",
+    props: [
+      {
+        component: "ArrowButton",
+        rijen: [
+          { naam: "variant", type: "\"dark\" | \"light\"", standaard: "\"dark\"", uitleg: "Donker of licht." },
+          { naam: "href", type: "string", uitleg: "Maakt er een link van." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "spotlight-text": {
+    uitleg:
+      "Een grote, ingetogen kop die oplicht waar je muis is. Zonder muis zwerft het licht vanzelf rustig heen en weer.",
+    props: [
+      {
+        component: "SpotlightText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst." },
+          { naam: "radius", type: "number", standaard: "160", uitleg: "Straal van de lichtbundel in px." },
+          { naam: "highlightClassName", type: "string", uitleg: "Klassen voor de opgelichte tekst." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "avatar-stack": {
+    uitleg:
+      "Overlappende avatars die bij hover uit elkaar waaieren, met de naam als tooltip en een +n-bolletje voor de rest. Voor social proof bij je CTA of het team in een kaart. Puur CSS.",
+    props: [
+      {
+        component: "AvatarStack",
+        rijen: [
+          { naam: "people", type: "AvatarPersoon[]", uitleg: "Mensen: name, src en color." },
+          { naam: "max", type: "number", standaard: "5", uitleg: "Hoeveel er zichtbaar zijn." },
+          { naam: "size", type: "number", standaard: "44", uitleg: "Doorsnede in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "copy-button": {
+    uitleg:
+      "Kopieert tekst naar het klembord; het icoon morpht naar een vinkje en schermlezers horen Gekopieerd. Voor installatieregels, kortingscodes en API-sleutels.",
+    props: [
+      {
+        component: "CopyButton",
+        rijen: [
+          { naam: "value", type: "string", uitleg: "De tekst die gekopieerd wordt." },
+          { naam: "label", type: "string", uitleg: "Tekst naast het icoon." },
+          { naam: "copiedLabel", type: "string", standaard: "\"Gekopieerd\"", uitleg: "Tekst na het kopiëren." },
+          { naam: "onCopy", type: "(value: string) => void", uitleg: "Na kopiëren." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "scroll-progress": {
+    uitleg:
+      "Een dunne balk met een gloed aan de kop die meeloopt met hoe ver je gelezen hebt. Volgt de pagina of een eigen scrollvak.",
+    props: [
+      {
+        component: "ScrollProgress",
+        rijen: [
+          { naam: "target", type: "RefObject<HTMLElement | null>", uitleg: "Een eigen scrollvak; anders de pagina." },
+          { naam: "colors", type: "string[]", standaard: "[\"#38bdf8\", \"#818cf8\", \"#e879f9\"]", uitleg: "Kleuren van de balk." },
+          { naam: "height", type: "number", standaard: "3", uitleg: "Dikte in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "sparkles": {
+    uitleg:
+      "Honderden deeltjes die fonkelen en opstijgen, getekend op één canvas in plaats van honderden elementen. Scherp op elk scherm, pauzeert buiten beeld en staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "Sparkles",
+        rijen: [
+          { naam: "density", type: "number", standaard: "0.5", uitleg: "Deeltjes per 1.000 px²." },
+          { naam: "color", type: "string", standaard: '"#ffffff"', uitleg: "Kleur van de deeltjes." },
+          { naam: "minSize", type: "number", standaard: "0.4", uitleg: "Kleinste straal in px." },
+          { naam: "maxSize", type: "number", standaard: "1.5", uitleg: "Grootste straal in px." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid van opstijgen en fonkelen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "retro-grid": {
+    uitleg:
+      "Een synthwave-vloer die eindeloos naar je toe rolt, met een lichtende horizon in je eigen kleur. Puur CSS; zet je content er gewoon in.",
+    props: [
+      {
+        component: "RetroGrid",
+        rijen: [
+          { naam: "angle", type: "number", standaard: "72", uitleg: "Kanteling van de vloer in graden." },
+          { naam: "cellSize", type: "number", standaard: "56", uitleg: "Grootte van een rastervak in px." },
+          { naam: "glow", type: "string", standaard: '"#ec4899"', uitleg: "Kleur van de horizon." },
+          { naam: "speed", type: "number", standaard: "1.4", uitleg: "Seconden per vak; lager is sneller." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "light-beams": {
+    uitleg:
+      "Stralen die elk op hun eigen tempo langs de lijnen van een raster vallen, met een zachte gloed. Een technische, levende achtergrond voor je product. Puur CSS.",
+    props: [
+      {
+        component: "LightBeams",
+        rijen: [
+          { naam: "count", type: "number", standaard: "8", uitleg: "Aantal stralen." },
+          { naam: "color", type: "string", standaard: '"#22d3ee"', uitleg: "Kleur van de stralen." },
+          { naam: "duration", type: "number", standaard: "6", uitleg: "Gemiddelde duur van een val in seconden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "glow-card": {
+    uitleg:
+      "Een rand van kleurlicht die rond blijft draaien, met een zachte halo erachter die bij hover opgloeit. Perfect om je populairste pakket uit te lichten. Puur CSS.",
+    props: [
+      {
+        component: "GlowCard",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: '["#6366f1", "#ec4899", "#f59e0b", "#22d3ee"]', uitleg: "Kleuren van het licht." },
+          { naam: "duration", type: "number", standaard: "6", uitleg: "Seconden per rondje." },
+          { naam: "contentClassName", type: "string", uitleg: "Klassen voor het binnenvlak." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "card-stack": {
+    uitleg:
+      "Kaarten op een stapel; telkens schuift de voorste soepel achteraan en komt de volgende in beeld. Voor updates, reviews of kenmerken. Stopt zolang de muis erop staat.",
+    props: [
+      {
+        component: "CardStack",
+        rijen: [
+          { naam: "items", type: "React.ReactNode[]", uitleg: "De kaarten, van voor naar achter (verplicht)." },
+          { naam: "interval", type: "number", standaard: "3200", uitleg: "Tijd per kaart in ms." },
+          { naam: "offset", type: "number", standaard: "14", uitleg: "Afstand tussen de kaarten in px." },
+          { naam: "scaleStep", type: "number", standaard: "0.06", uitleg: "Hoeveel kleiner elke kaart erachter is." },
+          { naam: "cardClassName", type: "string", uitleg: "Klassen voor elke kaart." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "bento-grid": {
+    uitleg:
+      "Kaarten van verschillende maten, elk met een eigen beeld of stukje interface als achtergrond. Bij hover zoomt het beeld in, schuift de tekst omhoog en verschijnt de link.",
+    props: [
+      { component: "BentoGrid", rijen: [KLASSE] },
+      {
+        component: "BentoCard",
+        rijen: [
+          { naam: "name", type: "string", uitleg: "Titel van de kaart (verplicht)." },
+          { naam: "description", type: "string", uitleg: "Korte uitleg (verplicht)." },
+          { naam: "icon", type: "React.ReactNode", uitleg: "Icoon boven de titel." },
+          { naam: "background", type: "React.ReactNode", uitleg: "Achtergrond: een beeld of stukje interface." },
+          { naam: "href", type: "string", uitleg: "Link van de kaart." },
+          { naam: "cta", type: "string", standaard: '"Meer weten"', uitleg: "Tekst van de link." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "blur-reveal": {
+    uitleg:
+      "Zodra de tekst in beeld komt, wordt elk woord na elkaar scherp terwijl het omhoog schuift. Zonder JavaScript of met beweging verminderen staat de tekst er gewoon.",
+    props: [
+      {
+        component: "BlurReveal",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst die verschijnt (verplicht)." },
+          { naam: "as", type: "React.ElementType", standaard: '"p"', uitleg: "Het element, bijvoorbeeld \"h2\"." },
+          { naam: "stagger", type: "number", standaard: "70", uitleg: "Tijd tussen twee woorden in ms." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Wachttijd voor het eerste woord in ms." },
+          { naam: "wordClassName", type: "string", uitleg: "Klassen voor elk woord." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "scramble-text": {
+    uitleg:
+      "Willekeurige tekens die één voor één op hun plek vallen, zodra de tekst in beeld komt of telkens bij hover. Schermlezers lezen meteen de echte tekst.",
+    props: [
+      {
+        component: "ScrambleText",
+        rijen: [
+          { naam: "text", type: "string", uitleg: "De tekst die tevoorschijn komt (verplicht)." },
+          { naam: "duration", type: "number", standaard: "1200", uitleg: "Duur van het ontcijferen in ms." },
+          { naam: "trigger", type: '"view" | "hover"', standaard: '"view"', uitleg: "Bij in beeld komen of bij hover." },
+          { naam: "characters", type: "string", uitleg: "Tekens waaruit de ruis bestaat." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "highlight-text": {
+    uitleg:
+      "Zodra het woord in beeld komt, trekt er een markering overheen, ook netjes over meerdere regels. Voor dat ene woord in je kop dat ertoe doet.",
+    props: [
+      {
+        component: "HighlightText",
+        rijen: [
+          { naam: "color", type: "string", standaard: '"rgb(250 204 21 / 0.55)"', uitleg: "Kleur van de markering." },
+          { naam: "duration", type: "number", standaard: "900", uitleg: "Duur van het trekken in ms." },
+          { naam: "delay", type: "number", standaard: "150", uitleg: "Wachttijd nadat het woord in beeld kwam, in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "ripple-button": {
+    uitleg:
+      "Een kring van licht die uitdijt vanaf de plek waar je klikt of tikt, met een zachte druk. Werkt met muis, touch en toetsenbord.",
+    props: [
+      {
+        component: "RippleButton",
+        rijen: [
+          { naam: "rippleColor", type: "string", standaard: '"rgb(255 255 255 / 0.45)"', uitleg: "Kleur van de kring." },
+          { naam: "duration", type: "number", standaard: "650", uitleg: "Duur van de kring in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "halo-button": {
+    uitleg:
+      "Een lichtrand die rond blijft draaien en een halo die bij hover opgloeit: voor die ene actie die niemand mag missen. Puur CSS.",
+    props: [
+      {
+        component: "HaloButton",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: '["#a855f7", "#22d3ee", "#f472b6"]', uitleg: "Kleuren van de lichtrand." },
+          { naam: "duration", type: "number", standaard: "3", uitleg: "Seconden per rondje." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "compare-slider": {
+    uitleg:
+      "Sleep de greep of gebruik de pijltjestoetsen om twee versies te vergelijken: een redesign, een bewerkte foto of twee ontwerpen. Met muis, touch en toetsenbord.",
+    props: [
+      {
+        component: "CompareSlider",
+        rijen: [
+          { naam: "before", type: "React.ReactNode", uitleg: "Het voor-beeld (verplicht)." },
+          { naam: "after", type: "React.ReactNode", uitleg: "Het na-beeld (verplicht)." },
+          { naam: "initial", type: "number", standaard: "50", uitleg: "Startpositie in procent." },
+          { naam: "beforeLabel", type: "string", standaard: '"Voor"', uitleg: "Label linksboven." },
+          { naam: "afterLabel", type: "string", standaard: '"Na"', uitleg: "Label rechtsboven." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "aurora": {
+    uitleg:
+      "Vervaagde kleurvlakken die elk op hun eigen tempo rond drijven, met een zachte overgang naar je pagina. Puur CSS, dus ook bruikbaar in een servercomponent.",
+    props: [
+      {
+        component: "Aurora",
+        rijen: [
+          { naam: "colors", type: "string[]", standaard: '["#6366f1", "#a855f7", "#22d3ee", "#ec4899"]', uitleg: "Kleuren van het licht, elke CSS-kleur." },
+          { naam: "speed", type: "number", standaard: "20", uitleg: "Seconden per beweging. Hoger is rustiger." },
+          { naam: "intensity", type: "number", standaard: "0.55", uitleg: "Sterkte van het licht, van 0 tot 1." },
+          { naam: "fade", type: "boolean", standaard: "true", uitleg: "Laat het licht naar onderen toe weglopen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "meteors": {
+    uitleg:
+      "Meteoren met een gloeiende kop en een staart die vervaagt. De posities liggen vast, dus server en browser renderen precies hetzelfde. Op zijn mooist op een donker vlak.",
+    props: [
+      {
+        component: "Meteors",
+        rijen: [
+          { naam: "count", type: "number", standaard: "18", uitleg: "Aantal meteoren." },
+          { naam: "angle", type: "number", standaard: "145", uitleg: "Richting van de val in graden: 0 is naar rechts, 90 recht naar beneden." },
+          { naam: "tail", type: "number", standaard: "120", uitleg: "Lengte van de staart in px." },
+          { naam: "color", type: "string", standaard: '"#ffffff"', uitleg: "Kleur van de meteoren." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "grid-spotlight": {
+    uitleg:
+      "Een rasterachtergrond met een gekleurde lichtbundel die je muis volgt. Zonder muis dwaalt het licht rustig over het vlak. Eén animatielus, en alleen zolang het raster in beeld is.",
+    props: [
+      {
+        component: "GridSpotlight",
+        rijen: [
+          { naam: "cellSize", type: "number", standaard: "44", uitleg: "Grootte van een rastervak in px." },
+          { naam: "color", type: "string", standaard: '"56 189 248"', uitleg: 'Kleur van het licht als "r g b".' },
+          { naam: "radius", type: "number", standaard: "260", uitleg: "Straal van de lichtbundel in px." },
+          { naam: "drift", type: "boolean", standaard: "true", uitleg: "Laat het licht vanzelf bewegen als de muis er niet is." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "spotlight-card": {
+    uitleg:
+      "Een zachte lichtvlek volgt je muis over het oppervlak, en de rand kleurt op dezelfde plek mee. Werkt met elke inhoud; op touch blijft de kaart gewoon rustig.",
+    props: [
+      {
+        component: "SpotlightCard",
+        rijen: [
+          { naam: "color", type: "string", standaard: '"99 102 241"', uitleg: 'Kleur van het licht als "r g b".' },
+          { naam: "radius", type: "number", standaard: "340", uitleg: "Straal van de lichtvlek in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "border-beam": {
+    uitleg:
+      "Een komeet van licht die eindeloos rond de rand loopt, met een zachte gloed. Neemt de afronding van de ouder vanzelf over; zet er twee in met een vertraging voor een dubbele straal.",
+    props: [
+      {
+        component: "BorderBeam",
+        rijen: [
+          { naam: "duration", type: "number", standaard: "6", uitleg: "Seconden per rondje." },
+          { naam: "size", type: "number", standaard: "70", uitleg: "Lengte van de straal in graden." },
+          { naam: "colorFrom", type: "string", standaard: '"#ec4899"', uitleg: "Kleur aan het begin van de straal." },
+          { naam: "colorTo", type: "string", standaard: '"#a855f7"', uitleg: "Kleur van de kop van de straal." },
+          { naam: "borderWidth", type: "number", standaard: "1.5", uitleg: "Dikte van de rand in px." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Vertraging in seconden; negatief om halverwege te beginnen." },
+          { naam: "reverse", type: "boolean", standaard: "false", uitleg: "Laat de straal de andere kant op lopen." },
+          { naam: "glow", type: "boolean", standaard: "true", uitleg: "Zachte gloed rond de straal." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "tilt-card": {
+    uitleg:
+      "De kaart kantelt soepel mee met je muis en een glans volgt het licht. Met TiltCardItem laat je onderdelen op verschillende hoogtes boven de kaart zweven, voor echte diepte.",
+    props: [
+      {
+        component: "TiltCard",
+        rijen: [
+          { naam: "maxTilt", type: "number", standaard: "10", uitleg: "Maximale kanteling in graden, aan de rand van de kaart." },
+          { naam: "scale", type: "number", standaard: "1.03", uitleg: "Hoeveel de kaart groeit onder de muis." },
+          { naam: "glare", type: "boolean", standaard: "true", uitleg: "Glans die het licht volgt." },
+          { naam: "containerClassName", type: "string", uitleg: "Klassen voor de buitenste laag met het perspectief." },
+          KLASSE,
+        ],
+      },
+      {
+        component: "TiltCardItem",
+        rijen: [
+          { naam: "depth", type: "number", standaard: "30", uitleg: "Hoe ver het onderdeel boven de kaart zweeft, in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "text-shimmer": {
+    uitleg:
+      "Voor koppen die glanzen of een AI die aan het nadenken is. Puur CSS; de kleuren volgen licht en donker vanzelf en je kiest zelf het element.",
+    props: [
+      {
+        component: "TextShimmer",
+        rijen: [
+          { naam: "as", type: "React.ElementType", standaard: '"span"', uitleg: 'Het element dat gerenderd wordt, bijvoorbeeld "h2".' },
+          { naam: "duration", type: "number", standaard: "2.4", uitleg: "Seconden per glans." },
+          { naam: "spread", type: "number", standaard: "12", uitleg: "Breedte van de glans, in procent van de tekst." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "number-ticker": {
+    uitleg:
+      "Telt op met een zachte uitloop en de opmaak van je taal (1.284.000 in het Nederlands). Schermlezers horen meteen het eindgetal.",
+    props: [
+      {
+        component: "NumberTicker",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Het getal waar de teller op eindigt (verplicht)." },
+          { naam: "from", type: "number", standaard: "0", uitleg: "Het getal waar de teller begint." },
+          { naam: "duration", type: "number", standaard: "2000", uitleg: "Duur van het optellen in ms." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Wachttijd in ms nadat het getal in beeld kwam." },
+          { naam: "decimals", type: "number", standaard: "0", uitleg: "Aantal decimalen." },
+          { naam: "locale", type: "string", standaard: '"nl-NL"', uitleg: "Taal voor de opmaak." },
+          { naam: "prefix", type: "string", uitleg: 'Tekst voor het getal, bijvoorbeeld "€ ".' },
+          { naam: "suffix", type: "string", uitleg: 'Tekst na het getal, bijvoorbeeld "%".' },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "word-rotate": {
+    uitleg:
+      "Het oude woord glijdt omhoog en vervaagt, het nieuwe komt van onderen scherp in beeld. De breedte groeit of krimpt soepel mee, zodat de zin eromheen nooit verspringt.",
+    props: [
+      {
+        component: "WordRotate",
+        rijen: [
+          { naam: "words", type: "string[]", uitleg: "De woorden die elkaar afwisselen (verplicht)." },
+          { naam: "interval", type: "number", standaard: "2600", uitleg: "Tijd per woord in ms." },
+          { naam: "wordClassName", type: "string", uitleg: "Klassen voor elk woord, bijvoorbeeld een kleurverloop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "typewriter": {
+    uitleg:
+      "Zinnen verschijnen letter voor letter en verdwijnen weer. Het tempo wisselt een beetje zodat het echt voelt, en de cursor knippert alleen als er niet getypt wordt.",
+    props: [
+      {
+        component: "Typewriter",
+        rijen: [
+          { naam: "words", type: "string[]", uitleg: "De zinnen die na elkaar getypt worden (verplicht)." },
+          { naam: "typeSpeed", type: "number", standaard: "70", uitleg: "Gemiddelde tijd per letter bij het typen, in ms." },
+          { naam: "deleteSpeed", type: "number", standaard: "35", uitleg: "Tijd per letter bij het wissen, in ms." },
+          { naam: "pause", type: "number", standaard: "1800", uitleg: "Hoe lang een hele zin blijft staan, in ms." },
+          { naam: "loop", type: "boolean", standaard: "true", uitleg: "Na de laatste zin opnieuw beginnen." },
+          { naam: "cursorClassName", type: "string", uitleg: "Klassen voor de cursor." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "shimmer-button": {
+    uitleg:
+      "Een donkere knop met een glanzende bovenrand, een lichtflits die er regelmatig overheen trekt en een gekleurde gloed bij hover. Puur CSS.",
+    props: [
+      {
+        component: "ShimmerButton",
+        rijen: [
+          { naam: "shimmerColor", type: "string", standaard: '"#ffffff"', uitleg: "Kleur van de lichtflits." },
+          { naam: "shimmerDuration", type: "number", standaard: "3", uitleg: "Seconden tussen twee flitsen." },
+          { naam: "background", type: "string", uitleg: "Achtergrond van de knop: een kleur of verloop." },
+          { naam: "glow", type: "string", standaard: '"99 102 241"', uitleg: 'Kleur van de gloed bij hover, als "r g b".' },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "magnetic-button": {
+    uitleg:
+      "De knop trekt naar je muis, het label beweegt net iets minder mee voor diepte en een lichtvlek volgt de cursor. Veert soepel terug zodra je weggaat.",
+    props: [
+      {
+        component: "MagneticButton",
+        rijen: [
+          { naam: "strength", type: "number", standaard: "0.35", uitleg: "Hoe sterk de knop naar de muis trekt, van 0 tot 1." },
+          { naam: "radius", type: "number", standaard: "90", uitleg: "Afstand in px rond de knop waarbinnen hij reageert." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "marquee": {
+    uitleg:
+      "Een naadloze band die horizontaal of verticaal loopt, beide kanten op. Stopt bij hover en vervaagt aan de randen. Puur CSS.",
+    props: [
+      {
+        component: "Marquee",
+        rijen: [
+          { naam: "reverse", type: "boolean", standaard: "false", uitleg: "Laat de band de andere kant op lopen." },
+          { naam: "vertical", type: "boolean", standaard: "false", uitleg: "Verticaal in plaats van horizontaal." },
+          { naam: "pauseOnHover", type: "boolean", standaard: "true", uitleg: "Stop met bewegen zolang de muis erop staat." },
+          { naam: "duration", type: "number", standaard: "40", uitleg: "Seconden voor één volle ronde." },
+          { naam: "gap", type: "string", standaard: '"1rem"', uitleg: "Ruimte tussen de items." },
+          { naam: "repeat", type: "number", standaard: "2", uitleg: "Hoe vaak de inhoud herhaald wordt." },
+          { naam: "fade", type: "boolean", standaard: "true", uitleg: "Laat de randen vervagen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "orbit": {
+    uitleg:
+      "Items draaien in een baan rond je logo, netjes over de cirkel verdeeld en altijd rechtop. Combineer banen met elk een eigen straal, tempo en richting.",
+    props: [
+      {
+        component: "Orbit",
+        rijen: [
+          { naam: "radius", type: "number", standaard: "140", uitleg: "Straal van de baan in px." },
+          { naam: "duration", type: "number", standaard: "24", uitleg: "Seconden voor één rondje." },
+          { naam: "reverse", type: "boolean", standaard: "false", uitleg: "Draai tegen de klok in." },
+          { naam: "path", type: "boolean", standaard: "true", uitleg: "Toon de baan als dunne cirkel." },
+          { naam: "startAngle", type: "number", standaard: "0", uitleg: "Startpositie van het eerste item, in graden." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "dock": {
+    uitleg:
+      "Iconen groeien soepel naar je muis toe, met een label erboven en een stipje voor wat open staat. Ook met het toetsenbord te bedienen.",
+    props: [
+      {
+        component: "Dock",
+        rijen: [
+          { naam: "iconSize", type: "number", standaard: "44", uitleg: "Grootte van een icoon in rust, in px." },
+          { naam: "magnification", type: "number", standaard: "72", uitleg: "Grootte van het icoon recht onder de muis, in px." },
+          { naam: "distance", type: "number", standaard: "150", uitleg: "Bereik van het vergroten rond de muis, in px." },
+          KLASSE,
+        ],
+      },
+      {
+        component: "DockItem",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Naam van het icoon, voor het label en schermlezers (verplicht)." },
+          { naam: "href", type: "string", uitleg: "Maak er een link van." },
+          { naam: "active", type: "boolean", standaard: "false", uitleg: "Toon een stipje: deze app staat open." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "animated-list": {
+    uitleg:
+      "Nieuwe items komen bovenaan binnen terwijl de rest soepel opschuift. Loopt eindeloos door met de items die je meegeeft en toont er nooit meer dan je wilt.",
+    props: [
+      {
+        component: "AnimatedList",
+        rijen: [
+          { naam: "delay", type: "number", standaard: "1700", uitleg: "Tijd tussen twee nieuwe items, in ms." },
+          { naam: "max", type: "number", standaard: "4", uitleg: "Maximaal aantal zichtbare items." },
+          { naam: "loop", type: "boolean", standaard: "true", uitleg: "Na het laatste item opnieuw beginnen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+};
+
+export const docsVan = (slug: string): OnderdeelDocs => DOCS[slug] ?? { uitleg: "", props: [] };

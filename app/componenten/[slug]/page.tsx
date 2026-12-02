@@ -13,6 +13,7 @@ import { BibliotheekShell } from "@/components/site/bibliotheek/Shell";
 import { Voorbeeld } from "@/components/site/bibliotheek/Voorbeeld";
 import { ONDERDELEN, categorieVan, vindOnderdeel } from "@/lib/bibliotheek";
 import { leesOnderdeel, utilsBestand } from "@/lib/bibliotheek-bron";
+import { docsVan } from "@/lib/bibliotheek-docs";
 import { paginaMeta } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
@@ -49,6 +50,7 @@ function Kop({ id, children }: { id: string; children: React.ReactNode }) {
 export default async function OnderdeelPagina({ params }: Props) {
   const o = vindOnderdeel(params.slug);
   if (!o) notFound();
+  const docs = docsVan(o.slug);
 
   // Gratis: de code gaat mee in de (statische) pagina. All Access: nooit; die
   // haalt de browser met een geldige pas op bij /api/bibliotheek/code.
@@ -97,7 +99,7 @@ export default async function OnderdeelPagina({ params }: Props) {
             </div>
             <h1 className="mt-3 text-[2.3rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink md:text-[3.2rem]">{o.titel}</h1>
           </div>
-          <p className="text-[14px] leading-relaxed text-ink-muted md:pb-1.5">{o.uitleg}</p>
+          <p className="text-[14px] leading-relaxed text-ink-muted md:pb-1.5">{docs.uitleg}</p>
         </header>
 
         <ul className="enter mt-6 flex flex-wrap gap-2" style={{ ["--i" as string]: 2 }}>
@@ -121,7 +123,7 @@ export default async function OnderdeelPagina({ params }: Props) {
                 slug={o.slug}
                 bestand={o.bestand}
                 heeftCss={Boolean(o.css)}
-                exports={o.props.map((p) => p.component)}
+                exports={docs.props.map((p) => p.component)}
                 demoPakketten={o.demoPakketten}
               />
             </div>
@@ -131,7 +133,7 @@ export default async function OnderdeelPagina({ params }: Props) {
         <section aria-labelledby="props" className="mt-20">
           <Kop id="props">Props</Kop>
           <div className="mt-8">
-            <PropsTabel props={o.props} />
+            <PropsTabel props={docs.props} />
           </div>
         </section>
 

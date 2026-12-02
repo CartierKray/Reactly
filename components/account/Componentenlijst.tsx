@@ -13,7 +13,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Loader2, Search, Send, Star } from "lucide-react";
 
-import { CATEGORIEEN, type CategorieSlug } from "@/lib/bibliotheek";
+import { CATEGORIEEN, type CategorieSlug } from "@/lib/bibliotheek-categorieen";
 import { cn } from "@/lib/utils";
 
 import { CATEGORIE_ICOON, type SlimOnderdeel } from "./Onderdelen";

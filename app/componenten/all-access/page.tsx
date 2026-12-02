@@ -129,7 +129,7 @@ export default async function AllAccessPagina({ searchParams }: { searchParams: 
             </div>
           )}
           <Reveal>
-            <AllAccessSection betalen={betalenAan()} />
+            <AllAccessSection betalen={betalenAan()} aantallen={BIBLIOTHEEK_CIJFERS} />
           </Reveal>
         </Container>
       </Section>

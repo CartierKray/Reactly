@@ -25,7 +25,6 @@ import { WOORDMERK_FONT } from "./Brand";
 import { ButtonLink } from "./Button";
 import { RubikCube } from "./RubikCube";
 import { BESPARING, PER_MAAND, PLAN_NAAM, PRIJZEN, VOORDELEN, bedrag, type Plan } from "@/lib/all-access/aanbod";
-import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
 import { cn } from "@/lib/utils";
 
 /* ── Logo ───────────────────────────────────────────────────────────────── */
@@ -204,7 +203,7 @@ export function AllAccessRibbon({ className }: { className?: string }) {
  * of jaarlijks, en de pas. `betalen` zegt of online afrekenen aanstaat
  * (Stripe ingesteld); zo niet, dan gaat de knop naar het contactformulier.
  */
-export function AllAccessSection({ betalen }: { betalen: boolean }) {
+export function AllAccessSection({ betalen, aantallen }: { betalen: boolean; aantallen: { componenten: number; categorieen: number } }) {
   const [plan, setPlan] = React.useState<Plan>("jaar");
   const [bezig, setBezig] = React.useState(false);
   const [melding, setMelding] = React.useState<string | null>(null);
@@ -216,8 +215,8 @@ export function AllAccessSection({ betalen }: { betalen: boolean }) {
   }, []);
 
   const cijfers = [
-    { waarde: String(BIBLIOTHEEK_CIJFERS.componenten), label: "Componenten" },
-    { waarde: String(BIBLIOTHEEK_CIJFERS.categorieen), label: "Categorieën" },
+    { waarde: String(aantallen.componenten), label: "Componenten" },
+    { waarde: String(aantallen.categorieen), label: "Categorieën" },
     { waarde: "100%", label: "Broncode" },
   ];
 
@@ -356,7 +355,7 @@ export function AllAccessSection({ betalen }: { betalen: boolean }) {
           </p>
         </div>
 
-        <AllAccessPass onderdelen={BIBLIOTHEEK_CIJFERS.componenten} plan={plan} className="lg:justify-self-end" />
+        <AllAccessPass onderdelen={aantallen.componenten} plan={plan} className="lg:justify-self-end" />
       </div>
     </div>
   );

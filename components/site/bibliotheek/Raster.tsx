@@ -23,8 +23,13 @@ const TOEGANG: { key: "alles" | Toegang; label: string }[] = [
   { key: "all-access", label: "All Access" },
 ];
 
+/** Per keer zoveel kaarten tonen; de rest laadt vanzelf bij het scrollen. */
+const STAP = 36;
+
 export function Raster() {
   const [zoek, setZoek] = React.useState("");
+  const [zichtbaar, setZichtbaar] = React.useState(STAP);
+  const meer = React.useRef<HTMLDivElement>(null);
   const [categorie, setCategorie] = React.useState<CategorieSlug | "alles">("alles");
   const [toegang, setToegang] = React.useState<"alles" | Toegang>("alles");
 
@@ -49,6 +54,17 @@ export function Raster() {
       (!q || `${o.titel} ${o.kort} ${o.trefwoorden.join(" ")}`.toLowerCase().includes(q)),
   );
   const aantal = (c: CategorieSlug) => ONDERDELEN.filter((o) => o.categorie === c).length;
+
+  // Bij een andere zoekopdracht of filter weer bovenaan beginnen.
+  React.useEffect(() => setZichtbaar(STAP), [categorie, toegang, q]);
+  // Vlak voor het einde van de lijst de volgende kaarten erbij zetten.
+  React.useEffect(() => {
+    const el = meer.current;
+    if (!el || zichtbaar >= lijst.length) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setZichtbaar((z) => z + STAP), { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [zichtbaar, lijst.length]);
 
   return (
     <div>
@@ -99,13 +115,27 @@ export function Raster() {
       </p>
 
       {lijst.length > 0 ? (
+        <>
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
-          {lijst.map((o, i) => (
-            <li key={o.slug} className="enter" style={{ ["--i" as string]: i, ["--stagger" as string]: "45ms", ["--in-y" as string]: "16px" }}>
+          {lijst.slice(0, zichtbaar).map((o, i) => (
+            // Vertraging begrensd: anders verschijnt kaart 100 pas na seconden.
+            <li key={o.slug} className="enter" style={{ ["--i" as string]: Math.min(i % STAP, 8), ["--stagger" as string]: "45ms", ["--in-y" as string]: "16px" }}>
               <OnderdeelKaart onderdeel={o} />
             </li>
           ))}
         </ul>
+        {zichtbaar < lijst.length && (
+          <div ref={meer} className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setZichtbaar((z) => z + STAP)}
+              className="rounded-full border border-line bg-surface px-5 py-2.5 text-[12.5px] font-semibold text-ink shadow-card transition-colors hover:border-line-strong"
+            >
+              Toon meer <span className="tabular-nums text-ink-subtle">({lijst.length - zichtbaar})</span>
+            </button>
+          </div>
+        )}
+        </>
       ) : (
         <div className="mt-4 grid place-items-center rounded-[1.6rem] border border-dashed border-line-strong px-6 py-16 text-center">
           <SearchX className="h-6 w-6 text-ink-subtle" aria-hidden />

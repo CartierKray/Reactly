@@ -1,4 +1,4 @@
-import type { Onderdeel } from "@/lib/bibliotheek";
+import type { OnderdeelDocs } from "@/lib/bibliotheek-docs";
 
 /**
  * components/site/bibliotheek/PropsTabel.tsx
@@ -6,7 +6,7 @@ import type { Onderdeel } from "@/lib/bibliotheek";
  * De props per geëxporteerde component, als nette tabel die op telefoon
  * zijwaarts scrolt.
  */
-export function PropsTabel({ props }: { props: Onderdeel["props"] }) {
+export function PropsTabel({ props }: { props: OnderdeelDocs["props"] }) {
   return (
     <div className="space-y-8">
       {props.map((p) => (
