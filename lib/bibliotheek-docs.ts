@@ -18,6 +18,304 @@ export type OnderdeelDocs = {
 const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tailwind-klassen." };
 
 export const DOCS: Record<string, OnderdeelDocs> = {
+  "flickering-grid": {
+    uitleg:
+      "Een raster van kleine vakjes die willekeurig oplichten en uitdoven, als een levend schermpje achter je content. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "FlickeringGrid",
+        rijen: [
+          { naam: "squareSize", type: "number", standaard: "4", uitleg: "Grootte van een vakje in px." },
+          { naam: "gap", type: "number", standaard: "6", uitleg: "Ruimte tussen vakjes in px." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur (hex)." },
+          { naam: "maxOpacity", type: "number", standaard: "0.35", uitleg: "Hoogste helderheid." },
+          { naam: "flickerChance", type: "number", standaard: "0.3", uitleg: "Kans per seconde dat een vakje wisselt." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "shooting-stars": {
+    uitleg:
+      "Een nachthemel met zacht twinkelende sterren en af en toe een vallende ster met een gloeiende staart. Eén canvas met een donkere achtergrond, stopt buiten beeld en toont alleen de sterren bij beweging verminderen.",
+    props: [
+      {
+        component: "ShootingStars",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur van de kop (hex)." },
+          { naam: "trailColor", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur van de staart (hex)." },
+          { naam: "frequency", type: "number", standaard: "1800", uitleg: "Gemiddelde tijd tussen vallende sterren in ms." },
+          { naam: "density", type: "number", standaard: "1.4", uitleg: "Vaste sterren per 10.000 px²." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "matrix-rain": {
+    uitleg:
+      "Kolommen vallende tekens met een felle kop en een vervagend spoor, de klassieke digitale regen. Eén canvas met een eigen achtergrondkleur en instelbare snelheid; stopt buiten beeld.",
+    props: [
+      {
+        component: "MatrixRain",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#22c55e\"", uitleg: "Kleur van de tekens." },
+          { naam: "background", type: "string", standaard: "\"#030806\"", uitleg: "Achtergrond (hex met 6 tekens)." },
+          { naam: "fontSize", type: "number", standaard: "15", uitleg: "Lettergrootte in px." },
+          { naam: "fps", type: "number", standaard: "22", uitleg: "Beelden per seconde." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "interactive-dots": {
+    uitleg:
+      "Een rustig stippenraster dat tot leven komt rond je cursor: stippen groeien, kleuren mee en wijken opzij, en veren daarna terug. Eén canvas dat alleen tekent als er iets beweegt.",
+    props: [
+      {
+        component: "InteractiveDots",
+        rijen: [
+          { naam: "spacing", type: "number", standaard: "22", uitleg: "Afstand tussen stippen in px." },
+          { naam: "color", type: "string", standaard: "\"#a3a3a3\"", uitleg: "Kleur in rust (hex)." },
+          { naam: "activeColor", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur rond de cursor (hex)." },
+          { naam: "radius", type: "number", standaard: "140", uitleg: "Bereik van de cursor in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hexagon-pattern": {
+    uitleg:
+      "Een honingraat van dunne lijnen met hier en daar een cel die zacht oplicht, en een lichtbaan die er langzaam overheen trekt. Eén SVG-patroon, puur CSS, ook als servercomponent.",
+    props: [
+      {
+        component: "HexagonPattern",
+        rijen: [
+          { naam: "size", type: "number", standaard: "18", uitleg: "Lengte van een zijde in px." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de cellen en de lichtbaan (hex)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "pixel-trail": {
+    uitleg:
+      "Een onzichtbaar raster waarin de vakjes onder je cursor oplichten en langzaam uitdoven, zodat je een spoor van pixels trekt. Snelle bewegingen worden doorgetrokken; het canvas tekent alleen als het nodig is.",
+    props: [
+      {
+        component: "PixelTrail",
+        rijen: [
+          { naam: "pixelSize", type: "number", standaard: "22", uitleg: "Grootte van een vakje in px." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de vakjes." },
+          { naam: "fade", type: "number", standaard: "900", uitleg: "Tijd tot uitgedoofd in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "wave-lines": {
+    uitleg:
+      "Tientallen horizontale lijnen die als een zijden doek golven, met een bobbel die je cursor volgt. Doet denken aan hoogtelijnen of geluid. Eén canvas, stopt buiten beeld.",
+    props: [
+      {
+        component: "WaveLines",
+        rijen: [
+          { naam: "lines", type: "number", standaard: "34", uitleg: "Aantal lijnen." },
+          { naam: "color", type: "string", standaard: "\"#818cf8\"", uitleg: "Kleur (hex)." },
+          { naam: "amplitude", type: "number", standaard: "18", uitleg: "Hoogte van de golven in px." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Snelheid." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "snowfall": {
+    uitleg:
+      "Zachte sneeuw die naar beneden dwarrelt, met vlokken in verschillende maten en snelheden en een beetje wind. Mooi voor een winteractie of feestelijke header. Eén canvas, stopt buiten beeld.",
+    props: [
+      {
+        component: "Snowfall",
+        rijen: [
+          { naam: "density", type: "number", standaard: "1.1", uitleg: "Vlokken per 10.000 px²." },
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur (hex)." },
+          { naam: "wind", type: "number", standaard: "0.3", uitleg: "Wind naar rechts (positief) of links." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "grain-overlay": {
+    uitleg:
+      "Een laagje filmkorrel over een verloop of foto, voor een warme, analoge look. Een piepklein SVG-ruisplaatje dat licht verspringt. Zet het in een vak met relative en overflow-hidden; puur CSS.",
+    props: [
+      {
+        component: "GrainOverlay",
+        rijen: [
+          { naam: "opacity", type: "number", standaard: "0.22", uitleg: "Sterkte van de korrel." },
+          { naam: "animated", type: "boolean", standaard: "true", uitleg: "Laat de korrel verspringen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "radar": {
+    uitleg:
+      "Een radarscherm met ringen, een draaiende scanbaan en stipjes die precies oplichten als de baan ze raakt. Mooi voor een websitescan of gevonden kansen. Puur CSS, ook als servercomponent.",
+    props: [
+      {
+        component: "Radar",
+        rijen: [
+          { naam: "size", type: "number", standaard: "280", uitleg: "Doorsnede in px." },
+          { naam: "duration", type: "number", standaard: "4", uitleg: "Seconden per rondje." },
+          { naam: "color", type: "string", standaard: "\"#10b981\"", uitleg: "Kleur (hex)." },
+          { naam: "blips", type: "{ angle, distance }[]", uitleg: "Stipjes: hoek in graden (0 is boven) en afstand van 0 tot 1." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "animated-beam": {
+    uitleg:
+      "Een lichtstraal die over een gebogen lijn tussen twee elementen reist, ideaal voor koppelingen en datastromen. Geef de container en de twee elementen als ref mee; de lijn meet zichzelf opnieuw bij elke maatverandering. BeamNode is een kant-en-klaar rondje voor een icoon.",
+    props: [
+      {
+        component: "AnimatedBeam",
+        rijen: [
+          { naam: "containerRef / fromRef / toRef", type: "RefObject<HTMLElement>", uitleg: "De container en de twee eindpunten (verplicht)." },
+          { naam: "curvature", type: "number", standaard: "0", uitleg: "Hoe ver de lijn buigt in px." },
+          { naam: "reverse", type: "boolean", standaard: "false", uitleg: "De straal reist de andere kant op." },
+          { naam: "duration", type: "number", standaard: "3.2", uitleg: "Seconden per reis." },
+          { naam: "delay", type: "number", standaard: "0", uitleg: "Wachttijd in seconden." },
+          { naam: "gradientStart / gradientStop", type: "string", standaard: "\"#f59e0b\" / \"#8b5cf6\"", uitleg: "Kleuren van de straal." },
+          KLASSE,
+        ],
+      },
+      {
+        component: "BeamNode",
+        rijen: [
+          { naam: "...props", type: "HTMLAttributes<HTMLDivElement>", uitleg: "Een rond vak voor een icoon, met ref." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "image-trail": {
+    uitleg:
+      "Beweeg je muis door het vlak en er verschijnt een spoor van beelden die opploppen, licht gedraaid, en weer wegzakken. Werkt met afbeeldingen (url) of je eigen elementen; je eigen inhoud blijft erboven.",
+    props: [
+      {
+        component: "ImageTrail",
+        rijen: [
+          { naam: "items", type: "ReactNode[]", uitleg: "Afbeeldingen (url) of eigen elementen (verplicht)." },
+          { naam: "threshold", type: "number", standaard: "70", uitleg: "Afstand in px tussen twee beelden." },
+          { naam: "life", type: "number", standaard: "1000", uitleg: "Levensduur van één beeld in ms." },
+          { naam: "children", type: "ReactNode", uitleg: "Je eigen inhoud, boven het spoor." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "custom-cursor": {
+    uitleg:
+      "Vervangt binnen een vlak de muis door een stip en een ring die zacht naijlt. Boven links en knoppen groeit de ring, en met data-cursor op een element staat er tekst in. Op touchschermen blijft alles gewoon.",
+    props: [
+      {
+        component: "CustomCursor",
+        rijen: [
+          { naam: "color", type: "string", standaard: "\"#ffffff\"", uitleg: "Kleur van stip en ring (mix-blend difference)." },
+          { naam: "children", type: "ReactNode", uitleg: "De inhoud; zet data-cursor=\"Bekijk\" op elementen voor tekst in de ring." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "horizontal-scroll": {
+    uitleg:
+      "Een sectie die blijft staan terwijl je omlaag scrolt en de inhoud zijwaarts laat schuiven. De hoogte rekent zichzelf uit aan de hand van de inhoud. Werkt in de pagina en in een scrollvak; bij beweging verminderen wordt het een gewone rij om door te vegen.",
+    props: [
+      {
+        component: "HorizontalScroll",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "De kaarten of panelen naast elkaar (verplicht)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "scroll-zoom": {
+    uitleg:
+      "Een beeld dat tijdens het scrollen groeit van een afgeronde kaart tot het hele vlak, terwijl de hoeken rechttrekken. Voor een video, product of sfeerbeeld. Werkt in de pagina en in een scrollvak, en staat stil bij beweging verminderen.",
+    props: [
+      {
+        component: "ScrollZoom",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "Het beeld of de video (verplicht)." },
+          { naam: "from", type: "number", standaard: "0.7", uitleg: "Beginschaal." },
+          { naam: "radius", type: "number", standaard: "32", uitleg: "Beginronding in px." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "tracing-beam": {
+    uitleg:
+      "Een lijn naast je artikel die zich vult terwijl je leest, met een gloeiende kop die meeloopt. Laat zien hoe ver je bent in een verhaal, changelog of stappenplan. Werkt in de pagina en in een scrollvak.",
+    props: [
+      {
+        component: "TracingBeam",
+        rijen: [
+          { naam: "colors", type: "[string, string]", standaard: "[\"#6366f1\", \"#38bdf8\"]", uitleg: "Begin- en eindkleur." },
+          { naam: "children", type: "ReactNode", uitleg: "De inhoud naast de lijn." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "logo-carousel": {
+    uitleg:
+      "Een rij vaste plekken waarin logo's om de beurt wisselen: het oude zakt vervagend weg, het nieuwe komt van onderen op, plek voor plek iets later. Rustiger dan een lopende band en past in elke breedte.",
+    props: [
+      {
+        component: "LogoCarousel",
+        rijen: [
+          { naam: "logos", type: "ReactNode[]", uitleg: "De logo's (verplicht)." },
+          { naam: "columns", type: "number", standaard: "3", uitleg: "Aantal plekken naast elkaar." },
+          { naam: "interval", type: "number", standaard: "2800", uitleg: "Tijd per wissel in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "dot-globe": {
+    uitleg:
+      "Een draaiende wereldbol van stippen met gloeiende markeringen die pulseren, op één canvas. Sleep om zelf te draaien; stippen aan de achterkant vervagen voor echte diepte. Stopt buiten beeld.",
+    props: [
+      {
+        component: "DotGlobe",
+        rijen: [
+          { naam: "dots", type: "number", standaard: "1100", uitleg: "Aantal stippen." },
+          { naam: "color", type: "string", standaard: "\"#94a3b8\"", uitleg: "Kleur van de stippen (hex)." },
+          { naam: "markers", type: "{ lat, lng }[]", uitleg: "Plekken die pulseren." },
+          { naam: "markerColor", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de markeringen (hex)." },
+          { naam: "speed", type: "number", standaard: "1", uitleg: "Draaisnelheid; 0 is stil." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "swipe-cards": {
+    uitleg:
+      "Een stapel kaarten die je weg kunt vegen: sleep naar links of rechts en de kaart vliegt weg en schuift achteraan. Met knoppen voor wie liever klikt; onSwipe vertelt welke kaart welke kant op ging.",
+    props: [
+      {
+        component: "SwipeCards",
+        rijen: [
+          { naam: "cards", type: "ReactNode[]", uitleg: "De kaarten (verplicht)." },
+          { naam: "onSwipe", type: "(index: number, direction: \"left\" | \"right\") => void", uitleg: "Na elke veeg." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
   "morphing-text": {
     uitleg:
       "Woorden die in elkaar overvloeien: het oude woord vervaagt terwijl het nieuwe scherp wordt, en een SVG-filter maakt van de overgang één vloeiende vorm. Bij beweging verminderen wisselen de woorden zonder overgang.",

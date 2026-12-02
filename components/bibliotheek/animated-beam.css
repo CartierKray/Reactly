@@ -1,0 +1,13 @@
+/* Animated Beam: de lichtstraal reist over de lijn (Tailwind CSS v4). */
+@theme {
+  --animate-beam-travel: beam-travel 3.2s linear infinite;
+
+  @keyframes beam-travel {
+    from {
+      stroke-dashoffset: 0.22;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+}

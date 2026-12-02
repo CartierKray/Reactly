@@ -1,0 +1,21 @@
+/* Radar: een stipje licht op als de scanbaan het raakt en dooft dan uit (Tailwind CSS v4). */
+@theme {
+  --animate-radar-blip: radar-blip 4s linear infinite both;
+
+  @keyframes radar-blip {
+    0% {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+    8% {
+      transform: scale(1);
+    }
+    60% {
+      opacity: 0.15;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+}

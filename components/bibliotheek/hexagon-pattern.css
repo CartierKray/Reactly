@@ -1,0 +1,23 @@
+/* Hexagon Pattern: cellen gloeien op en een lichtbaan trekt over het raster (Tailwind CSS v4). */
+@theme {
+  --animate-hex-glow: hex-glow 6s ease-in-out infinite;
+  --animate-hex-sweep: hex-sweep 7s linear infinite;
+
+  @keyframes hex-glow {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.22;
+    }
+  }
+  @keyframes hex-sweep {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* Logo Carousel: oud logo zakt weg, nieuw logo komt op (Tailwind CSS v4). */
+@theme {
+  --animate-logo-in: logo-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-logo-out: logo-out 0.5s cubic-bezier(0.6, 0, 0.8, 0.2) both;
+
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(55%);
+    }
+  }
+  @keyframes logo-out {
+    to {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(-55%);
+    }
+  }
+}
