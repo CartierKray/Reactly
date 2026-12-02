@@ -60,13 +60,13 @@ export function TiltImageCard({ image }: { image: string }) {
   };
 
   return (
-    <div className="flex flex-col items-center gap-5">
-      <div className="aspect-square w-[260px] sm:w-[300px]" style={{ perspective: "1100px" }} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className="flex flex-col items-center gap-4">
+      <div className="aspect-square w-[196px] sm:w-[220px]" style={{ perspective: "1100px" }} onPointerMove={onMove} onPointerLeave={onLeave}>
         <div ref={card} className="group relative h-full w-full rounded-2xl [transform-style:preserve-3d] will-change-transform">
           <div aria-hidden className="absolute inset-0 -z-10 grid place-items-center">
             <div className="h-48 w-48 scale-150 rounded-full bg-white/25 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
           </div>
-          <Image src={image} alt="Portret dat in 3D meekantelt" width={600} height={600} sizes="300px" className="relative h-full w-full rounded-2xl object-cover shadow-[0_40px_80px_-36px_rgba(15,20,40,0.55)] dark:shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]" />
+          <Image src={image} alt="Portret dat in 3D meekantelt" width={600} height={600} sizes="220px" className="relative h-full w-full rounded-2xl object-cover shadow-[0_40px_80px_-36px_rgba(15,20,40,0.55)] dark:shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]" />
           <div ref={glare} aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" />
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15" style={{ transform: "translateZ(30px)" }} />
         </div>

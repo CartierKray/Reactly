@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 type Kaart = { src: string; tag: string; titel: string; tekst: string };
 
 const KAARTEN: Kaart[] = [
-  { src: "/images/back-1.jpg", tag: "Workshop", titel: "Strategie & UX-sessies", tekst: "We beginnen bij je doel: wie wil je bereiken en wat moet de site opleveren?" },
+  { src: "/images/back.jpg", tag: "Workshop", titel: "Strategie & UX-sessies", tekst: "We beginnen bij je doel: wie wil je bereiken en wat moet de site opleveren?" },
   { src: "/images/front-2.jpg", tag: "Sprint", titel: "Bouwen, testen, opleveren", tekst: "Elke week iets nieuws om te bekijken, zodat je nooit voor verrassingen staat." },
   { src: "/images/front.jpg", tag: "Development", titel: "Van code tot live", tekst: "Maatwerk in Next.js: snel, veilig en klaar om mee te groeien." },
   { src: "/images/back-3.jpg", tag: "Team", titel: "Eén vast team", tekst: "Dezelfde mensen van eerste schets tot livegang, en daarna." },

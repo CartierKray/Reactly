@@ -279,7 +279,7 @@ function DarkModeDemo() {
 
   return (
     <div ref={wrapRef}>
-      <Stage className="flex items-center justify-center p-3">
+      <Stage className="flex h-[320px] items-center justify-center p-3">
         <div
           ref={box}
           role="slider"
@@ -304,7 +304,7 @@ function DarkModeDemo() {
           onPointerMove={(e) => (dragging.current || e.pointerType === "mouse") && fromX(e.clientX)}
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
-          className="relative mx-auto aspect-[375/448] w-full max-w-[268px] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-white/10 bg-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          className="relative mx-auto aspect-[375/448] w-full max-w-[232px] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl border border-white/10 bg-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <Image src="/images/darkmodeimg.png" alt="Dezelfde app in donker thema" fill sizes="340px" className="pointer-events-none object-cover" />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}>
@@ -335,8 +335,8 @@ const TILES = [
 
 function GridDemo() {
   return (
-    <Stage className="p-2">
-      <div className="group/grid relative grid h-[320px] grid-cols-2 gap-2 overflow-hidden rounded-xl sm:grid-cols-3">
+    <Stage className="h-[320px] p-2">
+      <div className="group/grid relative grid h-full grid-cols-2 gap-2 overflow-hidden rounded-xl sm:grid-cols-3">
         {TILES.map((t) => (
           <div
             key={t.label}
@@ -432,8 +432,8 @@ function GradientDemo() {
   }, [inView]);
   return (
     <div ref={ref}>
-      <Stage className="h-[320px] p-6">
-        <div className="relative z-30 space-y-[18px] text-[12.5px] font-medium">
+      <Stage className="h-[320px] px-6 py-5">
+        <div className="relative z-30 space-y-[13px] text-[12px] font-medium">
           {BARS.map((b, i) => (
             <div key={b.label}>
               <div className="flex items-center justify-between">
