@@ -1,0 +1,10 @@
+/* Terminal: de knipperende cursor (Tailwind CSS v4). */
+@theme {
+  --animate-terminal-caret: terminal-caret 1.05s steps(1) infinite;
+
+  @keyframes terminal-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}

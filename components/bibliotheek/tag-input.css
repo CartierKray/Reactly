@@ -1,0 +1,11 @@
+/* Tag Input: een nieuw label ploft zacht in (Tailwind CSS v4). */
+@theme {
+  --animate-tag-in: tag-in 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+
+  @keyframes tag-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+}

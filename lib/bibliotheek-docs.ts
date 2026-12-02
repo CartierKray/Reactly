@@ -18,6 +18,447 @@ export type OnderdeelDocs = {
 const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tailwind-klassen." };
 
 export const DOCS: Record<string, OnderdeelDocs> = {
+  "terminal": {
+    uitleg:
+      "Een terminalvenster dat commando's teken voor teken typt, met uitvoer en geslaagde stappen eronder. Begint als het in beeld komt, loopt desgewenst opnieuw en toont alles meteen bij beweging verminderen. Schermlezers krijgen het hele verloop als tekst.",
+    props: [
+      {
+        component: "Terminal",
+        rijen: [
+          { naam: "lines", type: "{ text, type?: \"command\" | \"output\" | \"success\" }[]", uitleg: "De regels; zonder type is het een commando (verplicht)." },
+          { naam: "title", type: "string", standaard: "\"zsh\"", uitleg: "Titel in de balk." },
+          { naam: "speed", type: "number", standaard: "42", uitleg: "Milliseconden per getypt teken." },
+          { naam: "loop", type: "boolean", standaard: "true", uitleg: "Opnieuw beginnen na de laatste regel." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "code-block": {
+    uitleg:
+      "Een codeblok met taal en bestandsnaam, regelnummers, oplichtende regels en een kopieerknop die even een vinkje toont. Kleurt JavaScript, TypeScript en JSX licht in zonder extra pakketten.",
+    props: [
+      {
+        component: "CodeBlock",
+        rijen: [
+          { naam: "code", type: "string", uitleg: "De code (verplicht)." },
+          { naam: "filename", type: "string", uitleg: "Bestandsnaam in de balk." },
+          { naam: "language", type: "string", standaard: "\"tsx\"", uitleg: "Label van de taal." },
+          { naam: "highlight", type: "number[]", standaard: "[]", uitleg: "Regelnummers die oplichten." },
+          { naam: "lineNumbers", type: "boolean", standaard: "true", uitleg: "Toon regelnummers." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "progress-ring": {
+    uitleg:
+      "Een cirkel die zich vult tot de waarde, met het getal in het midden dat meetelt. Puur CSS met een geregistreerde @property, dus ook als servercomponent; schermlezers horen het percentage.",
+    props: [
+      {
+        component: "ProgressRing",
+        rijen: [
+          { naam: "value", type: "number", uitleg: "Van 0 tot 100 (verplicht)." },
+          { naam: "size", type: "number", standaard: "140", uitleg: "Doorsnede in px." },
+          { naam: "strokeWidth", type: "number", standaard: "10", uitleg: "Dikte van de ring in px." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de ring." },
+          { naam: "label", type: "string", uitleg: "Tekst onder het getal." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "skeleton": {
+    uitleg:
+      "Laadvlakken in elke vorm met een zachte glans die eroverheen trekt, zodat de pagina al vorm heeft terwijl de inhoud nog komt. SkeletonText maakt in één keer een alinea met een kortere laatste regel.",
+    props: [
+      {
+        component: "Skeleton",
+        rijen: [
+          { naam: "...props", type: "HTMLAttributes<HTMLDivElement>", uitleg: "Geef de vorm mee met klassen (hoogte, breedte, ronding)." },
+          KLASSE,
+        ],
+      },
+      {
+        component: "SkeletonText",
+        rijen: [
+          { naam: "lines", type: "number", standaard: "3", uitleg: "Aantal regels." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "loaders": {
+    uitleg:
+      "Een draaiende ring, stuiterende stippen, een equalizer en twee bolletjes in een baan. Ze nemen de tekstkleur over, schalen mee met size-klassen en melden zich bij schermlezers als status.",
+    props: [
+      {
+        component: "Spinner · DotsLoader · BarsLoader · OrbitLoader",
+        rijen: [
+          { naam: "label", type: "string", standaard: "\"Laden\"", uitleg: "Wat schermlezers horen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "breadcrumbs": {
+    uitleg:
+      "Een kruimelpad met huisje, scheidingstekens en de huidige pagina gemarkeerd. Bij een lang pad klappen de middelste stappen in tot een knopje met een menuutje. Werkt zonder JavaScript.",
+    props: [
+      {
+        component: "Breadcrumbs",
+        rijen: [
+          { naam: "items", type: "{ label, href? }[]", uitleg: "De stappen; de laatste is de huidige pagina (verplicht)." },
+          { naam: "max", type: "number", standaard: "4", uitleg: "Maximaal aantal zichtbare stappen." },
+          { naam: "home", type: "boolean", standaard: "true", uitleg: "Toon een huisje bij de eerste stap." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "pagination": {
+    uitleg:
+      "Paginanummers met een donker blokje dat naar de gekozen pagina glijdt. Altijd zeven plekken met puntjes waar nodig, zodat de rij niet verspringt. De functie paginaReeks is los te gebruiken.",
+    props: [
+      {
+        component: "Pagination",
+        rijen: [
+          { naam: "total", type: "number", uitleg: "Aantal pagina's (verplicht)." },
+          { naam: "page / defaultPage", type: "number", standaard: "1", uitleg: "De huidige pagina, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(page: number) => void", uitleg: "Na elke keuze." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "kbd": {
+    uitleg:
+      "Toetsen met een dikkere onderrand, zoals op een echt toetsenbord. KbdCombo zet er een paar achter elkaar met plusjes, voor sneltoetsen in menu's, tooltips en uitleg.",
+    props: [
+      {
+        component: "Kbd",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "De toets, bijvoorbeeld ⌘ of Esc." },
+          KLASSE,
+        ],
+      },
+      {
+        component: "KbdCombo",
+        rijen: [
+          { naam: "keys", type: "string[]", uitleg: "De toetsen van de combinatie (verplicht)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "status-badge": {
+    uitleg:
+      "Een compact label met gekleurd stipje voor statussen als Live, In review of Mislukt. Vijf tinten voor licht en donker; het stipje kan pulseren voor iets dat nu gebeurt.",
+    props: [
+      {
+        component: "StatusBadge",
+        rijen: [
+          { naam: "tone", type: "\"success\" | \"warning\" | \"error\" | \"info\" | \"neutral\"", standaard: "\"neutral\"", uitleg: "De kleur." },
+          { naam: "pulse", type: "boolean", standaard: "false", uitleg: "Laat het stipje pulseren." },
+          { naam: "dot", type: "boolean", standaard: "true", uitleg: "Toon het stipje." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "sidebar-nav": {
+    uitleg:
+      "Een zijbalk met iconen, labels en tellers, en een blokje dat naar het actieve item glijdt. Klapt in tot alleen iconen (met een stipje voor tellers en het label als tooltip) en weer uit.",
+    props: [
+      {
+        component: "SidebarNav",
+        rijen: [
+          { naam: "items", type: "{ label, icon, badge?, href? }[]", uitleg: "De menu-items (verplicht)." },
+          { naam: "brandMark / brandName", type: "ReactNode / string", standaard: "\"Reactly\"", uitleg: "Beeldmerk en naam bovenaan." },
+          { naam: "footer", type: "ReactNode", uitleg: "Inhoud onderaan, zoals een profiel." },
+          { naam: "active / defaultActive", type: "number", standaard: "0", uitleg: "Het actieve item, gestuurd of ongestuurd." },
+          { naam: "onSelect", type: "(index: number) => void", uitleg: "Bij een klik op een item." },
+          { naam: "defaultCollapsed", type: "boolean", standaard: "false", uitleg: "Begin ingeklapt." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "carousel": {
+    uitleg:
+      "Een slider op basis van native scroll-snap: veegt soepel op telefoons, met pijlen, bolletjes die meelopen en automatisch doorschuiven dat pauzeert zodra je erop wijst of focust. Dia's naast de actieve vervagen iets.",
+    props: [
+      {
+        component: "Carousel",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "De dia's (verplicht)." },
+          { naam: "autoplay", type: "number", standaard: "0", uitleg: "Automatisch doorschuiven in ms; 0 is uit." },
+          { naam: "slideWidth", type: "string", standaard: "\"85%\"", uitleg: "Breedte van een dia." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "hover-card": {
+    uitleg:
+      "Een kaartje dat na een korte pauze opent als je over een naam of link gaat, met een profiel, product of artikel. Blijft open als je erheen beweegt, opent ook bij focus en sluit met Escape.",
+    props: [
+      {
+        component: "HoverCard",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "Het element waar je overheen gaat (verplicht)." },
+          { naam: "content", type: "ReactNode", uitleg: "De inhoud van het kaartje; gebruik spans (verplicht)." },
+          { naam: "side", type: "\"top\" | \"bottom\"", standaard: "\"bottom\"", uitleg: "Boven of onder." },
+          { naam: "delay", type: "number", standaard: "280", uitleg: "Wachttijd voor openen in ms." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "chat-thread": {
+    uitleg:
+      "Een gesprek dat zich vanzelf afspeelt: jouw berichten rechts, de andere kant links met eerst drie typende puntjes. Start als het in beeld komt, scrolt mee en begint desgewenst opnieuw.",
+    props: [
+      {
+        component: "ChatThread",
+        rijen: [
+          { naam: "messages", type: "{ from: \"me\" | \"them\", text }[]", uitleg: "Het gesprek (verplicht)." },
+          { naam: "name", type: "string", standaard: "\"Reactly\"", uitleg: "Naam bovenaan." },
+          { naam: "status", type: "string", standaard: "\"Reageert binnen een uur\"", uitleg: "Regel onder de naam." },
+          { naam: "loop", type: "boolean", standaard: "true", uitleg: "Opnieuw beginnen na het laatste bericht." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "file-tree": {
+    uitleg:
+      "Een bestandsboom met mappen die soepel open- en dichtklappen en iconen die per bestandstype kleuren. Klik een bestand om het te selecteren; je krijgt het pad terug.",
+    props: [
+      {
+        component: "FileTree",
+        rijen: [
+          { naam: "items", type: "{ name, children? }[]", uitleg: "De bestanden en mappen (verplicht)." },
+          { naam: "defaultOpen", type: "string[]", standaard: "[]", uitleg: "Paden van mappen die openstaan." },
+          { naam: "active / defaultActive", type: "string", uitleg: "Het geselecteerde pad." },
+          { naam: "onSelect", type: "(path: string) => void", uitleg: "Bij een klik op een bestand." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "data-table": {
+    uitleg:
+      "Een tabel met zoeken over alle kolommen en sorteren per kolom (oplopend, aflopend, uit). Getallen rechts uitgelijnd, eigen weergave per cel via render en een nette lege staat.",
+    props: [
+      {
+        component: "DataTable",
+        rijen: [
+          { naam: "columns", type: "{ key, label, align?, sortable?, render? }[]", uitleg: "De kolommen (verplicht)." },
+          { naam: "rows", type: "T[]", uitleg: "De rijen (verplicht)." },
+          { naam: "searchable", type: "boolean", standaard: "true", uitleg: "Toon het zoekveld." },
+          { naam: "searchPlaceholder", type: "string", standaard: "\"Zoeken…\"", uitleg: "Tekst in het zoekveld." },
+          { naam: "emptyText", type: "string", standaard: "\"Niets gevonden\"", uitleg: "Tekst als niets past." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "calendar": {
+    uitleg:
+      "Een maandkalender in het Nederlands met maandag als eerste dag. Maanden schuiven in, vandaag heeft een ringetje, dagen voor minDate staan uit en met de pijltjestoetsen loop je door de dagen.",
+    props: [
+      {
+        component: "Calendar",
+        rijen: [
+          { naam: "value / defaultValue", type: "Date | null", standaard: "null", uitleg: "De gekozen datum." },
+          { naam: "onChange", type: "(date: Date) => void", uitleg: "Na elke keuze." },
+          { naam: "minDate", type: "Date", uitleg: "Eerste kiesbare dag." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "drawer": {
+    uitleg:
+      "Een paneel dat van onderen inschuift, zoals in een app. Sluit door het hendeltje omlaag te slepen, met Escape of door ernaast te klikken. Zet de focus in het paneel en daarna terug, en blokkeert scrollen erachter.",
+    props: [
+      {
+        component: "Drawer",
+        rijen: [
+          { naam: "open", type: "boolean", uitleg: "Of het paneel open is (verplicht)." },
+          { naam: "onOpenChange", type: "(open: boolean) => void", uitleg: "Bij openen en sluiten (verplicht)." },
+          { naam: "title", type: "ReactNode", uitleg: "Kop van het paneel." },
+          { naam: "description", type: "ReactNode", uitleg: "Regel onder de kop." },
+          { naam: "children", type: "ReactNode", uitleg: "De inhoud." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "password-input": {
+    uitleg:
+      "Een wachtwoordveld met een oogje om het te tonen en een meter van vier balkjes die van rood naar groen kleurt. Telt lengte, hoofd- en kleine letters, cijfers en tekens; de functie wachtwoordSterkte is los te gebruiken.",
+    props: [
+      {
+        component: "PasswordInput",
+        rijen: [
+          { naam: "label", type: "string", standaard: "\"Wachtwoord\"", uitleg: "Label boven het veld." },
+          { naam: "meter", type: "boolean", standaard: "true", uitleg: "Toon de sterktemeter." },
+          { naam: "value / defaultValue", type: "string", uitleg: "Gestuurd of ongestuurd, zoals een gewone input." },
+          { naam: "...props", type: "InputHTMLAttributes", uitleg: "Alle andere attributen van een input (behalve type)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "tag-input": {
+    uitleg:
+      "Labels maken door te typen: Enter of een komma voegt toe, het kruisje of Backspace in een leeg veld haalt weg. Dubbele labels worden genegeerd en bij het maximum stopt het veld vanzelf.",
+    props: [
+      {
+        component: "TagInput",
+        rijen: [
+          { naam: "value / defaultValue", type: "string[]", standaard: "[]", uitleg: "De labels, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(tags: string[]) => void", uitleg: "Na elke wijziging." },
+          { naam: "label", type: "string", uitleg: "Label boven het veld." },
+          { naam: "placeholder", type: "string", standaard: "\"Typ en druk op Enter\"", uitleg: "Tekst in het lege veld." },
+          { naam: "max", type: "number", standaard: "8", uitleg: "Maximaal aantal labels." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "quantity-input": {
+    uitleg:
+      "Min- en plusknop rond een getal dat omhoog of omlaag rolt. Begrensd door min en max, met een eigen stapgrootte, en de knoppen doven uit zodra je de grens bereikt.",
+    props: [
+      {
+        component: "QuantityInput",
+        rijen: [
+          { naam: "value / defaultValue", type: "number", standaard: "1", uitleg: "Het aantal, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(value: number) => void", uitleg: "Na elke wijziging." },
+          { naam: "min", type: "number", standaard: "0", uitleg: "Laagste waarde." },
+          { naam: "max", type: "number", standaard: "99", uitleg: "Hoogste waarde." },
+          { naam: "step", type: "number", standaard: "1", uitleg: "Stapgrootte." },
+          { naam: "label", type: "string", standaard: "\"Aantal\"", uitleg: "Naam voor schermlezers." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "checkbox": {
+    uitleg:
+      "Een echte checkbox met een vakje dat even indrukt en een vinkje dat zich van links naar rechts tekent. Werkt in elk formulier, met het toetsenbord en zonder JavaScript.",
+    props: [
+      {
+        component: "Checkbox",
+        rijen: [
+          { naam: "label", type: "ReactNode", uitleg: "Tekst naast het vakje (verplicht)." },
+          { naam: "description", type: "ReactNode", uitleg: "Toelichting eronder." },
+          { naam: "...props", type: "InputHTMLAttributes", uitleg: "checked, defaultChecked, name, onChange en meer." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "radio-group": {
+    uitleg:
+      "Een groep rustige keuzerijen met toelichting: de gekozen rij krijgt een donkere rand en het bolletje springt erin. Gewone radio-inputs, dus met pijltjestoetsen en in elk formulier te gebruiken.",
+    props: [
+      {
+        component: "RadioGroup",
+        rijen: [
+          { naam: "name", type: "string", uitleg: "Naam van de groep (verplicht)." },
+          { naam: "options", type: "{ value, label, description?, disabled? }[]", uitleg: "De keuzes." },
+          { naam: "defaultValue", type: "string", uitleg: "De keuze die vooraf aanstaat." },
+          { naam: "label", type: "string", uitleg: "Kop boven de groep." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "select": {
+    uitleg:
+      "Een keuzelijst die er in elke browser hetzelfde uitziet: soepel uitklappen, een korte uitleg per optie en een vinkje bij de keuze. Met pijltjes, Home, End, Enter, Escape en typen om te springen.",
+    props: [
+      {
+        component: "Select",
+        rijen: [
+          { naam: "options", type: "{ value, label, description? }[]", uitleg: "De opties (verplicht)." },
+          { naam: "value / defaultValue", type: "string", uitleg: "De keuze, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(value: string) => void", uitleg: "Na elke keuze." },
+          { naam: "label", type: "string", uitleg: "Label boven de knop." },
+          { naam: "placeholder", type: "string", standaard: "\"Kies een optie\"", uitleg: "Tekst zonder keuze." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "autocomplete": {
+    uitleg:
+      "Suggesties tijdens het typen, met het stuk dat overeenkomt vetgedrukt. Kies met de muis of met pijltjes en Enter; Escape of ernaast klikken sluit de lijst.",
+    props: [
+      {
+        component: "Autocomplete",
+        rijen: [
+          { naam: "options", type: "string[]", uitleg: "Alle mogelijke waarden (verplicht)." },
+          { naam: "value / defaultValue", type: "string", standaard: "\"\"", uitleg: "De tekst, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(value: string) => void", uitleg: "Bij typen en bij een keuze." },
+          { naam: "label", type: "string", uitleg: "Label boven het veld." },
+          { naam: "emptyText", type: "string", standaard: "\"Geen resultaten\"", uitleg: "Tekst als niets past." },
+          { naam: "limit", type: "number", standaard: "7", uitleg: "Maximaal aantal suggesties." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "auto-textarea": {
+    uitleg:
+      "Een tekstvak dat met je tekst meegroeit tot een maximum hoogte, met een teller en een ringetje dat zich vult. Vlak voor de limiet wordt het oranje, erover rood; doortypen mag.",
+    props: [
+      {
+        component: "AutoTextarea",
+        rijen: [
+          { naam: "label", type: "string", uitleg: "Label boven het vak." },
+          { naam: "limit", type: "number", standaard: "280", uitleg: "Aanbevolen maximum aantal tekens." },
+          { naam: "minRows", type: "number", standaard: "3", uitleg: "Minimale hoogte in regels." },
+          { naam: "...props", type: "TextareaHTMLAttributes", uitleg: "value, defaultValue, onChange, placeholder en meer." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "color-picker": {
+    uitleg:
+      "Kies een kleur uit een rij stalen, typ een hexcode of open via het regenboogstaaltje de kleurkiezer van het systeem. De voorvertoning en het vinkje bewegen soepel mee.",
+    props: [
+      {
+        component: "ColorPicker",
+        rijen: [
+          { naam: "colors", type: "string[]", uitleg: "De stalen (hex)." },
+          { naam: "value / defaultValue", type: "string", uitleg: "De kleur, gestuurd of ongestuurd." },
+          { naam: "onChange", type: "(color: string) => void", uitleg: "Na elke keuze." },
+          { naam: "label", type: "string", standaard: "\"Merkkleur\"", uitleg: "Titel in de kaart." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "feedback-widget": {
+    uitleg:
+      "Een kleine enquête: kies een van vijf gezichtjes, er klapt een tekstvak open voor toelichting en na versturen tekent een vinkje zich in het bedankje. Score en tekst krijg je via onSubmit.",
+    props: [
+      {
+        component: "FeedbackWidget",
+        rijen: [
+          { naam: "question", type: "string", standaard: "\"Hoe was je ervaring?\"", uitleg: "De vraag bovenaan." },
+          { naam: "onSubmit", type: "({ score, text }) => void", uitleg: "Score van 1 tot 5 en de toelichting." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
   "vortex": {
     uitleg:
       "Honderden deeltjes die naar het midden spiralen en zachte sporen achterlaten. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",

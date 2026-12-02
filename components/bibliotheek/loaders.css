@@ -1,0 +1,27 @@
+/* Loaders: stuiterende stippen en een equalizer (Tailwind CSS v4). */
+@theme {
+  --animate-loader-dot: loader-dot 1s ease-in-out infinite;
+  --animate-loader-bar: loader-bar 1s ease-in-out infinite;
+
+  @keyframes loader-dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes loader-bar {
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}

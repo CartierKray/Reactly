@@ -1,0 +1,20 @@
+/* Quantity Input: het getal rolt mee omhoog of omlaag (Tailwind CSS v4). */
+@theme {
+  --animate-quantity-up: quantity-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-quantity-down: quantity-down 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes quantity-up {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(70%);
+    }
+  }
+  @keyframes quantity-down {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(-70%);
+    }
+  }
+}

@@ -1,0 +1,22 @@
+/* Progress Ring: de ring vult zich en het getal telt mee (Tailwind CSS v4). */
+@property --ring-num {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@theme {
+  --animate-ring-fill: ring-fill 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-ring-count: ring-count 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes ring-fill {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  @keyframes ring-count {
+    from {
+      --ring-num: 0;
+    }
+  }
+}

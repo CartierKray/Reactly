@@ -1,0 +1,18 @@
+/* Calendar: maanden schuiven in vanuit de richting waarin je bladert (Tailwind CSS v4). */
+@theme {
+  --animate-cal-next: cal-next 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-cal-prev: cal-prev 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes cal-next {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+  @keyframes cal-prev {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+}

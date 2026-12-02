@@ -1,0 +1,13 @@
+/* Skeleton: de glans trekt van links naar rechts (Tailwind CSS v4). */
+@theme {
+  --animate-skeleton: skeleton 1.6s ease-in-out infinite;
+
+  @keyframes skeleton {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 100% 0;
+    }
+  }
+}
