@@ -1,0 +1,14 @@
+/* Announcement Bar: af en toe trekt er een glans over de balk (Tailwind CSS v4). */
+@theme {
+  --animate-announcement-shine: announcement-shine 5s ease-in-out infinite;
+
+  @keyframes announcement-shine {
+    0%,
+    55% {
+      left: -33%;
+    }
+    100% {
+      left: 120%;
+    }
+  }
+}

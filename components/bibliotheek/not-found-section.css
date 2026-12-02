@@ -1,0 +1,13 @@
+/* Not Found Section: de gloed zweeft rustig op en neer (Tailwind CSS v4). */
+@theme {
+  --animate-notfound-float: notfound-float 7s ease-in-out infinite alternate;
+
+  @keyframes notfound-float {
+    from {
+      transform: translateY(-12px) scale(0.95);
+    }
+    to {
+      transform: translateY(18px) scale(1.05);
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* Process Section: de lijn tussen de stappen vult zich (Tailwind CSS v4). */
+@theme {
+  --animate-process-line: process-line 2.2s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
+
+  @keyframes process-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

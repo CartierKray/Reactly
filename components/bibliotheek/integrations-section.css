@@ -1,0 +1,13 @@
+/* Integrations Section: lichtpulsen lopen naar het midden (Tailwind CSS v4). */
+@theme {
+  --animate-integration-pulse: integration-pulse 2.8s ease-in-out infinite;
+
+  @keyframes integration-pulse {
+    from {
+      stroke-dashoffset: 0.18;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+}

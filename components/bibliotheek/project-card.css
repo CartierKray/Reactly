@@ -1,0 +1,10 @@
+/* Project Card: de voortgangsbalk vult zich (Tailwind CSS v4). */
+@theme {
+  --animate-project-fill: project-fill 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes project-fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

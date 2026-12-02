@@ -18,6 +18,334 @@ export type OnderdeelDocs = {
 const KLASSE: PropRij = { naam: "className", type: "string", uitleg: "Extra Tailwind-klassen." };
 
 export const DOCS: Record<string, OnderdeelDocs> = {
+  "faq-section": {
+    uitleg:
+      "Een complete FAQ-sectie: links de kop, uitleg en een knop naar contact, rechts de vragen die openklappen met een plusje dat een kruisje wordt. Gebouwd op details en summary, dus zonder JavaScript en goed voor SEO.",
+    props: [
+      {
+        component: "FaqSection",
+        rijen: [
+          { naam: "items", type: "{ question, answer }[]", uitleg: "De vragen (verplicht); de eerste staat open." },
+          { naam: "title", type: "string", standaard: "\"Veelgestelde vragen\"", uitleg: "Kop." },
+          { naam: "intro", type: "string", uitleg: "Uitleg onder de kop." },
+          { naam: "action", type: "ReactNode", uitleg: "Knop of link onder de intro." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "team-section": {
+    uitleg:
+      "Een teamblok: kop en intro, daaronder de mensen in een raster. Bij hover of focus schuift er een balk met links omhoog over de foto; zonder foto worden het initialen op een eigen kleurverloop.",
+    props: [
+      {
+        component: "TeamSection",
+        rijen: [
+          { naam: "members", type: "{ name, role, image?, color?, links? }[]", uitleg: "De teamleden (verplicht)." },
+          { naam: "eyebrow / title / intro", type: "string", uitleg: "Label, kop en intro." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "blog-section": {
+    uitleg:
+      "Een blogblok voor de homepage: kop met een link naar alle artikelen, één uitgelicht artikel groot en drie kleinere ernaast. Beelden zoomen in bij hover; zonder beeld een verloop.",
+    props: [
+      {
+        component: "BlogSection",
+        rijen: [
+          { naam: "posts", type: "{ title, href, excerpt?, category?, date?, image?, gradient? }[]", uitleg: "De artikelen; het eerste wordt uitgelicht (verplicht)." },
+          { naam: "title", type: "string", standaard: "\"Laatste inzichten\"", uitleg: "Kop." },
+          { naam: "allHref", type: "string", uitleg: "Link naar alle artikelen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "comparison-table": {
+    uitleg:
+      "Een vergelijkingstabel voor pakketten: kolommen per plan met prijs en knop, rijen per kenmerk in groepen, met vinkjes, streepjes of tekst. Eén plan licht op als aanbevolen; scrolt zijwaarts op kleine schermen.",
+    props: [
+      {
+        component: "ComparisonTable",
+        rijen: [
+          { naam: "plans", type: "{ name, price, period?, href?, highlighted? }[]", uitleg: "De pakketten (verplicht)." },
+          { naam: "features", type: "{ group, rows: { feature, values }[] }[]", uitleg: "Kenmerken per groep; values per plan: true, false of tekst (verplicht)." },
+          { naam: "cta", type: "string", standaard: "\"Kies\"", uitleg: "Tekst op de knoppen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "contact-section": {
+    uitleg:
+      "Een complete contactsectie: links de kop en manieren om contact op te nemen, rechts een formulier dat bij verlaten van een veld controleert en na versturen een persoonlijk bedankje toont. Geef onSubmit mee om het bericht echt te versturen.",
+    props: [
+      {
+        component: "ContactSection",
+        rijen: [
+          { naam: "title / intro", type: "string", uitleg: "Kop en uitleg." },
+          { naam: "methods", type: "{ label, value, href?, icon }[]", standaard: "[]", uitleg: "Contactmanieren links." },
+          { naam: "subjects", type: "string[]", uitleg: "Keuzes voor het onderwerp." },
+          { naam: "onSubmit", type: "(data: { name, email, subject, message }) => void | Promise<void>", uitleg: "Versturen; bij een fout toont het formulier een melding." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "not-found-section": {
+    uitleg:
+      "Een 404-pagina die niet als een doodlopende weg voelt: een groot omlijnd 404 met een zwevende gloed, uitleg, een zoekveld en snelle links. Het zoekveld is een gewoon formulier, dus het werkt zonder JavaScript.",
+    props: [
+      {
+        component: "NotFoundSection",
+        rijen: [
+          { naam: "title / text", type: "string", uitleg: "Kop en uitleg." },
+          { naam: "searchAction", type: "string", standaard: "\"/zoeken\"", uitleg: "Waar het zoekformulier naartoe gaat (GET met ?q=)." },
+          { naam: "links", type: "{ label, href }[]", standaard: "[]", uitleg: "Snelle links onderaan." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "waitlist-section": {
+    uitleg:
+      "Een wachtlijstblok voor een lancering: label met pulserend stipje, grote kop, een e-mailveld met knop op één regel, avatars met het aantal aanmeldingen en een bedankje dat inschuift. Geef onJoin mee om het adres op te slaan.",
+    props: [
+      {
+        component: "WaitlistSection",
+        rijen: [
+          { naam: "badge / title / text", type: "string", uitleg: "Label, kop en uitleg." },
+          { naam: "count", type: "number", standaard: "1240", uitleg: "Aantal mensen op de lijst." },
+          { naam: "onJoin", type: "(email: string) => void | Promise<void>", uitleg: "Opslaan van het adres." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "integrations-section": {
+    uitleg:
+      "Een blok over koppelingen: links de uitleg, rechts een raster van acht tegels rond je eigen logo. Lichtpulsen lopen over de lijnen naar het hart en de tegels lichten op bij hover. Puur CSS.",
+    props: [
+      {
+        component: "IntegrationsSection",
+        rijen: [
+          { naam: "integrations", type: "{ name, icon, color? }[]", uitleg: "Acht koppelingen (verplicht)." },
+          { naam: "center", type: "ReactNode", uitleg: "Je logo in het midden." },
+          { naam: "eyebrow / title / text", type: "string", uitleg: "Label, kop en uitleg." },
+          { naam: "action", type: "ReactNode", uitleg: "Knop onder de uitleg." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "process-section": {
+    uitleg:
+      "Een werkwijze in stappen: genummerde kaarten naast elkaar met een lijn die zich vult, en per stap een icoon, titel, uitleg en doorlooptijd. Op telefoons staan de stappen onder elkaar.",
+    props: [
+      {
+        component: "ProcessSection",
+        rijen: [
+          { naam: "steps", type: "{ title, text, icon?, duration? }[]", uitleg: "De stappen (verplicht)." },
+          { naam: "eyebrow / title", type: "string", uitleg: "Label en kop." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van de lijn en nummers." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "announcement-bar": {
+    uitleg:
+      "Een smalle balk boven je site met een label, een korte zin met pijl en een glans die er af en toe overheen trekt. Weg te klikken met een soepele overgang; met storageKey blijft hij weg, ook na herladen.",
+    props: [
+      {
+        component: "AnnouncementBar",
+        rijen: [
+          { naam: "children", type: "ReactNode", uitleg: "De tekst." },
+          { naam: "label", type: "string", standaard: "\"Nieuw\"", uitleg: "Label links." },
+          { naam: "href", type: "string", uitleg: "Maak de tekst een link." },
+          { naam: "storageKey", type: "string", uitleg: "Onthoud het wegklikken in localStorage." },
+          { naam: "dismissible", type: "boolean", standaard: "true", uitleg: "Toon het kruisje." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "testimonials-section": {
+    uitleg:
+      "Ervaringen in een rustig metselwerk van kaarten: één uitgelichte quote groot en donker, de rest licht eromheen, met sterren, naam, functie en bedrijf. De kolommen verdelen zich vanzelf.",
+    props: [
+      {
+        component: "TestimonialsSection",
+        rijen: [
+          { naam: "items", type: "{ quote, name, role?, company?, rating?, featured? }[]", uitleg: "De ervaringen (verplicht)." },
+          { naam: "eyebrow / title", type: "string", uitleg: "Label en kop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "changelog-section": {
+    uitleg:
+      "Een changelog zoals bij goede software: per versie de datum links (op grote schermen blijft die staan), rechts een titel, gekleurde labels (nieuw, verbeterd, opgelost) en de wijzigingen op een tijdlijn.",
+    props: [
+      {
+        component: "ChangelogSection",
+        rijen: [
+          { naam: "releases", type: "{ version, date, title, summary?, changes: { type: \"new\" | \"improved\" | \"fixed\", text }[] }[]", uitleg: "De versies (verplicht)." },
+          { naam: "title", type: "string", standaard: "\"Wat is er nieuw\"", uitleg: "Kop." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "expandable-card": {
+    uitleg:
+      "Een compacte rij die bij een klik uitgroeit tot een grote kaart in het midden van het scherm, en bij sluiten terugkrimpt naar zijn plek. De overgang meet waar de rij staat (FLIP), dus het voelt als één element. Sluit met Escape, het kruisje of ernaast klikken.",
+    props: [
+      {
+        component: "ExpandableCard",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Titel (verplicht)." },
+          { naam: "subtitle", type: "string", uitleg: "Regel onder de titel." },
+          { naam: "media", type: "ReactNode", uitleg: "Beeld of verloop, klein in de rij en groot in de kaart (verplicht)." },
+          { naam: "cta", type: "string", standaard: "\"Bekijk\"", uitleg: "Tekst op de knop in de rij." },
+          { naam: "children", type: "ReactNode", uitleg: "De inhoud van de grote kaart." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "profile-card": {
+    uitleg:
+      "Een profielkaart met een gekleurde banner, een avatar die eroverheen valt, statistieken, vaardigheden en twee knoppen. Zonder foto worden het initialen op een verloop in je eigen kleur.",
+    props: [
+      {
+        component: "ProfileCard",
+        rijen: [
+          { naam: "name / role", type: "string", uitleg: "Naam en functie (verplicht)." },
+          { naam: "location", type: "string", uitleg: "Plaats rechtsboven." },
+          { naam: "image", type: "string", uitleg: "Foto (url); zonder foto initialen." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Kleur van banner en avatar." },
+          { naam: "stats", type: "{ label, value }[]", standaard: "[]", uitleg: "Drie statistieken." },
+          { naam: "skills", type: "string[]", standaard: "[]", uitleg: "Vaardigheden als labels." },
+          { naam: "actions", type: "ReactNode", uitleg: "Twee knoppen onderaan." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "article-card": {
+    uitleg:
+      "Een blogkaart waarvan het beeld bij hover langzaam inzoomt, met categorie, datum, leestijd, een titel waaronder een lijn groeit en de auteur. De hele kaart is één link; zonder beeld een verloop.",
+    props: [
+      {
+        component: "ArticleCard",
+        rijen: [
+          { naam: "title", type: "string", uitleg: "Titel (verplicht)." },
+          { naam: "excerpt", type: "string", uitleg: "Korte samenvatting (twee regels)." },
+          { naam: "category / date / readingTime / author", type: "string", uitleg: "Gegevens rond de titel." },
+          { naam: "image", type: "string", uitleg: "Beeld (url)." },
+          { naam: "gradient", type: "string", uitleg: "Verloop zonder beeld." },
+          { naam: "...props", type: "AnchorHTMLAttributes", uitleg: "href en andere link-attributen." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "music-card": {
+    uitleg:
+      "Een kleine muziekspeler: hoes met een equalizer die danst tijdens het afspelen, een aanklikbare voortgangsbalk en knoppen voor vorige, afspelen en volgende. Alleen de weergave; koppel je eigen audio via onPlayChange.",
+    props: [
+      {
+        component: "MusicCard",
+        rijen: [
+          { naam: "tracks", type: "{ title, artist, duration, cover? }[]", uitleg: "De nummers; duur in seconden (verplicht)." },
+          { naam: "onPlayChange", type: "(playing: boolean, index: number) => void", uitleg: "Bij afspelen en pauzeren." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "weather-card": {
+    uitleg:
+      "Een weerkaart met een levend icoon: de zon draait langzaam, wolken drijven en regen valt. Met temperatuur, plaats, omschrijving, hoogste en laagste temperatuur en de komende uren. Puur CSS.",
+    props: [
+      {
+        component: "WeatherCard",
+        rijen: [
+          { naam: "city / temperature", type: "string / number", uitleg: "Plaats en temperatuur (verplicht)." },
+          { naam: "condition", type: "\"sunny\" | \"cloudy\" | \"rainy\"", uitleg: "Het weer; bepaalt icoon en achtergrond (verplicht)." },
+          { naam: "description", type: "string", uitleg: "Omschrijving." },
+          { naam: "high / low", type: "number", uitleg: "Hoogste en laagste temperatuur." },
+          { naam: "hourly", type: "{ time, temperature, condition }[]", standaard: "[]", uitleg: "De komende uren (maximaal vijf)." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "browser-frame": {
+    uitleg:
+      "Een browserrand om een screenshot of live voorbeeld: stoplichtjes, terug- en vooruitknoppen en een adresbalk met slotje. Je eigen inhoud komt eronder; licht en donker, puur CSS.",
+    props: [
+      {
+        component: "BrowserFrame",
+        rijen: [
+          { naam: "url", type: "string", standaard: "\"reactly.nl\"", uitleg: "Adres in de balk." },
+          { naam: "children", type: "ReactNode", uitleg: "De inhoud van het venster." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "phone-frame": {
+    uitleg:
+      "Een telefoon met dunne rand, zijknoppen, cameraeiland en statusbalk met tijd en batterij. De inhoud scrolt binnen het scherm; de maat schaalt met de breedte. Puur CSS.",
+    props: [
+      {
+        component: "PhoneFrame",
+        rijen: [
+          { naam: "time", type: "string", standaard: "\"10:24\"", uitleg: "Tijd in de statusbalk." },
+          { naam: "statusBar", type: "\"light\" | \"dark\"", standaard: "\"dark\"", uitleg: "Lichte of donkere statusbalk." },
+          { naam: "children", type: "ReactNode", uitleg: "Het scherm." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "ticket-card": {
+    uitleg:
+      "Een toegangskaartje: links de gegevens, rechts een afscheurstrook met stoel en barcode, gescheiden door een geperforeerde lijn met halve rondjes. De barcode wordt uit de code berekend. Puur CSS.",
+    props: [
+      {
+        component: "TicketCard",
+        rijen: [
+          { naam: "event / date / code", type: "string", uitleg: "Naam, datum en code (verplicht)." },
+          { naam: "time / venue / seat", type: "string", uitleg: "Tijd, locatie en stoel." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Accentkleur." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
+  "project-card": {
+    uitleg:
+      "Een projectkaart voor een dashboard: status, een voortgangsbalk die zich vult, taken, deadline en het team als overlappende avatars. Kleurt mee met een tint per project.",
+    props: [
+      {
+        component: "ProjectCard",
+        rijen: [
+          { naam: "title / progress", type: "string / number", uitleg: "Naam en voortgang 0-100 (verplicht)." },
+          { naam: "client / status / due", type: "string", uitleg: "Klant, status en deadline." },
+          { naam: "tasks", type: "[number, number]", uitleg: "Afgeronde en totale taken." },
+          { naam: "team", type: "string[]", standaard: "[]", uitleg: "Namen; wordt initialen." },
+          { naam: "color", type: "string", standaard: "\"#6366f1\"", uitleg: "Tint van het project." },
+          KLASSE,
+        ],
+      },
+    ],
+  },
   "flickering-grid": {
     uitleg:
       "Een raster van kleine vakjes die willekeurig oplichten en uitdoven, als een levend schermpje achter je content. Eén canvas, scherp op elk scherm, stopt buiten beeld en staat stil bij beweging verminderen.",

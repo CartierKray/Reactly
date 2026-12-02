@@ -1,0 +1,27 @@
+/* Weather Card: wolken drijven en regen valt (Tailwind CSS v4). */
+@theme {
+  --animate-weather-drift: weather-drift 6s ease-in-out infinite alternate;
+  --animate-weather-rain: weather-rain 0.9s linear infinite;
+
+  @keyframes weather-drift {
+    from {
+      transform: translateX(-3px);
+    }
+    to {
+      transform: translateX(4px);
+    }
+  }
+  @keyframes weather-rain {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

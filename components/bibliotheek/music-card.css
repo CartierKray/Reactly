@@ -1,0 +1,13 @@
+/* Music Card: de equalizer danst tijdens het afspelen (Tailwind CSS v4). */
+@theme {
+  --animate-music-bar: music-bar 0.9s ease-in-out infinite alternate;
+
+  @keyframes music-bar {
+    from {
+      transform: scaleY(0.2);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
