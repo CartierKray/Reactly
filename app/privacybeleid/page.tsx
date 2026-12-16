@@ -77,7 +77,12 @@ export default function PrivacybeleidPage() {
                   <strong>Vercel</strong>: host de website;
                 </li>
                 <li>
-                  <strong>Google</strong>: statistieken en advertenties, alleen na jouw toestemming.
+                  <strong>Google</strong>: statistieken en advertenties, alleen na jouw toestemming;
+                </li>
+                <li>
+                  <strong>Meta</strong> (Facebook en Instagram): meten of onze advertenties tot een aanvraag leiden,
+                  alleen na jouw toestemming voor marketing. Google en Meta kunnen gegevens ook buiten de EU
+                  verwerken.
                 </li>
               </ul>
             </>
