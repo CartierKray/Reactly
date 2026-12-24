@@ -60,7 +60,7 @@ export default function Hero() {
       </div>
 
       {/* ── Inhoud ──────────────────────────────────────────────────────── */}
-      <div className="mx-auto flex h-full w-full max-w-[1280px] items-center px-5 pb-16 pt-[72px] sm:px-6 lg:px-8 max-lg:dark:items-end max-lg:dark:pb-[clamp(3rem,8svh,5rem)]">
+      <div className="mx-auto flex h-full w-full max-w-[1280px] items-center px-5 pb-16 pt-[72px] sm:px-6 lg:px-8 max-lg:dark:items-end max-lg:dark:pb-[clamp(4.75rem,11.5svh,5.75rem)]">
         <div className="grid w-full items-center gap-6 lg:dark:grid-cols-[1.08fr_1fr]">
           <div className="relative z-10 mx-auto w-full max-w-3xl text-center lg:dark:mx-0 lg:dark:max-w-none lg:dark:text-left">
             <h1 className="flex flex-col items-center lg:dark:items-start">
@@ -91,7 +91,7 @@ export default function Hero() {
             </p>
 
             <div
-              className="enter mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4 lg:dark:justify-start"
+              className="enter mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4 lg:dark:justify-start"
               style={at(820)}
             >
               <ButtonLink href="/componenten" size="lg" arrow="right">
@@ -103,7 +103,7 @@ export default function Hero() {
             </div>
 
             <ul
-              className="enter mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[12px] text-white/70 lg:dark:justify-start"
+              className="enter mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:mt-9 text-[12px] text-white/70 lg:dark:justify-start"
               style={at(980, 10)}
             >
               {FEITEN.map((f) => (

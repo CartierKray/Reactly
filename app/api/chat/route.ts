@@ -57,6 +57,7 @@ Dat doet Reactly ook, maar op een eigen website: ${BUREAU.home}. Noem zelf geen 
 📧 E-mail: ${SITE.email}
 🕒 Openingstijden:
 ${OPENING_HOURS.map((d) => `- ${d.day}: ${formatHours(d)}`).join("\n")}
+- Feestdagen: Gesloten
 
 ---
 

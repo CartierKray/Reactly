@@ -6,6 +6,8 @@
  * de ene plek anders is dan op de andere.
  */
 
+import { holidayName } from "./holidays";
+
 /**
  * www.reactly.nl is de website voor klanten die hun site laten maken (eigen
  * project: reactly-landingspagina). Dit project is Reactly All Access, voor
@@ -65,7 +67,7 @@ export const SITE = {
 
 export type OpeningDay = { day: string; short: string; open?: string; close?: string };
 
-/** Openingstijden zoals ze op de vorige site stonden. */
+/** Openingstijden zoals ze op de vorige site stonden. Op feestdagen zijn we gesloten. */
 export const OPENING_HOURS: OpeningDay[] = [
   { day: "Maandag", short: "Ma", open: "08:00", close: "19:00" },
   { day: "Dinsdag", short: "Di", open: "08:00", close: "19:00" },
@@ -78,18 +80,25 @@ export const OPENING_HOURS: OpeningDay[] = [
 
 export const formatHours = (d: OpeningDay) => (d.open ? `${d.open} – ${d.close}` : "Gesloten");
 
-/** Uren en minuten in Nederlandse tijd, ook als de server in UTC draait. */
+/** De dag en het tijdstip in Nederland, ook als de server in UTC draait. */
 function amsterdamNow(now: Date) {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Amsterdam",
     weekday: "short",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
+    hourCycle: "h23",
   }).formatToParts(now);
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
   const index = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(get("weekday"));
-  return { index: index < 0 ? 0 : index, minutes: Number(get("hour")) * 60 + Number(get("minute")) };
+  return {
+    index: index < 0 ? 0 : index,
+    minutes: Number(get("hour")) * 60 + Number(get("minute")),
+    holiday: holidayName(Number(get("year")), Number(get("month")), Number(get("day"))),
+  };
 }
 
 const toMinutes = (t: string) => {
@@ -99,15 +108,17 @@ const toMinutes = (t: string) => {
 
 /** Zijn we op dit moment bereikbaar? (Voor de chat en de terugbelkaart.) */
 export function isOpenNow(now: Date = new Date()): boolean {
-  const { index, minutes } = amsterdamNow(now);
+  const { index, minutes, holiday } = amsterdamNow(now);
   const d = OPENING_HOURS[index];
-  if (!d?.open || !d?.close) return false;
+  if (holiday || !d?.open || !d?.close) return false;
   return minutes >= toMinutes(d.open) && minutes < toMinutes(d.close);
 }
 
-/** "Vandaag bereikbaar van 08:00 tot 19:00" of "Vandaag gesloten". */
+/** "Vandaag bereikbaar van 08:00 tot 19:00", "Vandaag gesloten" of "Vandaag gesloten, het is eerste kerstdag". */
 export function todayOpeningLabel(now: Date = new Date()): string {
-  const d = OPENING_HOURS[amsterdamNow(now).index];
+  const { index, holiday } = amsterdamNow(now);
+  const d = OPENING_HOURS[index];
+  if (holiday) return `Vandaag gesloten, het is ${holiday}`;
   if (!d?.open || !d?.close) return "Vandaag gesloten";
   return `Vandaag bereikbaar van ${d.open} tot ${d.close}`;
 }

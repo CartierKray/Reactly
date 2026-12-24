@@ -97,6 +97,10 @@ export default function ContactSection({ heading = true, className }: { heading?
                     <dd className={d.open ? "tabular-nums text-white/90" : "text-white/40"}>{formatHours(d)}</dd>
                   </div>
                 ))}
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/55">Feestdagen</dt>
+                  <dd className="text-white/40">Gesloten</dd>
+                </div>
               </dl>
             </div>
           </Reveal>
