@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 
+import AllAccessVragen from "@/components/site/AllAccessVragen";
 import { ButtonLink } from "@/components/site/Button";
 import ContactSection from "@/components/site/ContactSection";
-import FaqSection from "@/components/site/FaqSection";
 import PageHero from "@/components/site/PageHero";
-import { FAQ_GROUPS } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { paginaMeta } from "@/lib/seo";
 
 export const metadata: Metadata = paginaMeta({
   titel: "Contact",
-  beschrijving: "Neem contact op met Reactly in Velsen-Noord. Bel, mail, WhatsApp of plan een vrijblijvende kennismaking; binnen 24 uur een voorstel op maat.",
+  beschrijving: "Een vraag over een component, je abonnement of een samenwerking? Mail, bel of WhatsApp met Reactly. We reageren binnen één werkdag.",
   pad: "/contact",
 });
 
@@ -23,10 +22,10 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Laten we <span className="text-gradient">kennismaken</span>
+            Stel je <span className="text-gradient">vraag</span>
           </>
         }
-        lede="Vertel ons over je plannen. We reageren binnen één werkdag, en binnen 24 uur heb je een voorstel op maat."
+        lede="Over een component, je abonnement of een samenwerking. We reageren binnen één werkdag."
         actions={
           <>
             <ButtonLink href={SITE.phone.href} size="lg">
@@ -39,7 +38,7 @@ export default function ContactPage() {
         }
       />
       <ContactSection heading={false} className="pt-16 md:pt-20" />
-      <FaqSection items={FAQ_GROUPS[0].items} />
+      <AllAccessVragen className="pt-0 md:pt-0" />
     </>
   );
 }

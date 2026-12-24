@@ -1,10 +1,10 @@
 /**
  * components/site/CtaBand.tsx  (Server Component)
  *
- * Filmische afsluiter vóór het contactblok: een diep vlak (nachtblauw in
- * licht, bijna zwart in donker) met zacht licht, drijvende rook, raster,
- * filmkorrel en de zwarte Rubik's cube: vanaf laptop groot en bewegend, half
- * over de rand van het vlak. Het accent zit alleen in de knop.
+ * Filmische afsluiter: een diep vlak (nachtblauw in licht, bijna zwart in
+ * donker) met zacht licht, drijvende rook, raster, filmkorrel en de zwarte
+ * Rubik's cube: vanaf laptop groot en bewegend, half over de rand van het vlak.
+ * Voor wie liever laat bouwen: de knop gaat naar www.reactly.nl.
  */
 
 import { ButtonLink } from "./Button";
@@ -13,15 +13,15 @@ import { CubeStage } from "./CubeStage";
 import Smoke from "./Smoke";
 import { Container } from "./Layout";
 import Reveal from "./Reveal";
-import { SITE } from "@/lib/site";
+import { BUREAU } from "@/lib/site";
 
 export default function CtaBand({
   title = (
     <>
-      Klaar om je merk naar een <span className="text-gradient">hoger niveau</span> te tillen?
+      Liever een website <span className="text-gradient">volledig op maat?</span>
     </>
   ),
-  text = "Plan een vrijblijvende kennismaking. Binnen 24 uur heb je een voorstel op maat, met planning en investering.",
+  text = "Geen tijd om zelf te bouwen? Het team achter deze componenten ontwerpt en bouwt je website, van eerste schets tot livegang.",
 }: {
   title?: React.ReactNode;
   text?: string;
@@ -51,11 +51,11 @@ export default function CtaBand({
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-[14px] leading-relaxed text-white/70 md:text-[15.5px] lg:mx-0">{text}</p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                <ButtonLink href="/offerte" size="lg" arrow="right">
-                  Start je aanvraag
+                <ButtonLink href={BUREAU.home} external={false} size="lg" arrow="right">
+                  Website laten maken
                 </ButtonLink>
-                <ButtonLink href={SITE.phone.href} variant="glass" size="lg">
-                  Bel {SITE.phone.display}
+                <ButtonLink href="/contact" variant="glass" size="lg">
+                  Stel een vraag
                 </ButtonLink>
               </div>
             </div>

@@ -9,38 +9,35 @@
  *    scrollen altijd de donkere/glazen balk;
  *  - kleine hoofdletters met een lijntje bij hover en op de huidige pagina;
  *  - schuift weg bij omlaag scrollen en komt terug bij omhoog scrollen;
- *  - "Diensten" opent een megamenu met icoontegels, pakketten en een
- *    CTA-tegel;
+ *  - "Componenten" opent een megamenu met de categorieën, de nieuwste
+ *    componenten en een tegel voor All Access;
  *  - desktop: geen hamburger (alle links staan in de balk); telefoon en
- *    tablet: link-icoontje (contact en delen), bellen en het premium menu.
+ *    tablet: link-icoontje (contact en delen), inloggen en het premium menu.
  *
- * "Offerte aanvragen" is een gewone link naar /offerte; de OfferteProvider
- * vangt de klik op en opent de aanvraag als venster.
+ * De nieuwste componenten en het aantal komen als props van de server: zo
+ * hoeft de hele lijst (lib/bibliotheek.ts) niet mee naar elke pagina.
  */
 
 import * as React from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, CircleUserRound, Menu } from "lucide-react";
 
-import { Wordmark } from "./Brand";
+import { AllAccessMerk } from "./Brand";
 import { IconTile } from "./Button";
 import ContactShare from "./ContactShare";
 import { RubikCube } from "./RubikCube";
 import { ThemeToggle } from "./ThemeToggle";
-import { trackContact } from "@/lib/analytics";
-import { NAV_LINKS, PACKAGE_GROUPS, SERVICES, euro } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { CATEGORIEEN } from "@/lib/bibliotheek-categorieen";
+import { NAV_LINKS } from "@/lib/content";
+import { BUREAU } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { dienstHref } from "@/lib/landing";
 
 // Het mobiele menu (met Radix Dialog) laadt pas bij de eerste keer openen.
 const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
 
-const POPULAR = PACKAGE_GROUPS.flatMap((g) => g.packages).slice(0, 4);
-
-export default function Navbar() {
+export default function Navbar({ nieuw, aantal }: { nieuw: { slug: string; titel: string; toon: string }[]; aantal: number }) {
   const pathname = usePathname() ?? "/";
   const overlay = pathname === "/";
 
@@ -100,7 +97,7 @@ export default function Navbar() {
     setMegaOpen(true);
   };
 
-  /* Pijltje van het paneel precies onder "Diensten". */
+  /* Pijltje van het paneel precies onder "Componenten". */
   React.useLayoutEffect(() => {
     if (!megaOpen) return;
     const t = triggerRef.current?.getBoundingClientRect();
@@ -142,7 +139,7 @@ export default function Navbar() {
     if (href.startsWith("/#")) return false;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
-  const dienstenActive = pathname.startsWith("/diensten");
+  const bibliotheekActief = pathname.startsWith("/componenten") && !NAV_LINKS.some((l) => isActive(l.href));
 
   const linkBase =
     "group/link relative flex h-16 items-center text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:rounded-md xl:text-[10.5px]";
@@ -190,10 +187,10 @@ export default function Navbar() {
           <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
             <Link
               href="/"
-              aria-label="Reactly — naar de homepage"
+              aria-label="Reactly All Access, naar de startpagina"
               className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <Wordmark />
+              <AllAccessMerk />
             </Link>
 
             {/* Desktop */}
@@ -204,7 +201,7 @@ export default function Navbar() {
                     ref={triggerRef}
                     type="button"
                     aria-expanded={megaOpen}
-                    aria-controls="mega-diensten"
+                    aria-controls="mega-componenten"
                     onMouseEnter={openMega}
                     onMouseLeave={scheduleClose}
                     onPointerDown={(e) => (pointer.current = e.pointerType)}
@@ -214,11 +211,11 @@ export default function Navbar() {
                       if (!keyboard && pointer.current === "mouse") return;
                       if (Date.now() - openedAt.current > 350) setMegaOpen(false);
                     }}
-                    className={cn(linkBase, "gap-1.5", linkColor(megaOpen || dienstenActive))}
+                    className={cn(linkBase, "gap-1.5", linkColor(megaOpen || bibliotheekActief))}
                   >
                     <span className="relative">
-                      Diensten
-                      <span aria-hidden className={underline(megaOpen || dienstenActive)} />
+                      Componenten
+                      <span aria-hidden className={underline(megaOpen || bibliotheekActief)} />
                     </span>
                     <ChevronDown
                       className={cn("h-3.5 w-3.5 transition-transform duration-300", megaOpen && "rotate-180")}
@@ -240,12 +237,21 @@ export default function Navbar() {
                     </Link>
                   </li>
                 ))}
+                <li className="hidden xl:block">
+                  <a href={BUREAU.home} className={cn(linkBase, "gap-1", linkColor(false))}>
+                    <span className="relative">
+                      Website laten maken
+                      <span aria-hidden className={underline(false)} />
+                    </span>
+                    <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden />
+                  </a>
+                </li>
               </ul>
             </nav>
 
-            {/* Rechts. Desktop: thema en de offerteknop (geen hamburger: alle links
-                staan al in de balk). Telefoon en tablet, zoals BeterLease: het
-                link-icoontje met onze gegevens en delen, bellen en het menu. */}
+            {/* Rechts. Desktop: thema, inloggen en lid worden (geen hamburger: alle
+                links staan al in de balk). Telefoon en tablet: het link-icoontje met
+                onze gegevens en delen, inloggen en het menu. */}
             <div className="flex items-center gap-1">
               <span className="hidden lg:contents">
                 <ThemeToggle className={iconBtn} />
@@ -253,19 +259,19 @@ export default function Navbar() {
               <span className="lg:hidden">
                 <ContactShare className={iconBtn} />
               </span>
-              <a
-                href={SITE.phone.href}
-                aria-label={`Bel ons: ${SITE.phone.display}`}
-                onClick={() => trackContact("phone", "navbar")}
+              <Link
+                href="/account"
+                aria-label="Inloggen bij Mijn Reactly"
+                title="Inloggen"
                 className={cn(
-                  "grid h-10 w-10 place-items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden",
+                  "grid h-10 w-10 place-items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   iconBtn,
                 )}
               >
-                <Phone className="h-[17px] w-[17px]" strokeWidth={1.9} aria-hidden />
-              </a>
-              <Link href="/offerte" className="btn btn-primary btn-sm ml-1.5 hidden sm:inline-flex">
-                Offerte aanvragen
+                <CircleUserRound className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden />
+              </Link>
+              <Link href="/componenten/all-access" className="btn btn-primary btn-sm ml-1.5 hidden sm:inline-flex">
+                Word lid
               </Link>
               <button
                 type="button"
@@ -286,12 +292,12 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Megamenu "Diensten" */}
+          {/* Megamenu "Componenten" */}
           <div
             ref={panelRef}
-            id="mega-diensten"
+            id="mega-componenten"
             role="region"
-            aria-label="Diensten"
+            aria-label="Componenten"
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
             className={cn(
@@ -314,68 +320,65 @@ export default function Navbar() {
             <div className="grid grid-cols-[1fr_300px] gap-3 rounded-2xl border border-line bg-surface-elevated p-3 shadow-dialog">
               <div className="p-2">
                 <p className="px-2.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
-                  Wat we voor je doen
+                  In de bibliotheek
                 </p>
-                <ul className="mt-2 grid grid-cols-2 gap-0.5 xl:grid-cols-3">
-                  {SERVICES.map((s) => (
-                    <li key={s.id}>
-                      <Link
-                        href={dienstHref(s.id)}
+                {/* Gewone links (geen next/link): het overzicht leest de categorie uit het adres bij het laden. */}
+                <ul className="mt-2 grid grid-cols-2 gap-0.5">
+                  {CATEGORIEEN.map((c) => (
+                    <li key={c.slug}>
+                      <a
+                        href={`/componenten?categorie=${c.slug}`}
                         className="group flex items-center gap-3.5 rounded-xl p-2.5 transition-colors duration-200 hover:bg-surface-sunken"
                       >
-                        <IconTile icon={s.icon} className="h-10 w-10" />
+                        <IconTile icon={c.icon} className="h-10 w-10" />
                         <span className="min-w-0">
-                          <span className="block text-[13px] font-semibold text-ink transition-colors group-hover:text-brand-fg">
-                            {s.title}
-                          </span>
-                          <span className="block truncate text-[11.5px] text-ink-muted">{s.short}</span>
+                          <span className="block text-[13px] font-semibold text-ink transition-colors group-hover:text-brand-fg">{c.titel}</span>
+                          <span className="block text-[11.5px] leading-snug text-ink-muted">{c.uitleg}</span>
                         </span>
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-2 flex items-center justify-between border-t border-line px-2.5 pt-3 text-[12px]">
-                  <Link href="/diensten" className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-brand-fg">
-                    Alle diensten
+                  <Link href="/componenten" className="group inline-flex items-center gap-1.5 font-semibold text-ink hover:text-brand-fg">
+                    Alle {aantal} componenten
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </Link>
-                  <span className="text-ink-subtle">Offerte binnen 24 uur</span>
+                  <span className="text-ink-subtle">React en Tailwind CSS v4</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-3">
                 <div className="rounded-xl bg-surface-sunken p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">Populaire pakketten</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">Net toegevoegd</p>
                   <ul className="mt-2.5 space-y-0.5">
-                    {POPULAR.map((p) => (
-                      <li key={p.title}>
+                    {nieuw.map((o) => (
+                      <li key={o.slug}>
                         <Link
-                          href="/diensten#pakketten"
-                          className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-surface hover:text-brand-fg"
+                          href={`/componenten/${o.slug}`}
+                          className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-surface hover:text-brand-fg"
                         >
-                          {p.title}
-                          <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-semibold text-ink-muted tabular-nums">
-                            {euro(p.price)}
-                          </span>
+                          <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: `rgb(${o.toon})`, boxShadow: `0 0 10px rgb(${o.toon} / 0.8)` }} />
+                          {o.titel}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <Link
-                  href="/contact"
+                  href="/componenten/all-access"
                   className="deep group relative flex min-h-[150px] flex-1 overflow-hidden rounded-xl bg-page p-5 text-white"
                 >
                   <div aria-hidden className="absolute -right-10 -top-10 h-48 w-48 bg-[radial-gradient(closest-side,var(--deep-glow-a),transparent)]" />
                   <div aria-hidden className="absolute -bottom-16 -left-10 h-40 w-40 bg-[radial-gradient(closest-side,var(--deep-glow-b),transparent)]" />
                   <RubikCube size={38} className="absolute right-1 top-1 opacity-90" />
                   <div className="relative mt-auto pr-16">
-                    <p className="text-[14px] font-semibold">Gratis strategiegesprek</p>
+                    <p className="text-[14px] font-semibold">Reactly All Access</p>
                     <p className="mt-1 text-[11.5px] leading-relaxed text-white/65">
-                      Ontdek waar jouw grootste groeikansen liggen.
+                      De broncode van alles, ook van wat er nog bij komt.
                     </p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-                      Plan een kennismaking
+                      Bekijk het abonnement
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                     </span>
                   </div>

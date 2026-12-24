@@ -3,27 +3,26 @@
 /**
  * components/site/ContactForm.tsx
  *
- * Het contactformulier. Verstuurt via dezelfde ingang als de offerte en de
- * chat (submitLead → /api/leads): naar cartierkray@gmail.com vanaf
- * info@reactly.nl, met een bevestigingsmail aan de klant. Validatie in de
+ * Het contactformulier. Verstuurt via dezelfde ingang als de aanvraag in het
+ * ledendashboard en de chat (submitLead → /api/leads): naar LEAD_TO_EMAIL vanaf
+ * info@reactly.nl, met een bevestigingsmail aan de afzender. Validatie in de
  * browser én op de server, meldingen bij het veld, een honeypot tegen bots,
  * en ?pakket=… vult onderwerp en bericht alvast in.
  */
 
 import * as React from "react";
-import Link from "next/link";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 
 import { toast } from "@/components/ui/use-toast";
 import { submitLead, toFieldErrorMap } from "@/lib/leads/client";
+import { BUREAU } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const SUBJECTS = [
-  { value: "Offerte", label: "Ik wil een offerte aanvragen" },
-  { value: "webdesign", label: "Vraag over webdesign of development" },
-  { value: "marketing", label: "Vraag over marketing, SEO of ads" },
-  { value: "Technisch", label: "Technische vraag over mijn website" },
-  { value: "kosten", label: "Vraag over kosten en pakketten" },
+  { value: "all-access", label: "Reactly All Access" },
+  { value: "component", label: "Vraag over een component" },
+  { value: "technisch", label: "Technische vraag" },
+  { value: "samenwerken", label: "Samenwerken" },
   { value: "Anders", label: "Anders" },
 ];
 
@@ -43,12 +42,12 @@ export default function ContactForm() {
   const messageRef = React.useRef<HTMLTextAreaElement>(null);
   const startedAt = React.useRef(Date.now());
 
-  // Komt de bezoeker van een pakket of dienst (?pakket=…), dan staat die al klaar.
+  // Komt de bezoeker van de All Access-knop (?pakket=…), dan staat dat al klaar.
   React.useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("pakket");
     if (!p) return;
     setPakket(p);
-    if (subjectRef.current && !subjectRef.current.value) subjectRef.current.value = "Offerte";
+    if (subjectRef.current && !subjectRef.current.value) subjectRef.current.value = "all-access";
     if (messageRef.current && !messageRef.current.value) messageRef.current.value = `Ik heb interesse in: ${p}.\n\n`;
   }, []);
 
@@ -145,7 +144,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          placeholder="Vertel kort over je project, doelen en planning."
+          placeholder="Waar kunnen we je mee helpen?"
           className={cn(field, "resize-y")}
           aria-invalid={!!fouten.message || undefined}
         />
@@ -154,13 +153,13 @@ export default function ContactForm() {
 
       <p className="text-[11.5px] leading-relaxed text-ink-subtle sm:col-span-2">
         We gebruiken je gegevens alleen om contact met je op te nemen. Lees ons{" "}
-        <Link href="/privacybeleid" className="font-medium text-ink underline underline-offset-2 hover:text-brand-fg">
+        <a href={BUREAU.privacy} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-2 hover:text-brand-fg">
           privacybeleid
-        </Link>
-        . Liever alles in een paar klikken?{" "}
-        <Link href="/offerte" className="font-medium text-ink underline underline-offset-2 hover:text-brand-fg">
-          Stel je aanvraag samen
-        </Link>
+        </a>
+        . Een website laten maken?{" "}
+        <a href={BUREAU.aanvraag} className="font-medium text-ink underline underline-offset-2 hover:text-brand-fg">
+          Dat vraag je aan op reactly.nl
+        </a>
         .
       </p>
 

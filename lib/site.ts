@@ -7,26 +7,40 @@
  */
 
 /**
- * Het adres van de site. Zolang reactly.nl nog niet aan het Vercel-project
- * hangt, is dat het vercel.app-adres van productie; anders wijzen
- * deelvoorbeelden (Open Graph), canonical-links en structured data naar een
- * domein dat nog niet bestaat. Hangt er een eigen domein aan, dan wordt het
- * vanzelf www.reactly.nl. NEXT_PUBLIC_SITE_URL gaat altijd voor.
+ * www.reactly.nl is de website voor klanten die hun site laten maken (eigen
+ * project: reactly-landingspagina). Dit project is Reactly All Access, voor
+ * developers en designers. Alles wat met een opdracht te maken heeft, linkt
+ * daarom naar de hoofdsite.
+ */
+const HOOFDSITE = "https://www.reactly.nl";
+export const BUREAU = {
+  home: HOOFDSITE,
+  aanvraag: `${HOOFDSITE}/#aanvraag`,
+  privacy: `${HOOFDSITE}/privacybeleid`,
+  voorwaarden: `${HOOFDSITE}/algemene-voorwaarden`,
+} as const;
+
+/**
+ * Het adres van deze site. Zonder eigen domein aan het Vercel-project is dat
+ * het vercel.app-adres van productie, anders all-access.reactly.nl.
+ * NEXT_PUBLIC_SITE_URL gaat altijd voor.
  */
 function siteUrl(): string {
   const vast = process.env.NEXT_PUBLIC_SITE_URL;
   if (vast) return vast.replace(/\/+$/, "");
   const vercel = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel?.endsWith(".vercel.app")) return `https://${vercel}`;
-  return "https://www.reactly.nl";
+  return "https://all-access.reactly.nl";
 }
 
 export const SITE = {
   name: "Reactly",
+  /** De naam van deze site, voor titels en deelkaarten. */
+  titel: "Reactly All Access",
   url: siteUrl(),
-  tagline: "Webdesign & online marketing bureau",
+  tagline: "Componenten voor developers en designers",
   description:
-    "Reactly is een strategisch webdesign & online marketing bureau. Wij ontwerpen en bouwen conversiegerichte websites, landingspagina's en campagnes die groeien: bliksemsnel, SEO-geoptimaliseerd en met een ijzersterk design.",
+    "De componentenbibliotheek van Reactly voor developers en designers: React-componenten met Tailwind CSS v4 om live te bekijken, te kopiëren en mee verder te bouwen.",
   email: "info@reactly.nl",
   phone: {
     display: "+31 (0)6 18 89 13 46",
@@ -35,7 +49,7 @@ export const SITE = {
   },
   whatsapp: {
     href: "https://wa.me/31618891346?text=" +
-      encodeURIComponent("Hallo Reactly, ik heb interesse en zou graag meer informatie willen ontvangen."),
+      encodeURIComponent("Hallo Reactly, ik heb een vraag over All Access."),
   },
   address: {
     street: "Staalstraat 103",
@@ -98,17 +112,17 @@ export function todayOpeningLabel(now: Date = new Date()): string {
   return `Vandaag bereikbaar van ${d.open} tot ${d.close}`;
 }
 
+/** Hetzelfde bedrijf als op www.reactly.nl, met hetzelfde kenmerk (@id). */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "@id": `${SITE.url}/#organization`,
+    "@id": `${BUREAU.home}/#organization`,
     name: SITE.name,
-    url: SITE.url,
-    description: SITE.description,
+    url: BUREAU.home,
     email: SITE.email,
     telephone: SITE.phone.e164,
-    image: `${SITE.url}/opengraph-image`,
+    image: `${BUREAU.home}/opengraph-image.jpg`,
     priceRange: "€€",
     address: {
       "@type": "PostalAddress",
@@ -137,8 +151,9 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE.url}/#website`,
     url: SITE.url,
-    name: SITE.name,
+    name: SITE.titel,
+    description: SITE.description,
     inLanguage: "nl-NL",
-    publisher: { "@id": `${SITE.url}/#organization` },
+    publisher: { "@id": `${BUREAU.home}/#organization` },
   };
 }

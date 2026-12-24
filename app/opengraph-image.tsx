@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
+import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
+
 /**
  * app/opengraph-image.tsx
  *
@@ -11,7 +13,7 @@ import { ImageResponse } from "next/og";
  */
 
 export const runtime = "nodejs";
-export const alt = "Reactly, webdesign & online marketing bureau";
+export const alt = "Reactly All Access, componenten voor developers en designers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,15 +51,15 @@ export default async function OpengraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 22, letterSpacing: 7, color: "rgba(255,255,255,0.65)", textTransform: "uppercase", fontWeight: 500 }}>
-              Webdesign & online marketing
+              All Access
             </span>
-            <span style={{ fontSize: 70, lineHeight: 1.06, letterSpacing: -2.5, marginTop: 18, fontWeight: 500 }}>
-              Websites die écht converteren
+            <span style={{ fontSize: 62, lineHeight: 1.08, letterSpacing: -2.2, marginTop: 18, fontWeight: 500 }}>
+              Componenten voor React & Tailwind
             </span>
           </div>
           <div style={{ display: "flex", gap: 28, fontSize: 21, color: "rgba(255,255,255,0.6)", fontWeight: 500 }}>
-            <span>Websites vanaf € 499</span>
-            <span style={{ color: "#ffffff" }}>Offerte binnen 24 uur</span>
+            <span>{`${BIBLIOTHEEK_CIJFERS.componenten} componenten`}</span>
+            <span style={{ color: "#ffffff" }}>{`${BIBLIOTHEEK_CIJFERS.gratis} gratis`}</span>
           </div>
         </div>
       </div>

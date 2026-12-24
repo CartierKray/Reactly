@@ -25,24 +25,25 @@ import Spotlight from "@/components/site/Spotlight";
 import StilBuitenBeeld from "@/components/site/StilBuitenBeeld";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
+import { BIBLIOTHEEK_CIJFERS, ONDERDELEN } from "@/lib/bibliotheek";
 import { poppins } from "@/lib/fonts";
 import { SITE, organizationJsonLd, websiteJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Reactly | Webdesign & online marketing bureau voor websites die converteren",
-    template: "%s | Reactly",
+    default: "Reactly All Access | React-componenten voor developers en designers",
+    template: `%s | ${SITE.titel}`,
   },
   description: SITE.description,
-  applicationName: SITE.name,
+  applicationName: SITE.titel,
   authors: [{ name: SITE.name, url: SITE.url }],
   openGraph: {
     type: "website",
     locale: "nl_NL",
     url: SITE.url,
-    siteName: SITE.name,
-    title: "Reactly | Webdesign & online marketing bureau",
+    siteName: SITE.titel,
+    title: "Reactly All Access | React-componenten voor developers en designers",
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },
@@ -59,6 +60,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
 };
+
+/** De nieuwste componenten, voor het menu. */
+const NIEUW = ONDERDELEN.filter((o) => o.nieuw)
+  .slice(0, 4)
+  .map(({ slug, titel, toon }) => ({ slug, titel, toon }));
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -85,7 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SiteOnly>
               <RouteProgress />
               <Spotlight />
-              <Navbar />
+              <Navbar nieuw={NIEUW} aantal={BIBLIOTHEEK_CIJFERS.componenten} />
             </SiteOnly>
             <main id="main">{children}</main>
             <SiteOnly>

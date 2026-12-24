@@ -102,7 +102,7 @@ export default function Chat() {
             </button>
             <p className="text-sm font-semibold">Wist je dat?</p>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-              Onze AI-assistent beantwoordt je vragen over websites en marketing, dag en nacht.
+              Onze AI-assistent helpt je met de componenten en All Access, dag en nacht.
             </p>
             <span aria-hidden className="absolute -bottom-2 right-6 h-4 w-4 rotate-45 border-b border-r border-line bg-surface-elevated" />
           </div>

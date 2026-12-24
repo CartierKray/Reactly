@@ -1,9 +1,12 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /account
+Disallow: /api/
 
 # Host
-Host: https://www.reactly.nl
+Host: https://all-access.reactly.nl
 
 # Sitemaps
-Sitemap: https://www.reactly.nl/sitemap.xml
+Sitemap: https://all-access.reactly.nl/sitemap.xml

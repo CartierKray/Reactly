@@ -24,12 +24,10 @@ import {
 
 export type NavLink = { label: string; href: string; /** Alleen vanaf xl in de balk. */ wide?: boolean };
 
-// "Werkwijze" staat niet in de navigatie; Componenten (de bibliotheek met
-// Reactly All Access) wel.
+// "Componenten" opent het megamenu (Navbar) en staat daarom niet in deze lijst.
 export const NAV_LINKS: NavLink[] = [
-  { label: "Componenten", href: "/componenten" },
-  { label: "Prijzen", href: "/prijzen" },
-  { label: "FAQ", href: "/faq" },
+  { label: "All Access", href: "/componenten/all-access" },
+  { label: "Installatie", href: "/componenten/installatie" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -153,13 +151,13 @@ export const PACKAGE_GROUPS: PackageGroup[] = [
   {
     key: "web",
     label: "Web & Development",
-    intro: "Van strakke one-pager tot headless platform: gebouwd voor snelheid, vindbaarheid en conversie.",
+    intro: "Van complete bedrijfssite tot headless platform: gebouwd voor snelheid, vindbaarheid en conversie.",
     packages: [
       {
         title: "Start",
         price: 499,
-        description: "Snel en strak online met een one-pager op maat. Inclusief basis-SEO.",
-        points: ["One-pager op maat", "Contactformulier en WhatsApp", "Basis-SEO"],
+        description: "Compleet en strak online met een website tot 5 pagina's. Inclusief basis-SEO.",
+        points: ["Tot 5 pagina's op maat", "Contactformulier en WhatsApp", "Basis-SEO"],
       },
       {
         title: "Groei",
@@ -270,9 +268,9 @@ export const WEBSITE_TIERS: Tier[] = [
     id: "start",
     name: "Start",
     price: 499,
-    tagline: "Snel en strak online",
-    summary: "Een one-pager op maat die vertrouwen wekt en aanvragen binnenhaalt.",
-    features: ["One-pager op maat, tot 6 secties", "Mobielvriendelijk en razendsnel", "Contactformulier en WhatsApp-knop", "Basis-SEO en Google-indexering", "SSL-certificaat en livegang"],
+    tagline: "Compleet en strak online",
+    summary: "Een complete website die vertrouwen wekt en aanvragen binnenhaalt.",
+    features: ["Tot 5 pagina's op maat", "Mobielvriendelijk en razendsnel", "Contactformulier en WhatsApp-knop", "Basis-SEO en Google-indexering", "SSL-certificaat en livegang"],
     ai: { label: "AI-chatbot als uitbreiding", included: false },
     delivery: "Vaak binnen 2 weken live",
     services: ["webdesign", "development"],
@@ -447,7 +445,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "Wat kost een website?",
-        a: "Een website begint bij € 499 (Start, een one-pager op maat). Groei kost € 1.249 en Pro € 2.495; webshops, platforms en AI-automatisering maken we op maat. Op de prijzenpagina stel je zelf je pakket samen. Binnen 24 uur heb je een voorstel.",
+        a: "Een website begint bij € 499 (Start, tot 5 pagina's op maat). Groei kost € 1.249 en Pro € 2.495; webshops, platforms en AI-automatisering maken we op maat. Op de prijzenpagina stel je zelf je pakket samen. Binnen 24 uur heb je een voorstel.",
       },
       {
         q: "Kan ik later uitbreiden met AI of extra pagina's?",

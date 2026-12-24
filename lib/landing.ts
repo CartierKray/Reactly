@@ -38,8 +38,8 @@ export const LANDINGEN: DienstLanding[] = [
     intro: "Een website op maat die er prachtig uitziet én verkoopt. Mobile-first, razendsnel en ontworpen op wat jouw bezoekers echt doen. Vaste prijs, vaak binnen twee weken live.",
     pakketten: "web",
     faq: [
-      { q: "Wat kost een website laten maken?", a: "Een website op maat begint bij € 499 (pakket Start, een one-pager). Groei, met tot 6 pagina's en een CMS, kost € 1.249 en Pro met een eigen design system € 2.495. Je krijgt vooraf een vaste prijs, excl. btw." },
-      { q: "Hoe snel staat mijn website online?", a: "Een one-pager staat vaak binnen twee weken live, een Groei-site binnen drie weken en een Pro-site in vier tot zes weken." },
+      { q: "Wat kost een website laten maken?", a: "Een website op maat begint bij € 499 (pakket Start, tot 5 pagina's). Groei, met tot 6 pagina's en een CMS, kost € 1.249 en Pro met een eigen design system € 2.495. Je krijgt vooraf een vaste prijs, excl. btw." },
+      { q: "Hoe snel staat mijn website online?", a: "Een site tot 5 pagina's staat vaak binnen twee weken live, een Groei-site binnen drie weken en een Pro-site in vier tot zes weken." },
       { q: "Kan ik de teksten later zelf aanpassen?", a: "Ja. Vanaf het pakket Groei krijg je een CMS waarmee je pagina's, teksten en blogs zelf beheert, zonder code." },
       { q: "Is de website ook goed vindbaar in Google?", a: "Elke site krijgt basis-SEO mee: snelle laadtijden, nette techniek en de juiste titels en beschrijvingen. Voor meer zichtbaarheid is er de SEO Sprint." },
     ],

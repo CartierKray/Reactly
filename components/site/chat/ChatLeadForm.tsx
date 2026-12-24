@@ -125,7 +125,7 @@ export default function ChatLeadForm({ onTerug }: { onTerug: () => void }) {
             rows={3}
             value={vraag}
             onChange={(e) => setVraag(e.target.value)}
-            placeholder="Bijvoorbeeld: een nieuwe website, meer leads uit Google…"
+            placeholder="Bijvoorbeeld: een vraag over een component of je abonnement"
           />
         </label>
       </div>

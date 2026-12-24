@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AllAccessRibbon, AllAccessSection } from "@/components/site/AllAccess";
+import AllAccessVragen from "@/components/site/AllAccessVragen";
 import CtaBand from "@/components/site/CtaBand";
-import FaqList, { faqJsonLd } from "@/components/site/FaqList";
-import { Container, Section, SectionHeading } from "@/components/site/Layout";
+import { Container, Section } from "@/components/site/Layout";
 import Reveal from "@/components/site/Reveal";
 import { Raster } from "@/components/site/bibliotheek/Raster";
 import { BibliotheekShell } from "@/components/site/bibliotheek/Shell";
@@ -19,25 +19,6 @@ export const metadata: Metadata = paginaMeta({
 });
 
 const KENMERKEN = ["React en TypeScript", "Tailwind CSS v4", "Licht en donker", "Toegankelijk", "Kopiëren en plakken"];
-
-const FAQ = [
-  {
-    q: "Wat krijg ik met All Access?",
-    a: "De broncode van alle componenten in de bibliotheek, met per component de installatie, de CSS en een compleet voorbeeld. Nieuwe componenten komen er vanzelf bij zolang je abonnement loopt.",
-  },
-  {
-    q: "Mag ik de componenten in projecten voor klanten gebruiken?",
-    a: "Ja. Je mag de code gebruiken in je eigen projecten en in projecten die je voor klanten bouwt. Wat niet mag: de componenten doorverkopen of als eigen bibliotheek of template aanbieden.",
-  },
-  {
-    q: "Hoe zeg ik op?",
-    a: "Via je pas op de All Access-pagina ga je met één klik naar het klantportaal. Daar zeg je op, wijzig je je betaalmethode en vind je je facturen. Je houdt toegang tot het einde van de periode die je al betaald hebt.",
-  },
-  {
-    q: "Werkt het met mijn project?",
-    a: "De componenten zijn gemaakt voor React 18 of nieuwer met Tailwind CSS v4, in TypeScript. Ze werken in Next.js, maar ook in Vite en andere React-projecten.",
-  },
-];
 
 export default function ComponentenPage() {
   const betalen = betalenAan();
@@ -94,25 +75,9 @@ export default function ComponentenPage() {
         </Container>
       </Section>
 
-      <Section aria-labelledby="all-access-faq" className="pt-0 md:pt-4">
-        <Container className="max-w-[880px]">
-          <Reveal>
-            <SectionHeading id="all-access-faq" eyebrow="All Access" title="Vragen over het abonnement" />
-          </Reveal>
-          <Reveal className="mt-10">
-            <FaqList items={FAQ} name="all-access" />
-          </Reveal>
-        </Container>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
-      </Section>
+      <AllAccessVragen zoekmachine className="scroll-mt-16 pt-0 md:pt-4" />
 
-      <CtaBand
-        title={
-          <>
-            Liever een website <span className="text-gradient">volledig op maat?</span>
-          </>
-        }
-      />
+      <CtaBand />
     </>
   );
 }

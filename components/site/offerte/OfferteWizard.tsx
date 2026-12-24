@@ -58,7 +58,7 @@ import { readConsent } from "@/lib/consent";
 import type { OffertePreset } from "@/lib/offerte";
 import { SERVICES } from "@/lib/content";
 import { submitLead, toFieldErrorMap } from "@/lib/leads/client";
-import { SITE } from "@/lib/site";
+import { BUREAU, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /* ── Vragen ─────────────────────────────────────────────────────────────── */
@@ -109,7 +109,7 @@ const TIMING: Option[] = [
 ];
 
 const BUDGETS: Option[] = [
-  { value: "Tot € 1.000", label: "Tot € 1.000", hint: "Bijvoorbeeld een strakke one-pager", icon: Wallet, tone: "16 185 129" },
+  { value: "Tot € 1.000", label: "Tot € 1.000", hint: "Bijvoorbeeld een site tot 5 pagina's", icon: Wallet, tone: "16 185 129" },
   { value: "€ 1.000 – € 2.500", label: "€ 1.000 – € 2.500", icon: Wallet, tone: "6 182 212" },
   { value: "€ 2.500 – € 5.000", label: "€ 2.500 – € 5.000", icon: Wallet, tone: "59 130 246" },
   { value: "Meer dan € 5.000", label: "Meer dan € 5.000", icon: Wallet, tone: "217 70 239" },
@@ -782,9 +782,9 @@ export default function OfferteWizard({
           {knop}
           <p className="mt-3 text-center text-[11.5px] leading-relaxed text-ink-subtle">
             We gebruiken je gegevens alleen voor je aanvraag.{" "}
-            <Link href="/privacybeleid" className="underline underline-offset-2 hover:text-ink">
+            <a href={BUREAU.privacy} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
               Privacybeleid
-            </Link>
+            </a>
           </p>
         </form>
       )}

@@ -79,8 +79,14 @@ export function CommandPalette({ groups, open: gecontroleerd, onOpenChange, inli
   const plat = gefilterd.flatMap((g) => g.items);
 
   React.useEffect(() => setIndex(0), [q]);
+  // Alleen de lijst schuift mee. scrollIntoView zou bij `inline` ook de pagina verschuiven.
   React.useEffect(() => {
-    lijst.current?.querySelector(`[data-index="${index}"]`)?.scrollIntoView({ block: "nearest" });
+    const bak = lijst.current;
+    const keuze = bak?.querySelector(`[data-index="${index}"]`)?.getBoundingClientRect();
+    if (!bak || !keuze) return;
+    const { top, bottom } = bak.getBoundingClientRect();
+    if (keuze.top < top) bak.scrollTop -= top - keuze.top;
+    else if (keuze.bottom > bottom) bak.scrollTop += keuze.bottom - bottom;
   }, [index]);
 
   const voerUit = (it: CommandItem | undefined) => {

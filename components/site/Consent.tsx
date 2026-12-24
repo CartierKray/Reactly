@@ -13,8 +13,6 @@
  *  - Sluiten (Escape of het kruisje) telt als "alleen noodzakelijk": geen
  *    toestemming zonder handeling. Via de footer is de keuze altijd te
  *    wijzigen ("Cookie-instellingen").
- *  - Op de privacypagina zelf opent het venster niet vanzelf, zodat je die
- *    eerst rustig kunt lezen.
  *
  * Analytics en advertentietags laden pas na toestemming (Analytics.tsx).
  * Opslag: `cookieConsent` (accepted | rejected | custom, zelfde sleutel als
@@ -23,11 +21,10 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ChevronRight, CircleCheckBig, ShieldCheck, X } from "lucide-react";
 
-import { Wordmark } from "./Brand";
+import { AllAccessMerk } from "./Brand";
+import { BUREAU } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { CONSENT_ALL as ALL, CONSENT_NONE as NONE, readConsent, saveConsent, type ConsentPrefs } from "@/lib/consent";
@@ -44,19 +41,18 @@ const CATEGORIEEN: { key: keyof ConsentPrefs; titel: string; uitleg: string }[] 
 ];
 
 export default function ConsentBanner() {
-  const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [meer, setMeer] = React.useState(false);
   const [keuzes, setKeuzes] = React.useState<ConsentPrefs>(NONE);
   const knopRef = React.useRef<HTMLButtonElement>(null);
   const titelId = React.useId();
 
-  // Pas na het laden openen, alleen zonder eerdere keuze en niet op de privacypagina.
+  // Pas na het laden openen, alleen zonder eerdere keuze.
   React.useEffect(() => {
-    if (readConsent() !== null || pathname === "/privacybeleid") return;
+    if (readConsent() !== null) return;
     const t = window.setTimeout(() => setOpen(true), 700);
     return () => window.clearTimeout(t);
-  }, [pathname]);
+  }, []);
 
   // Heropenen vanuit de footer ("Cookie-instellingen").
   React.useEffect(() => {
@@ -120,7 +116,7 @@ export default function ConsentBanner() {
 
         <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 pb-4">
           <div className="mb-5 flex items-center gap-3">
-            <Wordmark className="text-[1.3rem] text-ink" />
+            <AllAccessMerk className="text-ink" />
             <span className="ml-auto flex items-center gap-1.5 text-xs font-medium text-success">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
               Privacy beschermd
@@ -141,9 +137,9 @@ export default function ConsentBanner() {
           <p className="mb-4 text-[12.5px] leading-relaxed text-ink-muted">
             We gebruiken cookies om onze website beter op jouw wensen af te stemmen: snellere laadtijden, het
             onthouden van je voorkeuren en relevante inspiratie. Jij kiest zelf wat je toestaat. Meer lees je in ons{" "}
-            <Link href="/privacybeleid" onClick={sluit} className="font-medium text-ink underline underline-offset-4 hover:text-brand-fg">
+            <a href={BUREAU.privacy} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-4 hover:text-brand-fg">
               privacybeleid
-            </Link>
+            </a>
             .
           </p>
 

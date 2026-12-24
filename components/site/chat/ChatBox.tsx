@@ -6,7 +6,7 @@
  * Het chatvenster van Reactly, opgebouwd zoals de chat van BeterLease:
  *
  *  - home       welkom met sterren en rook, en vijf routes: AI-chat,
- *               offerte in 2 minuten, WhatsApp, bellen (met open/gesloten)
+ *               All Access, WhatsApp, bellen (met open/gesloten)
  *               en "laat je gegevens achter";
  *  - overview   "Berichten": een gesprek starten of hervatten;
  *  - chat       het gesprek met de AI-assistent (Claude), live gestreamd,
@@ -26,8 +26,8 @@ import {
   ArrowUp,
   ChevronLeft,
   ChevronRight,
-  FileText,
   Home,
+  KeyRound,
   Maximize2,
   MessageSquare,
   Minimize2,
@@ -43,7 +43,7 @@ import { WhatsAppIcon } from "../WhatsAppIcon";
 import ChatLeadForm from "./ChatLeadForm";
 import ChatMedewerker from "./ChatMedewerker";
 import { Stars } from "@/components/Stars/Stars";
-import { SITE, isOpenNow, todayOpeningLabel } from "@/lib/site";
+import { BUREAU, SITE, isOpenNow, todayOpeningLabel } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const MARKERING = "[[MEDEWERKER]]";
@@ -52,11 +52,11 @@ type Bijlage = { type: string; data: string; naam: string; voorbeeld?: string };
 
 /** Knoppen die de assistent onder een antwoord kan zetten met [[KNOP:x]]. */
 const KNOPPEN: Record<string, { label: string; href: string; extern?: boolean }> = {
-  offerte: { label: "Start je aanvraag", href: "/offerte" },
-  diensten: { label: "Bekijk de diensten", href: "/diensten" },
-  prijzen: { label: "Bekijk de prijzen", href: "/prijzen" },
-  contact: { label: "Plan een kennismaking", href: "/contact" },
-  componenten: { label: "Bekijk voorbeelden", href: "/componenten" },
+  componenten: { label: "Bekijk de componenten", href: "/componenten" },
+  allaccess: { label: "Bekijk All Access", href: "/componenten/all-access" },
+  installatie: { label: "Zo installeer je ze", href: "/componenten/installatie" },
+  contact: { label: "Stel je vraag", href: "/contact" },
+  website: { label: "Website laten maken", href: BUREAU.home, extern: true },
   whatsapp: { label: "WhatsApp ons", href: SITE.whatsapp.href, extern: true },
   bellen: { label: `Bel ${SITE.phone.display}`, href: SITE.phone.href },
 };
@@ -94,17 +94,17 @@ async function leesBijlage(file: File): Promise<Bijlage | string> {
 }
 
 const SUGGESTIES = [
-  "Wat kost een nieuwe website?",
-  "Hoe snel kan mijn site live?",
-  "Kunnen jullie mijn SEO verbeteren?",
+  "Wat krijg ik met All Access?",
+  "Hoe installeer ik een component?",
+  "Mag ik de code voor klanten gebruiken?",
   "Ik wil een collega spreken",
 ];
 
 const WELKOM = `Hoi! Wat leuk dat je contact met ons opneemt. 👋
 
-Stel gerust je vraag over je website, webshop of marketing. Je kunt ook mailen naar [${SITE.email}](mailto:${SITE.email}) of bellen naar [${SITE.phone.display}](${SITE.phone.href}).
+Stel gerust je vraag over een component, de installatie of All Access. Je kunt ook mailen naar [${SITE.email}](mailto:${SITE.email}) of bellen naar [${SITE.phone.display}](${SITE.phone.href}).
 
-💬 Deze chat staat dag en nacht voor je klaar; onze strategen reageren tijdens openingstijden.`;
+💬 Deze chat staat dag en nacht voor je klaar; ons team reageert tijdens openingstijden.`;
 
 interface ChatMessage {
   from: "bot" | "user";
@@ -424,10 +424,10 @@ export default function ChatBox({ isOpen, setIsOpen }: { isOpen: boolean; setIsO
             />
             <Route
               i={1}
-              href="/offerte"
-              titel="Offerte in 2 minuten"
-              sub="Voorstel binnen 24 uur"
-              icon={<FileText className="h-[18px] w-[18px]" aria-hidden />}
+              href="/componenten/all-access"
+              titel="Reactly All Access"
+              sub="Alle code, één abonnement"
+              icon={<KeyRound className="h-[18px] w-[18px]" aria-hidden />}
             />
             <Route
               i={2}

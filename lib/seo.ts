@@ -17,15 +17,15 @@ export function paginaMeta({
   pad,
   index = true,
 }: {
-  /** Zonder "| Reactly": dat voegt de template toe. */
+  /** Zonder "| Reactly All Access": dat voegt de template toe. */
   titel: string;
   beschrijving: string;
-  /** Het pad, bijvoorbeeld "/diensten/seo". */
+  /** Het pad, bijvoorbeeld "/componenten/installatie". */
   pad: string;
   /** false: niet in zoekmachines (links worden wel gevolgd). */
   index?: boolean;
 }): Metadata {
-  const volledig = `${titel} | ${SITE.name}`;
+  const volledig = `${titel} | ${SITE.titel}`;
   return {
     title: titel,
     description: beschrijving,
@@ -33,7 +33,7 @@ export function paginaMeta({
     openGraph: {
       type: "website",
       locale: "nl_NL",
-      siteName: SITE.name,
+      siteName: SITE.titel,
       url: pad,
       title: volledig,
       description: beschrijving,

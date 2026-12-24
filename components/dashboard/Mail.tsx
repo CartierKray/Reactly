@@ -39,7 +39,7 @@ const SJABLONEN: Record<SjabloonId, Sjabloon> = {
     label: "Actie",
     subject: "Jouw nieuwe website vanaf € 499",
     heading: "Een premium website, vanaf € 499",
-    body: "Hoi {{voornaam}},\n\nEen website die er strak uitziet én klanten oplevert hoeft niet duur te zijn. Met ons Start-pakket sta je snel online met een one-pager op maat, mobielvriendelijk en vindbaar in Google.\n\nWil je meer? Breid uit met een AI-chatbot die dag en nacht vragen beantwoordt en leads vastlegt.\n\nBinnen 24 uur heb je een voorstel op maat.",
+    body: "Hoi {{voornaam}},\n\nEen website die er strak uitziet én klanten oplevert hoeft niet duur te zijn. Met ons Start-pakket sta je snel online met een complete website tot 5 pagina's, mobielvriendelijk en vindbaar in Google.\n\nWil je meer? Breid uit met een AI-chatbot die dag en nacht vragen beantwoordt en leads vastlegt.\n\nBinnen 24 uur heb je een voorstel op maat.",
     ctaLabel: "Bekijk de pakketten",
     ctaUrl: "https://www.reactly.nl/prijzen",
   },

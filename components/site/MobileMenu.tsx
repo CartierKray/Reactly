@@ -5,7 +5,7 @@
  *
  * Het premium uitklapmenu, zoals bij BeterLease: een donker paneel dat van
  * rechts inschuift met een lichte lijn bovenin, een grote actieknop, het
- * hoofdmenu (huidige pagina gemarkeerd) en de diensten in twee
+ * hoofdmenu (huidige pagina gemarkeerd) en de categorieën in twee
  * kolommen. Op een telefoon schermvullend, vanaf tablet 440px breed. De
  * items schuiven kort na elkaar binnen (`.enter`).
  */
@@ -14,25 +14,18 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, Mail, MapPin, Phone, X } from "lucide-react";
+import { ArrowUpRight, CircleUserRound, Mail, MapPin, X } from "lucide-react";
 
-import { Wordmark } from "./Brand";
+import { AllAccessMerk } from "./Brand";
 import { ThemeToggle } from "./ThemeToggle";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { trackContact } from "@/lib/analytics";
-import { SERVICES } from "@/lib/content";
-import { SITE, isOpenNow, todayOpeningLabel } from "@/lib/site";
+import { CATEGORIEEN } from "@/lib/bibliotheek-categorieen";
+import { NAV_LINKS } from "@/lib/content";
+import { BUREAU, SITE, isOpenNow, todayOpeningLabel } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { dienstHref } from "@/lib/landing";
 
-const MAIN = [
-  { label: "Home", href: "/" },
-  { label: "Diensten", href: "/diensten" },
-  { label: "Componenten", href: "/componenten" },
-  { label: "Prijzen", href: "/prijzen" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
+const MAIN = [{ label: "Home", href: "/" }, { label: "Componenten", href: "/componenten" }, ...NAV_LINKS];
 
 const step = (ms: number, x = 0, y = 10) =>
   ({ ["--d" as string]: `${ms}ms`, ["--in-x" as string]: `${x}px`, ["--in-y" as string]: `${y}px`, ["--dur" as string]: "0.6s" }) as React.CSSProperties;
@@ -59,8 +52,10 @@ export default function MobileMenu({ open, onOpenChange }: { open: boolean; onOp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
+  // "Componenten" is ook actief op de pagina van een component, maar niet op All Access en Installatie.
+  const past = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const active = (href: string) =>
-    href === "/" ? pathname === "/" : !href.startsWith("/#") && (pathname === href || pathname.startsWith(`${href}/`));
+    href === "/" ? pathname === "/" : past(href) && (href !== "/componenten" || !NAV_LINKS.some((l) => past(l.href)));
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -80,8 +75,8 @@ export default function MobileMenu({ open, onOpenChange }: { open: boolean; onOp
           <div aria-hidden className="pointer-events-none absolute -top-40 right-[-30%] h-96 w-[130%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.08),transparent)]" />
 
           <header className="relative flex shrink-0 items-center justify-between px-5 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
-            <Link href="/" onClick={close} aria-label="Reactly — naar de homepage">
-              <Wordmark />
+            <Link href="/" onClick={close} aria-label="Reactly All Access, naar de startpagina">
+              <AllAccessMerk />
             </Link>
             <div className="flex items-center gap-1">
               <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
@@ -95,19 +90,19 @@ export default function MobileMenu({ open, onOpenChange }: { open: boolean; onOp
           </header>
 
           <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8">
-            <Link href="/offerte" onClick={close} className="enter btn btn-primary btn-lg mt-3 w-full" style={step(80)}>
-              Offerte aanvragen
+            <Link href="/componenten/all-access" onClick={close} className="enter btn btn-primary btn-lg mt-3 w-full" style={step(80)}>
+              Word lid van All Access
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
             <div className="enter mt-2.5 grid grid-cols-2 gap-2.5" style={step(130)}>
-              <a
-                href={SITE.phone.href}
-                onClick={() => trackContact("phone", "mobile_menu")}
+              <Link
+                href="/account"
+                onClick={close}
                 className="flex h-12 items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] text-[12px] font-medium transition-colors hover:bg-white/[0.09]"
               >
-                <Phone className="h-4 w-4 text-white/70" aria-hidden />
-                Bel ons
-              </a>
+                <CircleUserRound className="h-4 w-4 text-white/70" aria-hidden />
+                Inloggen
+              </Link>
               <a
                 href={SITE.whatsapp.href}
                 target="_blank"
@@ -154,22 +149,34 @@ export default function MobileMenu({ open, onOpenChange }: { open: boolean; onOp
             </nav>
 
             <div className="enter mt-7 border-t border-white/10 pt-6" style={step(520)}>
-              <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">Diensten</p>
+              <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">In de bibliotheek</p>
+              {/* Gewone links: het overzicht leest de categorie uit het adres bij het laden. */}
               <ul className="mt-3 grid grid-cols-2 gap-x-3">
-                {SERVICES.map((s) => (
-                  <li key={s.id}>
-                    <Link
-                      href={dienstHref(s.id)}
-                      onClick={close}
+                {CATEGORIEEN.map((c) => (
+                  <li key={c.slug}>
+                    <a
+                      href={`/componenten?categorie=${c.slug}`}
                       className="flex min-h-11 items-center gap-2.5 rounded-lg px-1 text-[12.5px] text-white/70 transition-colors hover:text-white"
                     >
-                      <s.icon className="h-4 w-4 shrink-0 text-white/50" strokeWidth={1.8} aria-hidden />
-                      {s.title}
-                    </Link>
+                      <c.icon className="h-4 w-4 shrink-0 text-white/50" strokeWidth={1.8} aria-hidden />
+                      {c.titel}
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
+
+            <a
+              href={BUREAU.home}
+              className="enter group mt-6 flex min-h-[60px] items-center gap-3 rounded-2xl bg-white/[0.06] px-4 text-[13px] transition-colors hover:bg-white/10"
+              style={step(580)}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-white">Liever laten bouwen?</span>
+                <span className="block text-[12px] text-white/60">Wij maken je website, op www.reactly.nl</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/40 transition-colors group-hover:text-white" aria-hidden />
+            </a>
           </div>
 
           <footer className="relative shrink-0 space-y-2 border-t border-white/10 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 text-[12px] text-white/60">

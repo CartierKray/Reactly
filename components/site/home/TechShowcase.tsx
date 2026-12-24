@@ -10,9 +10,9 @@
  */
 
 import Image from "next/image";
-import { Accessibility, Code2, Gauge, Layers, PenTool, Search, Sparkles, type LucideIcon } from "lucide-react";
+import { Accessibility, Code2, Gauge, Layers, PenTool, SunMoon, type LucideIcon } from "lucide-react";
 
-import { Wordmark } from "../Brand";
+import { AllAccessMerk } from "../Brand";
 import { Container, Section, SectionHeading } from "../Layout";
 import Reveal from "../Reveal";
 import { RubikCube } from "../RubikCube";
@@ -24,7 +24,7 @@ const LABELS: { icon: LucideIcon; titel: string; sub: string; toon: string; plek
   { icon: Gauge, titel: "Core Web Vitals", sub: "Gebouwd op snelheid", toon: "16 185 129", plek: "right-2 bottom-[1%] origin-bottom-right sm:bottom-auto sm:right-[10%] sm:top-[8%]", duur: "8s", vertraging: "-2.4s" },
   { icon: Accessibility, titel: "Toegankelijk", sub: "WCAG-richtlijnen", toon: "14 165 233", plek: "hidden sm:flex sm:left-[14%] sm:bottom-[11%]", duur: "7.5s", vertraging: "-4.1s" },
   { icon: Layers, titel: "Eigen design system", sub: "Consistent in elk detail", toon: "245 158 11", plek: "hidden sm:flex sm:right-[12%] sm:bottom-[17%]", duur: "8.5s", vertraging: "-1.3s" },
-  { icon: Search, titel: "SEO-proof", sub: "Techniek die Google snapt", toon: "236 72 153", plek: "hidden lg:flex lg:left-[2.5%] lg:top-[47%]", ver: true, duur: "9s", vertraging: "-3.2s" },
+  { icon: SunMoon, titel: "Licht en donker", sub: "Elk component in twee thema's", toon: "236 72 153", plek: "hidden lg:flex lg:left-[2.5%] lg:top-[47%]", ver: true, duur: "9s", vertraging: "-3.2s" },
   { icon: Code2, titel: "Next.js & Tailwind", sub: "Snel en schaalbaar", toon: "139 92 246", plek: "hidden lg:flex lg:right-[2.5%] lg:top-[52%]", ver: true, duur: "9.5s", vertraging: "-5.6s" },
 ];
 
@@ -40,13 +40,13 @@ export default function TechShowcase() {
         <Reveal>
           <SectionHeading
             id="tech-title"
-            eyebrow="Webdesign op maat"
+            eyebrow="Onder de motorkap"
             title={
               <>
                 Gebouwd met de <span className="text-gradient">nieuwste technieken</span>
               </>
             }
-            lede="Van filters en 3D-transforms tot vloeiende animaties en dark mode: wij beheersen elk detail, zodat jouw website niet alleen mooi is, maar ook razendsnel."
+            lede="Filters, 3D-transforms, easing en dark mode: speel ermee en zie wat je met een paar regels CSS kunt. Dezelfde technieken zitten in de componenten."
           />
         </Reveal>
       </Container>
@@ -106,24 +106,17 @@ export default function TechShowcase() {
               <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[120%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(255,255,255,0.14),transparent)]" />
               <div aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.07] to-transparent transition-transform duration-[1200ms] ease-premium group-hover/plaque:translate-x-full" />
               <RubikCube size={46} pose="front" shadow={false} className="absolute -right-3 -top-4 animate-float" />
-              <p className="relative inline-flex items-center gap-2.5 text-white">
-                <Wordmark className="text-[1.25rem]" />
-                <span aria-hidden className="h-3.5 w-px bg-white/25" />
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">
-                  <Sparkles className="h-3 w-3" aria-hidden />
-                  Premium webdesign
-                </span>
-              </p>
+              <AllAccessMerk className="relative text-white" />
               <p className="relative mt-4 bg-gradient-to-b from-white via-white to-white/55 bg-clip-text text-[1.45rem] font-medium leading-[1.15] tracking-[-0.025em] text-transparent sm:text-[1.75rem]">
-                Elk scherm ontworpen,
+                Elk detail ontworpen,
                 <br />
-                elk detail gebouwd
+                klaar om te kopiëren
               </p>
               <dl className="relative mt-5 grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] py-3">
                 {[
-                  ["95+", "PageSpeed"],
-                  ["100%", "Maatwerk"],
-                  ["WCAG", "Toegankelijk"],
+                  ["React", "Vanaf 18"],
+                  ["CSS v4", "Tailwind"],
+                  ["100%", "TypeScript"],
                 ].map(([v, l]) => (
                   <div key={l} className="px-2">
                     <dt className="sr-only">{l}</dt>

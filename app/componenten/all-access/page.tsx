@@ -19,7 +19,7 @@ import { paginaMeta } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = paginaMeta({
-  titel: "Reactly All Access",
+  titel: "Word lid of log in",
   beschrijving: "Eén abonnement op de broncode van alle Reactly-componenten, per maand of per jaar. Log in of word lid.",
   pad: "/componenten/all-access",
 });

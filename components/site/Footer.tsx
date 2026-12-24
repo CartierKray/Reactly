@@ -11,22 +11,21 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 
-import { Wordmark, WoordmerkWatermerk } from "./Brand";
+import { AllAccessMerk, WoordmerkWatermerk } from "./Brand";
 import { CookieSettingsButton } from "./Consent";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import Reveal from "./Reveal";
 import Smoke from "./Smoke";
 import { order } from "@/lib/motion";
 import { TrustpilotStars } from "./Trust";
-import { SERVICES } from "@/lib/content";
-import { OPENING_HOURS, SITE, formatHours } from "@/lib/site";
-import { dienstHref } from "@/lib/landing";
+import { CATEGORIEEN } from "@/lib/bibliotheek-categorieen";
+import { BUREAU, OPENING_HOURS, SITE, formatHours } from "@/lib/site";
 
-const BUREAU = [
-  { label: "Werkwijze", href: "/#werkwijze" },
-  { label: "Prijzen & pakketten", href: "/prijzen" },
-  { label: "Componenten", href: "/componenten" },
-  { label: "Veelgestelde vragen", href: "/faq" },
+const LINKS = [
+  { label: "Alle componenten", href: "/componenten" },
+  { label: "Word lid", href: "/componenten/all-access" },
+  { label: "Installatie", href: "/componenten/installatie" },
+  { label: "Veelgestelde vragen", href: "/componenten#vragen" },
   { label: "Contact", href: "/contact" },
   { label: "Mijn Reactly", href: "/account" },
 ];
@@ -56,10 +55,10 @@ export default function Footer() {
         >
           {/* Bedrijf */}
           <div className="reveal-item col-span-2 md:col-span-3 lg:col-span-1">
-            <Wordmark />
+            <AllAccessMerk />
             <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-white/55">
-              Strategisch webdesign & online marketing bureau. Wij bouwen conversiegerichte websites en campagnes die
-              écht groeien.
+              De componentenbibliotheek van Reactly, voor developers en designers. Dezelfde bouwstenen waarmee wij
+              websites maken, met de broncode erbij.
             </p>
 
             <address className="mt-6 space-y-2.5 text-[13px] not-italic">
@@ -104,23 +103,24 @@ export default function Footer() {
             </a>
           </div>
 
-          <nav aria-label="Diensten" className="reveal-item" style={order(1, { "--stagger": "60ms" })}>
-            <h2 className={KOP}>Diensten</h2>
+          <nav aria-label="Componenten" className="reveal-item" style={order(1, { "--stagger": "60ms" })}>
+            <h2 className={KOP}>Componenten</h2>
+            {/* Gewone links: het overzicht leest de categorie uit het adres bij het laden. */}
             <ul className="space-y-0.5">
-              {SERVICES.slice(0, 7).map((s) => (
-                <li key={s.id}>
-                  <Link href={dienstHref(s.id)} className={LINK}>
-                    {s.title}
-                  </Link>
+              {CATEGORIEEN.map((c) => (
+                <li key={c.slug}>
+                  <a href={`/componenten?categorie=${c.slug}`} className={LINK}>
+                    {c.titel}
+                  </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Bureau" className="reveal-item" style={order(2, { "--stagger": "60ms" })}>
-            <h2 className={KOP}>Bureau</h2>
+          <nav aria-label="All Access" className="reveal-item" style={order(2, { "--stagger": "60ms" })}>
+            <h2 className={KOP}>All Access</h2>
             <ul className="space-y-0.5">
-              {BUREAU.map((l) => (
+              {LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={LINK}>
                     {l.label}
@@ -146,18 +146,13 @@ export default function Footer() {
           </div>
 
           <div className="reveal-item col-span-2 md:col-span-1" style={order(4, { "--stagger": "60ms" })}>
-            <h2 className={KOP}>Direct starten</h2>
+            <h2 className={KOP}>Liever laten bouwen?</h2>
             <div className="flex flex-col gap-2.5">
-              <Link href="/contact" className="btn btn-primary btn-sm w-full">
-                Plan een kennismaking
+              <p className="text-[12.5px] leading-relaxed text-white/55">Wij ontwerpen en bouwen je website, van eerste schets tot livegang.</p>
+              <a href={BUREAU.home} className="btn btn-primary btn-sm mt-1 w-full">
+                Website laten maken
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href="/prijzen"
-                className="inline-flex min-h-[2.375rem] items-center justify-center rounded-[0.625rem] border border-white/12 bg-white/5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10"
-              >
-                Bekijk pakketten
-              </Link>
+              </a>
               <div className="mt-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3">
                 <TrustpilotStars className="h-4 w-[84px]" />
                 <p className="mt-2 text-[11.5px] font-medium text-white">Uitstekend · 4,8 / 5</p>
@@ -172,15 +167,15 @@ export default function Footer() {
             <span>
               © {year} {SITE.name}. Alle rechten voorbehouden.
             </span>
-            <Link href="/algemene-voorwaarden" className="underline-offset-4 hover:text-white hover:underline">
+            <a href={BUREAU.voorwaarden} className="underline-offset-4 hover:text-white hover:underline">
               Algemene voorwaarden
-            </Link>
-            <Link href="/privacybeleid" className="underline-offset-4 hover:text-white hover:underline">
+            </a>
+            <a href={BUREAU.privacy} className="underline-offset-4 hover:text-white hover:underline">
               Privacybeleid
-            </Link>
+            </a>
             <CookieSettingsButton className="underline-offset-4 hover:text-white hover:underline" />
           </p>
-          <p className="text-center md:text-right">Webdesign & online marketing uit Velsen-Noord</p>
+          <p className="text-center md:text-right">Voor developers en designers</p>
         </div>
       </div>
 

@@ -29,6 +29,19 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
+/** Het logo van deze site: "Reactly", een streepje en ALL ACCESS ernaast. */
+export function AllAccessMerk({ className }: { className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <Wordmark className="text-[1.5rem]" />
+      <span aria-hidden className="h-4 w-px bg-current opacity-30" />
+      <span translate="no" className="whitespace-nowrap text-[9.5px] font-semibold uppercase leading-none tracking-[0.2em] opacity-85">
+        All Access
+      </span>
+    </span>
+  );
+}
+
 /**
  * Het logo als groot watermerk: dezelfde vette cursieve letters, zacht
  * weglopend naar transparant. Puur decoratie (aria-hidden).

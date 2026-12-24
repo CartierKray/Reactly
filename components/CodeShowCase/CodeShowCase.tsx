@@ -538,13 +538,13 @@ function MicroDemo() {
         <button
           type="button"
           onClick={() => {
-            navigator.clipboard?.writeText(`${window.location.origin}/offerte`).catch(() => {});
+            navigator.clipboard?.writeText(`${window.location.origin}/componenten`).catch(() => {});
             setGekopieerd(true);
             window.setTimeout(() => setGekopieerd(false), 1600);
           }}
           className={regel}
         >
-          <span className="font-mono text-[12px] text-ink-muted dark:text-white/60">reactly.nl/offerte</span>
+          <span className="font-mono text-[12px] text-ink-muted dark:text-white/60">reactly.nl/componenten</span>
           <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold">
             {gekopieerd ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
             {gekopieerd ? "Gekopieerd" : "Kopieer"}

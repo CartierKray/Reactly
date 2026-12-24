@@ -1,3 +1,10 @@
+/**
+ * Pagina's van het bureau. Die staan sinds december 2026 op www.reactly.nl; daar
+ * wijst elk oud adres vanzelf naar het juiste onderdeel. Tijdelijk doorgestuurd
+ * (307), zodat een browser het niet voorgoed onthoudt.
+ */
+const NAAR_HOOFDSITE = ["/diensten", "/diensten/:dienst", "/prijzen", "/offerte", "/faq", "/privacybeleid", "/algemene-voorwaarden"];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Lokaal bouwen naar `dist` (of NEXT_DIST_DIR, bv. voor een testbuild naast
@@ -33,6 +40,8 @@ const nextConfig = {
       // Het oude "klantportaal" is nu het ledendashboard van Reactly All Access.
       { source: "/signin", destination: "/account", permanent: true },
       { source: "/signup", destination: "/componenten/all-access", permanent: true },
+      { source: "/all-access", destination: "/componenten/all-access", permanent: true },
+      ...NAAR_HOOFDSITE.map((source) => ({ source, destination: `https://www.reactly.nl${source}`, permanent: false })),
     ];
   },
   async headers() {

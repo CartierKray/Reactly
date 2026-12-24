@@ -29,7 +29,7 @@ export default function ContactSection({ heading = true, className }: { heading?
                   Plan een <span className="text-gradient">kennismaking</span>
                 </>
               }
-              lede="Vertel ons over je plannen. We reageren binnen één werkdag, en binnen 24 uur heb je een voorstel op maat."
+              lede="We reageren binnen één werkdag."
             />
           </Reveal>
         )}

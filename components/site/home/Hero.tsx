@@ -1,9 +1,9 @@
 /**
  * components/site/home/Hero.tsx  (Server Component)
  *
- * De hero van de homepage, in de opbouw van BeterLease: schermvullend,
+ * De hero van de startpagina: schermvullend,
  * klein bovenschrift met lijntjes, een groot wisselend woord in wit/zilver,
- * een rustige lede, twee knoppen, vertrouwen eronder, verticale teksten
+ * een rustige lede, twee knoppen, drie feiten eronder, verticale teksten
  * opzij en "Scroll" onderaan. Elk element schuift kort na elkaar binnen.
  *
  * Eén DOM voor beide thema's:
@@ -15,28 +15,17 @@
  * adresbalk valt.
  */
 
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 
 import { ButtonLink } from "../Button";
 import Smoke from "../Smoke";
-import { TrustpilotStars } from "../Trust";
 import { HeroCube, HeroVideo } from "./HeroMedia";
 import RotatingWord from "./RotatingWord";
+import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
 
-const WORDS = [
-  "Webdesign",
-  "Branding",
-  "Marketing",
-  "Conversie",
-  "SEO & SEA",
-  "Strategie",
-  "Performance",
-  "Maatwerk",
-  "Creativiteit",
-  "AI-integratie",
-  "Automatisering",
-  "Schaalbaarheid",
-] as const;
+const WORDS = ["Componenten", "Animaties", "Formulieren", "Kaarten", "Knoppen", "Secties", "Achtergronden", "Interfaces"] as const;
+
+const FEITEN = [`${BIBLIOTHEEK_CIJFERS.gratis} gratis`, "Licht en donker", "TypeScript"];
 
 const at = (d: number, y = 20) =>
   ({ ["--d" as string]: `${d}ms`, ["--in-y" as string]: `${y}px`, ["--dur" as string]: "0.9s" }) as React.CSSProperties;
@@ -44,7 +33,7 @@ const at = (d: number, y = 20) =>
 export default function Hero() {
   return (
     <section
-      aria-label="Welkom bij Reactly"
+      aria-label="Welkom bij Reactly All Access"
       className="relative isolate h-[100svh] min-h-[640px] w-full overflow-hidden bg-black text-white"
     >
       {/* ── Licht: video ───────────────────────────────────────────────── */}
@@ -78,17 +67,17 @@ export default function Hero() {
               <span className="enter mb-5 flex items-center gap-4" style={at(150, 14)}>
                 <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-white/50 md:w-12" />
                 <span className="inline-block pl-[0.3em] font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-white/85 md:text-xs">
-                  Jouw web partner in
+                  Een bibliotheek vol
                 </span>
                 <span aria-hidden className="h-px w-8 bg-gradient-to-l from-transparent to-white/50 md:w-12 lg:dark:hidden" />
               </span>
-              <span className="sr-only">webdesign, branding en online marketing</span>
+              <span className="sr-only">componenten voor React en Tailwind CSS</span>
               <span className="enter block w-full" style={at(300, 0)}>
                 <RotatingWord words={WORDS} />
               </span>
               <span aria-hidden className="enter mt-1 block" style={at(520)}>
                 <span className="inline-block pl-[0.4em] text-[1.15rem] font-medium uppercase leading-none tracking-[0.4em] text-white/95 [text-shadow:0_2px_12px_rgba(0,0,0,0.5)] sm:text-[1.5rem] lg:text-[1.9rem] lg:dark:pl-0">
-                  &amp; online groei
+                  voor React &amp; Tailwind
                 </span>
               </span>
             </h1>
@@ -97,41 +86,33 @@ export default function Hero() {
               className="enter mx-auto mt-7 max-w-xl text-[14px] leading-relaxed text-white/75 md:text-[15.5px] lg:dark:mx-0"
               style={at(680, 12)}
             >
-              Reactly helpt bedrijven groeien met strategie, branding en digitale innovatie. Van converterend webdesign
-              tot marketing die schaalbaar, slim en creatief is.
+              {BIBLIOTHEEK_CIJFERS.componenten} componenten voor developers en designers. Bekijk ze live, kopieer de code en
+              bouw verder met dezelfde bouwstenen waarmee wij websites maken.
             </p>
 
             <div
               className="enter mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4 lg:dark:justify-start"
               style={at(820)}
             >
-              <ButtonLink href="/offerte" size="lg" arrow="right">
-                Start je aanvraag
+              <ButtonLink href="/componenten" size="lg" arrow="right">
+                Bekijk de componenten
               </ButtonLink>
-              <ButtonLink href="/diensten" variant="glass" size="lg">
-                Onze diensten
+              <ButtonLink href="/componenten/all-access" variant="glass" size="lg">
+                Reactly All Access
               </ButtonLink>
             </div>
 
-            <div
+            <ul
               className="enter mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[12px] text-white/70 lg:dark:justify-start"
               style={at(980, 10)}
             >
-              <span className="flex items-center gap-2.5">
-                <TrustpilotStars className="h-[18px] w-[96px]" />
-                <span>
-                  <strong className="font-semibold text-white">4,8</strong> / 5 op Trustpilot
-                </span>
-              </span>
-              <span aria-hidden className="hidden h-4 w-px bg-white/25 sm:block" />
-              <span className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-pulse-ring absolute inset-0 rounded-full bg-emerald-400" />
-                  <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Offerte binnen 24 uur
-              </span>
-            </div>
+              {FEITEN.map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <Check className="h-3.5 w-3.5 text-white/60" strokeWidth={2.6} aria-hidden />
+                  {f}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Kubus (donker): één Spline-scène voor elk scherm. Op telefoon en
@@ -164,7 +145,7 @@ export default function Hero() {
       {/* Verticale teksten opzij (vanaf xl). */}
       {[
         { side: "left-6", rot: "-rotate-90", text: "Reactly" },
-        { side: "right-6", rot: "rotate-90", text: "Webdesign & marketing" },
+        { side: "right-6", rot: "rotate-90", text: "All Access" },
       ].map(({ side, rot, text }) => (
         <div key={side} aria-hidden className={`absolute ${side} top-1/2 hidden -translate-y-1/2 min-[1440px]:block`}>
           <div className="enter flex flex-col items-center gap-4" style={at(1100, 0)}>
