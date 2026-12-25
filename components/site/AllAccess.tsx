@@ -19,7 +19,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
 
 import { WOORDMERK_FONT } from "./Brand";
 import { ButtonLink } from "./Button";
@@ -173,13 +173,14 @@ export function AllAccessPass({ onderdelen, plan, compact = false, className }: 
 
 /* ── Op de componentenpagina ────────────────────────────────────────────── */
 
-const AANVRAAG = `/contact?pakket=${encodeURIComponent("Reactly All Access")}`;
+/** Naar het formulier zelf, met onderwerp en bericht alvast ingevuld. */
+const AANVRAAG = `/contact?pakket=${encodeURIComponent("Reactly All Access")}#bericht`;
 
 /** Smalle balk: wie alles wil, ziet meteen dat het kan. */
 export function AllAccessRibbon({ className }: { className?: string }) {
   return (
-    <a
-      href="#all-access"
+    <Link
+      href="/componenten/all-access"
       className={cn(
         "deep noise group relative isolate flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-white/10 bg-page px-5 py-3.5 text-white transition-shadow duration-500 hover:shadow-[0_18px_40px_-22px_rgb(var(--glow-rgb)/0.8)]",
         className,
@@ -192,9 +193,9 @@ export function AllAccessRibbon({ className }: { className?: string }) {
       </span>
       <span className="inline-flex shrink-0 items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors group-hover:text-white">
         Bekijk
-        <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
+        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
       </span>
-    </a>
+    </Link>
   );
 }
 

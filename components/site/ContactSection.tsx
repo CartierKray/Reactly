@@ -106,7 +106,7 @@ export default function ContactSection({ heading = true, className }: { heading?
           </Reveal>
 
           {/* Formulier */}
-          <Reveal className="card p-6 sm:p-8 md:p-10" style={{ ["--d" as string]: "120ms" }}>
+          <Reveal id="bericht" className="card scroll-mt-24 p-6 sm:p-8 md:p-10" style={{ ["--d" as string]: "120ms" }}>
             <h3 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-ink">Stuur ons een bericht</h3>
             <p className="mt-2 text-[13.5px] text-ink-muted">Velden met een * zijn verplicht.</p>
             <div className="mt-8">

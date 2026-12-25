@@ -53,7 +53,7 @@ export function RechterRail() {
               <span className="text-[11.5px] text-white/55">per maand, jaarlijks</span>
             </p>
             <p className="text-[11px] text-white/45">Of {bedrag(PER_MAAND.maand)} maandelijks · bespaar {BESPARING}%</p>
-            <Link href="/componenten#all-access" className="btn btn-primary btn-sm group mt-5 w-full">
+            <Link href="/componenten/all-access" className="btn btn-primary btn-sm group mt-5 w-full">
               Word lid
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
             </Link>

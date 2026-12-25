@@ -62,7 +62,7 @@ export default function AccountInlog({ fout }: { fout?: string }) {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[12.5px] text-white/55 sm:flex-row">
-          <Link href="/componenten#all-access" className="group inline-flex items-center gap-1.5 font-medium text-white/80 transition-colors hover:text-white">
+          <Link href="/componenten/all-access" className="group inline-flex items-center gap-1.5 font-medium text-white/80 transition-colors hover:text-white">
             Nog geen lid? Bekijk All Access
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
           </Link>

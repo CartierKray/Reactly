@@ -48,11 +48,12 @@ export function Raster() {
 
   // Bij een andere zoekopdracht of filter weer bovenaan beginnen.
   React.useEffect(() => setZichtbaar(STAP), [categorie, q]);
-  // Vlak voor het einde van de lijst de volgende kaarten erbij zetten.
+  // Vlak voor het einde van de lijst de volgende kaarten erbij zetten. Niet als
+  // iemand naar All Access eronder springt: dan zou die sectie steeds wegschuiven.
   React.useEffect(() => {
     const el = meer.current;
     if (!el || zichtbaar >= lijst.length) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setZichtbaar((z) => z + STAP), { rootMargin: "800px 0px" });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && window.location.hash !== "#all-access" && setZichtbaar((z) => z + STAP), { rootMargin: "800px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [zichtbaar, lijst.length]);

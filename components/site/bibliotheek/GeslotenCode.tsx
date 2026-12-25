@@ -61,7 +61,7 @@ export function GeslotenCode({ pad, status, regels = 14, className }: { pad: str
                 </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                   {!verlopen && (
-                    <Link href="/componenten#all-access" className="btn btn-primary btn-sm">
+                    <Link href="/componenten/all-access" className="btn btn-primary btn-sm">
                       Word lid
                     </Link>
                   )}
