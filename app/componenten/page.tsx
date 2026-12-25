@@ -14,7 +14,7 @@ import { paginaMeta } from "@/lib/seo";
 
 export const metadata: Metadata = paginaMeta({
   titel: "Componenten",
-  beschrijving: "Premium React-componenten met Tailwind CSS v4: bekijk ze live, kopieer de code en bouw verder. Gratis componenten en alles met Reactly All Access.",
+  beschrijving: "Premium React-componenten met Tailwind CSS v4. Bekijk ze live, in licht en donker, en krijg de code van alles met Reactly All Access.",
   pad: "/componenten",
 });
 
@@ -47,8 +47,8 @@ export default function ComponentenPage() {
             Een bibliotheek vol <span className="text-gradient">premium</span> bouwstenen
           </h1>
           <p className="enter mt-5 max-w-2xl text-[14.5px] leading-relaxed text-ink-muted md:text-[16px]" style={{ ["--i" as string]: 2 }}>
-            Dezelfde componenten waarmee wij razendsnelle websites bouwen. Bekijk ze live, kopieer de code en bouw verder: {BIBLIOTHEEK_CIJFERS.gratis} gratis,{" "}
-            {BIBLIOTHEEK_CIJFERS.allAccess} met Reactly All Access.
+            Dezelfde componenten waarmee wij razendsnelle websites bouwen. Bekijk ze live en bouw verder met de code: die krijg je van alle{" "}
+            {BIBLIOTHEEK_CIJFERS.componenten} met Reactly All Access.
           </p>
           <ul className="enter mt-6 flex flex-wrap gap-2" style={{ ["--i" as string]: 3 }}>
             {KENMERKEN.map((k) => (

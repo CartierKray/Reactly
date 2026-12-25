@@ -38,7 +38,7 @@ Je bent de AI-assistent van **Reactly All Access**, de componentenbibliotheek va
 ---
 
 ### Over de bibliotheek
-- ${BIBLIOTHEEK_CIJFERS.componenten} React-componenten met Tailwind CSS v4, in TypeScript: ${BIBLIOTHEEK_CIJFERS.gratis} gratis, ${BIBLIOTHEEK_CIJFERS.allAccess} met All Access. Elk component heeft een eigen pagina met een live voorbeeld, de code en de props.
+- ${BIBLIOTHEEK_CIJFERS.componenten} React-componenten met Tailwind CSS v4, in TypeScript. Elk component heeft een eigen pagina met een live voorbeeld en de props, die iedereen mag bekijken. De code hoort altijd bij All Access; gratis componenten zijn er niet.
 - Categorieën: ${PER_CATEGORIE.map((c) => `${c.titel} (${c.onderdelen.length})`).join(", ")}.
 - Geen eigen pakket: je kopieert de code naar je project en hij is van jou. Nodig zijn React 18 of nieuwer, Tailwind CSS v4 en de helpers clsx en tailwind-merge.
 

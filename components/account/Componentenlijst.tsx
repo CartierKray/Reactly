@@ -190,7 +190,6 @@ export default function Componentenlijst({
                       {o.titel}
                     </Link>
                     {o.nieuw && <span className="rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-300">Nieuw</span>}
-                    {o.toegang === "gratis" && <span className="rounded-full bg-ink/[0.06] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-ink-muted dark:bg-white/[0.08]">Gratis</span>}
                   </span>
                   <span className="mt-1 line-clamp-2 block text-[12px] leading-relaxed text-ink-muted">{o.kort}</span>
                   <span className="relative z-10 mt-3 flex items-center gap-3 text-[11.5px] font-medium">

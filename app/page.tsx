@@ -22,7 +22,7 @@ import { betalenAan } from "@/lib/all-access/stripe";
 import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
 
 export const metadata: Metadata = {
-  description: `${BIBLIOTHEEK_CIJFERS.componenten} React-componenten met Tailwind CSS v4 voor developers en designers. Bekijk ze live, kopieer de code en bouw verder: ${BIBLIOTHEEK_CIJFERS.gratis} gratis, de rest met Reactly All Access.`,
+  description: `${BIBLIOTHEEK_CIJFERS.componenten} React-componenten met Tailwind CSS v4 voor developers en designers. Bekijk ze live en krijg de code van alles met Reactly All Access.`,
   alternates: { canonical: "/" },
 };
 

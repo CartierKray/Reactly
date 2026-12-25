@@ -24,14 +24,13 @@ export const CATEGORIE_ICOON: Record<CategorieSlug, LucideIcon> = {
 };
 
 /** Wat de browser van een component nodig heeft (zonder props-tabellen). */
-export type SlimOnderdeel = Pick<Onderdeel, "slug" | "titel" | "kort" | "categorie" | "toegang" | "toon" | "nieuw" | "trefwoorden">;
+export type SlimOnderdeel = Pick<Onderdeel, "slug" | "titel" | "kort" | "categorie" | "toon" | "nieuw" | "trefwoorden">;
 
 export const slim = (o: Onderdeel): SlimOnderdeel => ({
   slug: o.slug,
   titel: o.titel,
   kort: o.kort,
   categorie: o.categorie,
-  toegang: o.toegang,
   toon: o.toon,
   nieuw: o.nieuw,
   trefwoorden: o.trefwoorden,

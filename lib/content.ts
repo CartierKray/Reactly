@@ -548,8 +548,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
         a: "€ 49 per maand, of € 490 per jaar: dan krijg je twee maanden gratis. Opzeggen kan altijd; je houdt toegang tot het einde van de betaalde periode.",
       },
       {
-        q: "Zijn er ook gratis componenten?",
-        a: "Ja. Een deel van de bibliotheek is gratis: bekijk de componenten live, kopieer de code en gebruik ze in je eigen projecten.",
+        q: "Kan ik de componenten eerst bekijken?",
+        a: "Ja. Elk component draait live op de site, in licht en donker, met alle opties erbij. De code krijg je met Reactly All Access.",
       },
       {
         q: "Voor welke techniek zijn de componenten?",

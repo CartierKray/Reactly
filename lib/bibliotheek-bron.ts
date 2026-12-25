@@ -2,10 +2,9 @@
  * lib/bibliotheek-bron.ts  (alleen server)
  *
  * Leest de broncode van een bibliotheekcomponent (component, demo en CSS) en
- * kleurt die in met Shiki. Voor de gratis componenten gebeurt dat bij het
- * bouwen (de pagina is statisch); voor All Access per verzoek, in
+ * kleurt die in met Shiki. Dat gebeurt per verzoek, in
  * /api/bibliotheek/code/[slug], pas nadat de pas is gecontroleerd. Zo staat
- * betaalde code nooit in de HTML van de pagina.
+ * de code van een component nooit in de HTML van de pagina.
  */
 
 import fs from "node:fs/promises";
@@ -66,7 +65,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 `;
 
-/** De cn-helper: voor iedereen, ook bij All Access-componenten. */
+/** De cn-helper: die mag iedereen zien. */
 export async function utilsBestand(): Promise<CodeBestand> {
   return { pad: "lib/utils.ts", taal: "tsx", code: UTILS, html: await markeer(UTILS, "tsx") };
 }

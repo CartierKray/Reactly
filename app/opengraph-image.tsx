@@ -59,7 +59,7 @@ export default async function OpengraphImage() {
           </div>
           <div style={{ display: "flex", gap: 28, fontSize: 21, color: "rgba(255,255,255,0.6)", fontWeight: 500 }}>
             <span>{`${BIBLIOTHEEK_CIJFERS.componenten} componenten`}</span>
-            <span style={{ color: "#ffffff" }}>{`${BIBLIOTHEEK_CIJFERS.gratis} gratis`}</span>
+            <span style={{ color: "#ffffff" }}>Met broncode</span>
           </div>
         </div>
       </div>

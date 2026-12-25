@@ -7,12 +7,12 @@ import Bekeken from "@/components/site/bibliotheek/Bekeken";
 import { CodeToegangProvider } from "@/components/site/bibliotheek/CodeToegang";
 import { Installatie } from "@/components/site/bibliotheek/Installatie";
 import { OnderdeelKaart } from "@/components/site/bibliotheek/Kaart";
-import { NieuwLabel, ToegangLabel } from "@/components/site/bibliotheek/Labels";
+import { AllAccessLabel, NieuwLabel } from "@/components/site/bibliotheek/Labels";
 import { PropsTabel } from "@/components/site/bibliotheek/PropsTabel";
 import { BibliotheekShell } from "@/components/site/bibliotheek/Shell";
 import { Voorbeeld } from "@/components/site/bibliotheek/Voorbeeld";
 import { ONDERDELEN, categorieVan, vindOnderdeel } from "@/lib/bibliotheek";
-import { leesOnderdeel, utilsBestand } from "@/lib/bibliotheek-bron";
+import { utilsBestand } from "@/lib/bibliotheek-bron";
 import { docsVan } from "@/lib/bibliotheek-docs";
 import { paginaMeta } from "@/lib/seo";
 
@@ -29,7 +29,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!o) return {};
   return paginaMeta({
     titel: `${o.titel}: React-component`,
-    beschrijving: `${o.kort} ${o.toegang === "gratis" ? "Gratis te kopiëren" : "Met Reactly All Access"}, gebouwd met React en Tailwind CSS v4.`,
+    beschrijving: `${o.kort} Bekijk het live voorbeeld en krijg de code met Reactly All Access. Gebouwd met React en Tailwind CSS v4.`,
     pad: `/componenten/${o.slug}`,
   });
 }
@@ -52,9 +52,9 @@ export default async function OnderdeelPagina({ params }: Props) {
   if (!o) notFound();
   const docs = docsVan(o.slug);
 
-  // Gratis: de code gaat mee in de (statische) pagina. All Access: nooit; die
-  // haalt de browser met een geldige pas op bij /api/bibliotheek/code.
-  const [vrij, utils] = await Promise.all([o.toegang === "gratis" ? leesOnderdeel(o) : Promise.resolve(null), utilsBestand()]);
+  // De code van het component staat nooit in de pagina: die haalt de browser
+  // met een geldige pas op bij /api/bibliotheek/code.
+  const utils = await utilsBestand();
   const categorie = categorieVan(o.categorie);
   const plek = ONDERDELEN.indexOf(o);
   const vorige = ONDERDELEN[plek - 1];
@@ -94,7 +94,7 @@ export default async function OnderdeelPagina({ params }: Props) {
         <header className="enter mt-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end md:gap-10" style={{ ["--i" as string]: 1 }}>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <ToegangLabel toegang={o.toegang} />
+              <AllAccessLabel />
               {o.nieuw && <NieuwLabel />}
             </div>
             <h1 className="mt-3 text-[2.3rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink md:text-[3.2rem]">{o.titel}</h1>
@@ -111,7 +111,7 @@ export default async function OnderdeelPagina({ params }: Props) {
           ))}
         </ul>
 
-        <CodeToegangProvider slug={o.slug} toegang={o.toegang} vrij={vrij} utils={utils}>
+        <CodeToegangProvider slug={o.slug} utils={utils}>
           <div className="enter mt-8" style={{ ["--i" as string]: 3 }}>
             <Voorbeeld slug={o.slug} titel={o.titel} toon={o.toon} />
           </div>

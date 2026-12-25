@@ -1,8 +1,9 @@
 /**
  * components/site/home/ZoWerktHet.tsx  (Server Component)
  *
- * In drie stappen van voorbeeld naar eigen project, met ernaast het bewijs:
- * een gratis component dat echt draait, met daaronder precies de code ervan.
+ * In drie stappen van voorbeeld naar eigen project, met ernaast een component
+ * dat echt draait en daaronder hoe je het gebruikt. De code van het component
+ * zelf staat hier niet: die hoort bij All Access.
  */
 
 import Link from "next/link";
@@ -17,8 +18,8 @@ import { vindOnderdeel } from "@/lib/bibliotheek";
 import { leesOnderdeel } from "@/lib/bibliotheek-bron";
 
 const STAPPEN = [
-  { titel: "Zoek wat je nodig hebt", tekst: "Filter op categorie, of op gratis en All Access. Elk voorbeeld draait live, in licht en donker." },
-  { titel: "Kopieer de code", tekst: "Gewone React-bestanden met Tailwind CSS v4. Geen extra pakket: de code staat in je eigen project en is van jou." },
+  { titel: "Zoek wat je nodig hebt", tekst: "Zoek op naam of filter op categorie. Elk voorbeeld draait live, in licht en donker." },
+  { titel: "Kopieer de code", tekst: "Met All Access krijg je van elk component de React-bestanden met Tailwind CSS v4. Geen extra pakket: de code staat in je eigen project." },
   { titel: "Maak het van jezelf", tekst: "Pas kleuren, tekst en beweging aan via duidelijke props, of duik in de code en ga verder." },
 ];
 

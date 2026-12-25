@@ -25,7 +25,7 @@ import { BIBLIOTHEEK_CIJFERS } from "@/lib/bibliotheek";
 
 const WORDS = ["Componenten", "Animaties", "Formulieren", "Kaarten", "Knoppen", "Secties", "Achtergronden", "Interfaces"] as const;
 
-const FEITEN = [`${BIBLIOTHEEK_CIJFERS.gratis} gratis`, "Licht en donker", "TypeScript"];
+const FEITEN = ["Live voorbeelden", "Licht en donker", "TypeScript"];
 
 const at = (d: number, y = 20) =>
   ({ ["--d" as string]: `${d}ms`, ["--in-y" as string]: `${y}px`, ["--dur" as string]: "0.9s" }) as React.CSSProperties;
@@ -86,8 +86,8 @@ export default function Hero() {
               className="enter mx-auto mt-7 max-w-xl text-[14px] leading-relaxed text-white/75 md:text-[15.5px] lg:dark:mx-0"
               style={at(680, 12)}
             >
-              {BIBLIOTHEEK_CIJFERS.componenten} componenten voor developers en designers. Bekijk ze live, kopieer de code en
-              bouw verder met dezelfde bouwstenen waarmee wij websites maken.
+              {BIBLIOTHEEK_CIJFERS.componenten} componenten voor developers en designers. Bekijk ze live, kopieer met All Access
+              de code en bouw verder met dezelfde bouwstenen waarmee wij websites maken.
             </p>
 
             <div

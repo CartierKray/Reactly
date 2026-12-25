@@ -3,8 +3,7 @@
 /**
  * components/site/bibliotheek/CodeToegang.tsx
  *
- * Wie mag de code van dit component zien? Gratis componenten krijgen hun
- * code mee in de pagina. Bij All Access haalt de browser de code op bij
+ * Wie mag de code van dit component zien? De browser haalt de code op bij
  * /api/bibliotheek/code/[slug], maar alleen als er een pas lijkt te zijn
  * (het open hulpcookie); de server controleert de echte pas.
  */
@@ -12,35 +11,18 @@
 import * as React from "react";
 
 import { LID_COOKIE } from "@/lib/all-access/aanbod";
-import type { Toegang } from "@/lib/bibliotheek";
 import type { CodeBestand, OnderdeelCode } from "@/lib/bibliotheek-bron";
 
 export type CodeStatus = "open" | "laden" | "dicht" | "verlopen";
 
-type Waarde = { status: CodeStatus; code: OnderdeelCode | null; utils: CodeBestand; toegang: Toegang };
+type Waarde = { status: CodeStatus; code: OnderdeelCode | null; utils: CodeBestand };
 
 const Ctx = React.createContext<Waarde | null>(null);
 
-export function CodeToegangProvider({
-  slug,
-  toegang,
-  vrij,
-  utils,
-  children,
-}: {
-  slug: string;
-  toegang: Toegang;
-  /** De code van een gratis component; null bij All Access. */
-  vrij: OnderdeelCode | null;
-  utils: CodeBestand;
-  children: React.ReactNode;
-}) {
-  const [staat, setStaat] = React.useState<{ status: CodeStatus; code: OnderdeelCode | null }>(
-    vrij ? { status: "open", code: vrij } : { status: "dicht", code: null },
-  );
+export function CodeToegangProvider({ slug, utils, children }: { slug: string; utils: CodeBestand; children: React.ReactNode }) {
+  const [staat, setStaat] = React.useState<{ status: CodeStatus; code: OnderdeelCode | null }>({ status: "dicht", code: null });
 
   React.useEffect(() => {
-    if (vrij) return;
     if (!document.cookie.split("; ").some((c) => c === `${LID_COOKIE}=1`)) return;
     let weg = false;
     setStaat({ status: "laden", code: null });
@@ -57,9 +39,9 @@ export function CodeToegangProvider({
     return () => {
       weg = true;
     };
-  }, [slug, vrij]);
+  }, [slug]);
 
-  return <Ctx.Provider value={{ ...staat, utils, toegang }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ ...staat, utils }}>{children}</Ctx.Provider>;
 }
 
 export function useCode() {

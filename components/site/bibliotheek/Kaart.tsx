@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { categorieVan, type Onderdeel } from "@/lib/bibliotheek";
 import { cn } from "@/lib/utils";
 
-import { NieuwLabel, ToegangLabel } from "./Labels";
+import { AllAccessLabel, NieuwLabel } from "./Labels";
 import { Miniatuur } from "./Miniatuur";
 import { Podium } from "./Podium";
 
@@ -12,7 +12,7 @@ import { Podium } from "./Podium";
  * components/site/bibliotheek/Kaart.tsx
  *
  * Een component in het overzicht: het live voorbeeld op een podium in de
- * eigen kleur, met naam, korte uitleg en gratis of All Access. Bij hover
+ * eigen kleur, met naam, korte uitleg en het label All Access. Bij hover
  * komt de kaart omhoog, kleurt de rand mee en trekt er een glans overheen.
  * De hele kaart is klikbaar (de titel is de link).
  */
@@ -51,7 +51,7 @@ export function OnderdeelKaart({ onderdeel: o, className }: { onderdeel: Onderde
               {o.titel}
             </Link>
           </h3>
-          <ToegangLabel toegang={o.toegang} className="mt-0.5" />
+          <AllAccessLabel className="mt-0.5" />
         </div>
         <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-ink-muted">{o.kort}</p>
         <p className="mt-auto flex items-center gap-2 pt-4 text-[10.5px] font-medium uppercase tracking-[0.16em] text-ink-subtle">

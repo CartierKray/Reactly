@@ -17,7 +17,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type Toegang = "gratis" | "all-access";
 export type CategorieSlug = "achtergronden" | "kaarten" | "tekst" | "knoppen" | "beweging" | "interface" | "formulieren" | "secties";
 
 export const CATEGORIEEN: { slug: CategorieSlug; titel: string; uitleg: string; icon: LucideIcon }[] = [

@@ -4,16 +4,15 @@
  * components/site/bibliotheek/Zijbalk.tsx
  *
  * De navigatie van de bibliotheek: zoeken, "Aan de slag" en alle componenten
- * per categorie, met een slotje bij All Access en een label bij nieuwe. Op
- * laptop en desktop een vaste kolom links; kleiner een knop die een lade
- * opent (MobielMenu).
+ * per categorie, met een label bij nieuwe. Op laptop en desktop een vaste
+ * kolom links; kleiner een knop die een lade opent (MobielMenu).
  */
 
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
-import { LayoutGrid, Lock, Menu, Search, Sparkles, Terminal, X, type LucideIcon } from "lucide-react";
+import { LayoutGrid, Menu, Search, Sparkles, Terminal, X, type LucideIcon } from "lucide-react";
 
 import { PER_CATEGORIE } from "@/lib/bibliotheek";
 import { cn } from "@/lib/utils";
@@ -34,7 +33,6 @@ function NavLink({
   actief,
   icon: Icon,
   toon,
-  slot,
   nieuw,
   extra,
   onKies,
@@ -44,7 +42,6 @@ function NavLink({
   actief: boolean;
   icon?: LucideIcon;
   toon?: string;
-  slot?: boolean;
   nieuw?: boolean;
   extra?: React.ReactNode;
   onKies?: () => void;
@@ -80,7 +77,6 @@ function NavLink({
             Nieuw
           </span>
         )}
-        {slot && <Lock className="h-3 w-3 shrink-0 text-ink-subtle" aria-label="All Access" />}
         {extra}
       </Link>
     </li>
@@ -144,7 +140,6 @@ export function Navigatie({ onKies }: { onKies?: () => void }) {
               href={`/componenten/${o.slug}`}
               actief={pathname === `/componenten/${o.slug}`}
               toon={o.toon}
-              slot={o.toegang === "all-access"}
               nieuw={o.nieuw}
               onKies={onKies}
             >
